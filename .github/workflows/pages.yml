@@ -45,6 +45,11 @@ jobs:
           source: ./docs
           destination: ./_site
 
+      - name: Publish raw skill
+        run: |
+          cp docs/cowork-model.md _site/cowork-model.md
+          cmp docs/cowork-model.md _site/cowork-model.md
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
