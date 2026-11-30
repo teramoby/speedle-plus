@@ -99,12 +99,15 @@ test('the Pages artifact serves the skill as its original Markdown bytes', () =>
   assert.match(source.toString(), /^---\nname: cowork-model\n/);
   const publish = job.build.match(/      - name: Publish raw skill\n        run: \|\n((?:          .+\n)+)/);
   assert.ok(publish, 'The raw skill must be restored after Jekyll builds the site');
+  const prepare = job.build.match(/      - name: Prepare artifact directory\n        run: (.+)\n/);
+  assert.ok(prepare, 'The runner must create the artifact directory before the container build');
+  assert.ok(prepare.index < job.build.indexOf('Build with Jekyll'));
   assert.ok(job.build.indexOf('Build with Jekyll') < publish.index);
   assert.ok(publish.index < job.build.indexOf('Upload Pages artifact'));
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'cowork-pages-'));
   try {
     fs.mkdirSync(path.join(temporary, 'docs'));
-    fs.mkdirSync(path.join(temporary, '_site'));
+    execFileSync('bash', ['-euo', 'pipefail', '-c', prepare[1]], { cwd: temporary });
     fs.writeFileSync(path.join(temporary, 'docs/cowork-model.md'), source);
     fs.writeFileSync(path.join(temporary, '_site/index.html'), '<h1>Existing page</h1>');
     const script = publish[1].replace(/^          /gm, '');
