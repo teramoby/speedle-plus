@@ -200,7 +200,7 @@ class Site:
         self.pages = {}
         for file in self.root.rglob("*.html"):
             relative = file.relative_to(self.root)
-            # AAuth translations are standalone articles without locale counterparts.
+            # The unlisted AAuth redirects have no locale counterparts.
             if relative.parts[0] in {"hugo", "aauth"}:
                 continue
             route = "/" + relative.as_posix()
