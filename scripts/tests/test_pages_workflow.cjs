@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const os = require('node:os');
+const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '../..');
 const workflow = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
@@ -86,6 +88,33 @@ test('docs remains a Jekyll source with the Cayman theme and a CNAME file', () =
   const exclude = config.split(/^exclude:\s*$/m)[1];
   assert.ok(exclude, 'docs/_config.yml must exclude the Hugo sources');
   const entries = [...exclude.matchAll(/^  - (\S+)\s*$/gm)].map((match) => match[1]);
-  assert.deepEqual(entries, ['hugo']);
+  assert.deepEqual(entries, ['hugo', 'cowork-model.md']);
   assert.equal(fs.readFileSync(path.join(root, 'docs/CNAME'), 'utf8').trim(), 'engine.speedle.io');
+});
+
+
+test('the Pages artifact serves the skill as its original Markdown bytes', () => {
+  const source = fs.readFileSync(path.join(root, 'docs/hugo/static/cowork-model.md'));
+  assert.deepEqual(fs.readFileSync(path.join(root, 'docs/cowork-model.md')), source);
+  assert.match(source.toString(), /^---\nname: cowork-model\n/);
+  const publish = job.build.match(/      - name: Publish raw skill\n        run: \|\n((?:          .+\n)+)/);
+  assert.ok(publish, 'The raw skill must be restored after Jekyll builds the site');
+  const prepare = job.build.match(/      - name: Prepare artifact directory\n        run: (.+)\n/);
+  assert.ok(prepare, 'The runner must create the artifact directory before the container build');
+  assert.ok(prepare.index < job.build.indexOf('Build with Jekyll'));
+  assert.ok(job.build.indexOf('Build with Jekyll') < publish.index);
+  assert.ok(publish.index < job.build.indexOf('Upload Pages artifact'));
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'cowork-pages-'));
+  try {
+    fs.mkdirSync(path.join(temporary, 'docs'));
+    execFileSync('bash', ['-euo', 'pipefail', '-c', prepare[1]], { cwd: temporary });
+    fs.writeFileSync(path.join(temporary, 'docs/cowork-model.md'), source);
+    fs.writeFileSync(path.join(temporary, '_site/index.html'), '<h1>Existing page</h1>');
+    const script = publish[1].replace(/^          /gm, '');
+    execFileSync('bash', ['-euo', 'pipefail', '-c', script], { cwd: temporary });
+    assert.deepEqual(fs.readFileSync(path.join(temporary, '_site/cowork-model.md')), source);
+    assert.equal(fs.readFileSync(path.join(temporary, '_site/index.html'), 'utf8'), '<h1>Existing page</h1>');
+  } finally {
+    fs.rmSync(temporary, { recursive: true, force: true });
+  }
 });
