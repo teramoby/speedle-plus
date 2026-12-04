@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="AAuth 监督的简体中文译本，供个人参考。">
+<meta property="og:title" content="AAuth 监督 · Speedle Engine">
+<title>AAuth 监督 · Speedle Engine</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link href="/css/navigation.css?v=header-20261106-v8" rel="stylesheet">
+    <script src="/js/navigation.js?v=header-20261106-v8" defer></script>
+<link rel="stylesheet" href="/aauth/draft.css">
+<script>document.documentElement.classList.add('navigation-js');addEventListener('DOMContentLoaded',function(){if(!document.querySelector('header.site-header.navigation-ready'))document.documentElement.classList.remove('navigation-js')});</script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/zh/#top" aria-label="Speedle Engine 首页"><img class="brand-logo" src="/img/speedle/Speedle_logo_home_bold.svg?v=4" width="304" height="104" alt=""><span class="brand-divider" aria-hidden="true"></span><span class="brand-product">Engine</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="展开导航">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <div class="products"><button class="products-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="products-panel">产品<svg class="products-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="products-heading" aria-hidden="true">产品</span><div class="products-panel" id="products-panel" role="group" aria-label="产品"><a class="product-row" href="https://engine.speedle.io/zh/" aria-current="page"><img class="product-mark" src="/img/speedle/speedle-mark-engine.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle Engine</span><span class="product-desc">开源授权引擎</span></span><svg class="product-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="product-row" href="https://cloud.speedle.io/zh-CN/"><img class="product-mark" src="/img/speedle/speedle-mark-cloud.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle Cloud <span class="product-badge">测试版</span></span><span class="product-desc">面向开发者的托管授权服务</span></span></a><a class="product-row" href="https://ai.speedle.io/zh/"><img class="product-mark" src="/img/speedle/speedle-mark-ai.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle AI</span><span class="product-desc">用 AI 做权限，为 AI 管权限</span></span></a></div></div>
+        <a href="/zh/#about">关于</a><a href="/zh/#features">功能</a>
+        <a href="/zh/quick-start/">快速入门</a><a href="/zh/docs/">文档</a><a href="/zh/playground/">策略实验室</a>
+        <div class="languages"><button class="languages-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languages-panel">中文<svg class="languages-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="languages-heading" aria-hidden="true">语言</span><div class="languages-panel" id="languages-panel" role="group" aria-label="语言"><a class="language-row" href="/docs/" lang="en" hreflang="en">English</a><a class="language-row" href="/ja/docs/" lang="ja" hreflang="ja">日本語</a><a class="language-row" href="/ko/docs/" lang="ko" hreflang="ko">한국어</a><a class="language-row" href="/es/docs/" lang="es" hreflang="es">Español</a><a class="language-row" href="/zh/docs/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></div></div>
+        <a class="nav-github" href="https://github.com/teramoby/speedle-plus">GitHub</a>
+      </nav>
+    </div>
+  </header>
+<main class="draft-document" id="draft-content">
+<h1 id="title">AAuth 监督</h1>
+
+<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>机器翻译，已抽查技术术语。代码、请求示例和协议字段保留原文。原文的版权和许可见本文版权声明。遇到理解差异时请以 <a href="https://dickhardt.github.io/AAuth/draft-hardt-aauth-supervision.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">2026 年 10 月 3 日编辑稿</p></aside>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">工作组</dt>
+<dd class="workgroup">TBD</dd>
+<dt class="label-internet-draft">互联网草案</dt>
+<dd class="internet-draft">draft-hardt-aauth-supervision-latest</dd>
+<dt class="label-published">发布日期</dt>
+<dd class="published">
+<time datetime="2026-10-03" class="published">2026 年 10 月 3 日</time>
+    </dd>
+<dt class="label-intended-status">拟定状态</dt>
+<dd class="intended-status">标准轨</dd>
+<dt class="label-expires">到期日期</dt>
+<dd class="expires"><time datetime="2027-04-06">2027 年 4 月 6 日</time></dd>
+<dt class="label-authors">作者</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">D. Hardt</div>
+<div class="org">Hellō</div>
+</div>
+</dd>
+</dl>
+</div>
+
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">摘要</a></h2>
+<p id="section-abstract-1">本文件定义 AAuth 监督，即 AAuth 协议（[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]）下个人服务器（PS）与监督服务器（SS）之间的接口。AAuth 协议规定，智能体请求个人服务器批准的每项操作，都由监督方评估。默认的监督方是用户本人，也可以是由个人服务器代用户咨询的监督服务器。本文规定用户如何将监督服务器接入其个人服务器、个人服务器如何提交每个待决事项、监督服务器如何答复，以及个人服务器如何向它反馈结果。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+</section>
+
+<section class="note" id="section-note.1">
+      <h2 id="name-discussion-venues">
+<a href="#name-discussion-venues" class="section-name selfRef">讨论渠道</a>
+      </h2>
+<p id="section-note.1-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。该草案的来源和问题跟踪器可以在<a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a>找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+</section>
+
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">本文状态</a>
+        </h2>
+<p id="section-boilerplate.1-1">本互联网草案按 BCP 78 和 BCP 79 的规定提交。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">互联网草案是互联网工程任务组（IETF）的工作文件。其他组织也可以互联网草案的形式分发工作文件。现行互联网草案列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">互联网草案的最长有效期为六个月，随时可能被更新、替代或废止。互联网草案不宜作为参考资料，引用时应标明它是「进行中的工作」。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">本网络草案将于2027年4月6日到期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">版权声明</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">本文件受 BCP 78 和本文件发布之日有效的 <a href="https://trustee.ietf.org/license-info">IETF Trust《IETF 文件相关法律条款》</a>约束。请仔细阅读这些文件，它们说明了您对本文件享有的权利及所受的限制。从本文件中提取的代码组件必须包含《法律条款》第 4.e 节所述的修订版 BSD 许可文本，并依修订版 BSD 许可的规定按无担保方式提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="toc" aria-label="章节目录">
+<section id="section-toc.1">
+        <a href="#" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">目录</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">引言</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-the-supervisor" class="internal xref">主管</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-what-this-document-defines" class="internal xref">本文档定义的内容</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-out-of-scope" class="internal xref">超出范围</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">约定与定义</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology" class="internal xref">术语</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-protocol-overview" class="internal xref">协议概览</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-supervisor-metadata" class="internal xref">主管元数据</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-configuration-and-routing" class="internal xref">配置和路由</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-authentication-and-common-r" class="internal xref">身份验证和通用请求格式</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-ps-authentication" class="internal xref">PS认证</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
+                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-envelope" class="internal xref">信封</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.3">
+                <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-supervision-decision-identi" class="internal xref">监督决策标识符</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.4">
+                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-delivery" class="internal xref">发货</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-connect" class="internal xref">连接</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-supervision-decisions" class="internal xref">监管决定</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-deferred-decisions" class="internal xref">推迟的决定</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-clarification" class="internal xref">澄清</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
+                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-idempotence" class="internal xref">幂等性</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
+                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-signed-decisions" class="internal xref">签署决定</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-mission-endpoint" class="internal xref">任务端点</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-proposal" class="internal xref">提案</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-approved" class="internal xref">已批准</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
+                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-update" class="internal xref">更新</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.4">
+                <p id="section-toc.1-1.10.2.4.1"><a href="#section-10.4" class="auto internal xref">10.4</a>.  <a href="#name-completion" class="internal xref">完成</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.5">
+                <p id="section-toc.1-1.10.2.5.1"><a href="#section-10.5" class="auto internal xref">10.5</a>.  <a href="#name-terminated" class="internal xref">终止</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-decision-endpoint" class="internal xref">决策端点</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-person-token" class="internal xref">用户身份令牌</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-auth-token" class="internal xref">授权令牌</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
+                <p id="section-toc.1-1.11.2.3.1"><a href="#section-11.3" class="auto internal xref">11.3</a>.  <a href="#name-permission" class="internal xref">许可</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-event-endpoint" class="internal xref">事件端点</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-decision-resolved" class="internal xref">决定已解决</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
+                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-reach-of-an-answer" class="internal xref">得出答案</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-unavailable-supervisor" class="internal xref">没有空的主管</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-replay-and-recovery" class="internal xref">重播和恢复</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-errors" class="internal xref">错误</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#section-16" class="auto internal xref">16</a>. <a href="#name-security-considerations" class="internal xref">安全考虑</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1">
+                <p id="section-toc.1-1.16.2.1.1"><a href="#section-16.1" class="auto internal xref">16.1</a>.  <a href="#name-the-supervisor-holds-the-pe" class="internal xref">主管拥有该人的权力</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.2">
+                <p id="section-toc.1-1.16.2.2.1"><a href="#section-16.2" class="auto internal xref">16.2</a>.  <a href="#name-forwarded-tokens" class="internal xref">转发令牌</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.3">
+                <p id="section-toc.1-1.16.2.3.1"><a href="#section-16.3" class="auto internal xref">16.3</a>.  <a href="#name-connect-2" class="internal xref">连接</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.4">
+                <p id="section-toc.1-1.16.2.4.1"><a href="#section-16.4" class="auto internal xref">16.4</a>.  <a href="#name-response-authenticity" class="internal xref">响应真实性</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.5">
+                <p id="section-toc.1-1.16.2.5.1"><a href="#section-16.5" class="auto internal xref">16.5</a>.  <a href="#name-egress" class="internal xref">出口</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#section-17" class="auto internal xref">17</a>. <a href="#name-privacy-considerations" class="internal xref">隐私考虑</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.1">
+                <p id="section-toc.1-1.17.2.1.1"><a href="#section-17.1" class="auto internal xref">17.1</a>.  <a href="#name-what-the-supervisor-sees" class="internal xref">主管看到什么</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.2">
+                <p id="section-toc.1-1.17.2.2.1"><a href="#section-17.2" class="auto internal xref">17.2</a>.  <a href="#name-identifiers" class="internal xref">标识符</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.3">
+                <p id="section-toc.1-1.17.2.3.1"><a href="#section-17.3" class="auto internal xref">17.3</a>.  <a href="#name-organizational-supervisors" class="internal xref">组织主管</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
+            <p id="section-toc.1-1.18.1"><a href="#section-18" class="auto internal xref">18</a>. <a href="#name-iana-considerations" class="internal xref">IANA 事项</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18.2.1">
+                <p id="section-toc.1-1.18.2.1.1"><a href="#section-18.1" class="auto internal xref">18.1</a>.  <a href="#name-well-known-uri-registration" class="internal xref">众所周知的 URI 注册</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
+            <p id="section-toc.1-1.19.1"><a href="#section-19" class="auto internal xref">19</a>. <a href="#name-implementation-status" class="internal xref">实现现状</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
+            <p id="section-toc.1-1.20.1"><a href="#section-20" class="auto internal xref">20</a>. <a href="#name-document-history" class="internal xref">文档修订历史</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
+            <p id="section-toc.1-1.21.1"><a href="#section-21" class="auto internal xref">21</a>. <a href="#name-acknowledgments" class="internal xref">致谢</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22">
+            <p id="section-toc.1-1.22.1"><a href="#section-22" class="auto internal xref">22</a>. <a href="#name-normative-references" class="internal xref">规范性参考文献</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23">
+            <p id="section-toc.1-1.23.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">设计理由</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.1">
+                <p id="section-toc.1-1.23.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-the-ps-never-decides" class="internal xref">为什么 PS 永远不会做出决定</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.2">
+                <p id="section-toc.1-1.23.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-three-endpoints" class="internal xref">为什么三个端点</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.3">
+                <p id="section-toc.1-1.23.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-the-ps-is-authoritative" class="internal xref">为什么PS具有权威性</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.4">
+                <p id="section-toc.1-1.23.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-the-ss-never-calls-the-" class="internal xref">为什么党卫军从不打电话给PS</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.5">
+                <p id="section-toc.1-1.23.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-the-sdi-is-minted-by-th" class="internal xref">为什么<code>sdi</code>是PS铸造的</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.6">
+                <p id="section-toc.1-1.23.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-decisions-are-signed-re" class="internal xref">为什么决策是签名响应，而不是 JWT</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.7">
+                <p id="section-toc.1-1.23.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-interaction-relay-is-an" class="internal xref">为什么互动接力赛是一项赛事</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23.2.8">
+                <p id="section-toc.1-1.23.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-routing-not-fan-out" class="internal xref">为什么是路由而不是扇出</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.24">
+            <p id="section-toc.1-1.24.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者联系方式</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">引言</a>
+      </h2>
+<div id="the-supervisor">
+<section id="section-1.1">
+        <h3 id="name-the-supervisor">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-the-supervisor" class="section-name selfRef">主管</a>
+        </h3>
+<p id="section-1.1-1">AAuth 协议集中判断智能体可以在个个人服务器上做什么。 PS 包含人员批准的任务、智能体对每个请求的理由、智能体所做工作的日志以及与人员联系的渠道。它决定是否颁发用户身份令牌，是否颁发或联合授权令牌，智能体是否可以采取不受远程资源控制的操作，以及任务提案、更新或完成是否可接受。<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">该协议将做出这些决定的一方称为监督者，并表示这是默认的人，或者是 PS 委托给的监督服务器（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，角色）。一个拥有一名特工和多项任务的人自己回答每一个问题。一个拥有许多全天候工作的智能体的人无法做到这一点，而通过政策管理其成员智能体的组织也不会。 监督是一个常设策略、规则引擎或应用个人偏好的模型代表个人回答问题的层，只有在无法回答时才询问个人。<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="what-this-document-defines">
+<section id="section-1.2">
+        <h3 id="name-what-this-document-defines">
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-what-this-document-defines" class="section-name selfRef">本文档定义的内容</a>
+        </h3>
+<p id="section-1.2-1">本文档定义了监督服务器（SS）角色以及PS和SS之间的协议：<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-1.2-2.1">SS 发布元数据，以便 PS 可以找到其端点，并在签署其决策时找到其密钥。<a href="#section-1.2-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.2-2.2">连接，PS 通过它确定一个人已经选择了这个 SS。<a href="#section-1.2-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.2-2.3">监督请求，PS 针对其本应向人员提出的每项行为提出请求：任务建议、更新或完成；用户身份令牌、授权令牌或权限请求。<a href="#section-1.2-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.2-2.4">监督决定，党卫军的回答：允许、拒绝或询问该人；并澄清党卫军需要的智能体。<a href="#section-1.2-2.4" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.2-2.5">事件，PS通过它告诉SS它做了什么以及这个人决定了什么。<a href="#section-1.2-2.5" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-1.2-3">为智能体配置了 SS 的 PS 不会为该智能体做出自己的监督决策。它传递、记录和执行。这就是本文档所围绕的属性：PS 是协议方，SS 是政策方，并且人们可以在不触及第一个方的情况下更改第二个方。<a href="#section-1.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="out-of-scope">
+<section id="section-1.3">
+        <h3 id="name-out-of-scope">
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-out-of-scope" class="section-name selfRef">超出范围</a>
+        </h3>
+<p id="section-1.3-1">任务、智能体和用户身份令牌的撤销是由 AAuth 协议指定的各方在 PS 处做出的，而不是监督决定。由除拥有智能体之外的各方读取和管理任务是 PS 的<code>mission_control_endpoint</code>，它由配套规范定义。党卫军如何制定其政策——根据该人编写的规则、根据该人之前决定的内容、根据模型——是党卫军自己的。这份文件定义了党卫军被问到的问题以及它可能回答的内容，而不是它如何决定。<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="conventions-and-definitions">
+<section id="section-2">
+      <h2 id="name-conventions-and-definitions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">约定与定义</a>
+      </h2>
+<p id="section-2-1">{::boilerplate bcp14-tagged}<a href="#section-2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="terminology">
+<section id="section-3">
+      <h2 id="name-terminology">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">术语</a>
+      </h2>
+<p id="section-3-1"><span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>中定义的术语在此具有相同的含义。特别是：智能体、智能体令牌、个人服务器（PS）、用户身份令牌、授权令牌、资源令牌、任务、任务日志、主管、监督、HTTP Sig 和延迟响应。<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">本文件另外使用：<a href="#section-3-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-3-3.1">监督服务器（SS）：该人连接到其 PS 的服务器，PS 会咨询该服务器以做出有关路由到它的智能体的每个监督决策。<a href="#section-3-3.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-3.2">监督请求：PS向党卫军提出的签署的请求，将一项法案提交其决定。<a href="#section-3-3.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-3.3">监督决定：对监督请求的最终答复：<code>allow</code>、<code>deny</code>或<code>ask</code>。党卫军也可能会做出澄清回答，但这不是最终的<a href="#decisions" class="auto internal xref">Section 9</a>。<a href="#section-3-3.3" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-3.4">监督决策标识符（<code>sdi</code>）：PS为每个监督请求铸造的标识符，通过该标识符将请求、其决定、该人随后决定的内容以及在其下发行的任何令牌捆绑在一起。<a href="#section-3-3.4" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-3.5">事件：PS向党卫军提出的签名请求，报告所发生的事情，党卫军承认但不决定。<a href="#section-3-3.5" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-3.6">决定 SS：对于给定智能体，PS 咨询的一个 SS。人配置哪个SS决定哪个智能体<a href="#routing" class="auto internal xref">Section 6</a>。<a href="#section-3-3.6" class="pilcrow">¶</a></li>
+      </ul>
+</section>
+</div>
+
+<div id="protocol-overview">
+<section id="section-4">
+      <h2 id="name-protocol-overview">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-protocol-overview" class="section-name selfRef">协议概览</a>
+      </h2>
+<p id="section-4-1">智能体向其 PS 发出请求，如 AAuth 协议所定义。 PS 没有做出决定，而是将行为交给智能体的决策 SS。 SS 回答，PS 根据答案采取行动：发出令牌、拒绝智能体或询问该人。随后PS告诉SS它做了什么。<a href="#section-4-1" class="pilcrow">¶</a></p>
+<div class="lang-ascii-art sourcecode" id="section-4-2">
+<pre>Agent                PS                        SS                Person
+  |                   |                         |                   |
+  | request           |                         |                   |
+  |------------------&gt;|                         |                   |
+  |                   | supervision request     |                   |
+  |                   |------------------------&gt;|                   |
+  |                   |                         |                   |
+  |                   |     allow / deny / ask  |                   |
+  |                   |&lt;------------------------|                   |
+  |                   |                         |                   |
+  |                   | [on ask] present        |                   |
+  |                   |--------------------------------------------&gt;|
+  |                   |                         |          decision |
+  |                   |&lt;--------------------------------------------|
+  |                   |                         |                   |
+  | token / denial    |                         |                   |
+  |&lt;------------------|                         |                   |
+  |                   | event: what happened    |                   |
+  |                   |------------------------&gt;|                   |
+  |                   |              201        |                   |
+  |                   |&lt;------------------------|                   |
+
+</pre><a href="#section-4-2" class="pilcrow">¶</a>
+</div>
+<p id="section-4-3">{: #fig-overview title="Supervision Overview"}<a href="#section-4-3" class="pilcrow">¶</a></p>
+<p id="section-4-4">SS 处的三个端点携带此信息，根据每个端点给出的答案类型进行切割<a href="#why-three-endpoints" class="auto internal xref">Appendix A.2</a>：<a href="#section-4-4" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-1">
+        <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">端点</th>
+            <th class="text-left" rowspan="1" colspan="1">携带</th>
+            <th class="text-left" rowspan="1" colspan="1">回答与</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>mission_endpoint</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">任务本身发生变化：提议、更新、完成；以及PS的批准和终止报告</td>
+            <td class="text-left" rowspan="1" colspan="1">任务型决策，或报告的<code>201</code></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>decision_endpoint</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">人员授权下的行为：用户身份令牌、授权令牌或权限请求</td>
+            <td class="text-left" rowspan="1" colspan="1">监督决定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>event_endpoint</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">发生了什么：发行的令牌、人员决定、审计记录、转发的交互、智能体绑定、收到的撤销</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>201</code>
+</td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-4-6">第四个，<code>connect_endpoint</code>，每人使用一次来建立配对<a href="#connect" class="auto internal xref">Section 8</a>。<a href="#section-4-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="ss-metadata">
+<section id="section-5">
+      <h2 id="name-supervisor-metadata">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-supervisor-metadata" class="section-name selfRef">主管元数据</a>
+      </h2>
+<p id="section-5-1">SS 在<code>/.well-known/aauth-supervisor.json</code>:<a href="#section-5-1" class="pilcrow">¶</a>发布其元数据</p>
+<div class="lang-json sourcecode" id="section-5-2">
+<pre>{
+  "issuer": "https://ss.example",
+  "name": "Example Supervisor",
+  "connect_endpoint": "https://ss.example/connect",
+  "mission_endpoint": "https://ss.example/mission",
+  "decision_endpoint": "https://ss.example/decision",
+  "event_endpoint": "https://ss.example/event",
+  "jwks_uri": "https://ss.example/.well-known/jwks.json"
+}
+
+</pre><a href="#section-5-2" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-5-3.1"><code>issuer</code>（必需（REQUIRED））：SS的HTTPS URL，符合<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>的服务器标识要求。它是 SS 标记的 <code>id</code> 和 <a href="#signed-decisions" class="auto internal xref">Section 9.4</a> 以及该人为注册它而提供的 PS 值。<a href="#section-5-3.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.2"><code>name</code>（可选（OPTIONAL））：PS可以（MAY）显示的人的显示名称。<a href="#section-5-3.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.3"><code>connect_endpoint</code>（必需（REQUIRED））：PS连接人<a href="#connect" class="auto internal xref">Section 8</a>的URL。<a href="#section-5-3.3" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.4"><code>mission_endpoint</code>（必需（REQUIRED））：PS 放置任务提案、更新和完成情况以及报告批准和终止的 URL <a href="#mission-endpoint" class="auto internal xref">Section 10</a>。<a href="#section-5-3.4" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.5"><code>decision_endpoint</code>（必需（REQUIRED））：PS放置令牌和权限请求的URL<a href="#decision-endpoint" class="auto internal xref">Section 11</a>。<a href="#section-5-3.5" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.6"><code>event_endpoint</code>（必需（REQUIRED））：PS 报告所发生事件的 URL <a href="#event-endpoint" class="auto internal xref">Section 12</a>。<a href="#section-5-3.6" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-3.7"><code>jwks_uri</code>（可选（OPTIONAL））：SS的JSON Web密钥集的URL。发布决定的党卫军签署其决定<a href="#signed-decisions" class="auto internal xref">Section 9.4</a>。不这样做的 SS 是一个普通的 JSON 响应者，PS 的决定记录仅依赖于 PS 的话。<a href="#section-5-3.7" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-5-4">存在<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>（<code>description</code>、<code>logo_uri</code>、<code>documentation_uri</code>、<code>tos_uri</code>、<code>policy_uri</code>、可以（MAY）的公共元数据字段。端点 URL 必须（MUST） 为 HTTPS，且 必须（MUST） 位于<code>issuer</code>的来源或 SS 控制的来源之一； PS根据<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>的出口规则获取元数据并调用端点。<a href="#section-5-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="routing">
+<section id="section-6">
+      <h2 id="name-configuration-and-routing">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-configuration-and-routing" class="section-name selfRef">配置和路由</a>
+      </h2>
+<p id="section-6-1">此人在其 PS 中通过其<code>issuer</code>注册 SS。 PS 如何从该人处获取该注册信息超出了范围；这是PS上的一个设置，和其他设置一样。<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">PS 为每个智能体咨询一个 SS：智能体的决策 SS。人员可以（MAY）为其所有智能体指定一个默认 SS，并为特定智能体指定一个不同的 SS。每一个监督请求和每一个与智能体有关的事件都会发送给该智能体的决策 SS，而不发送给其他人<a href="#why-routing-only" class="auto internal xref">Appendix A.8</a>。没有决定性 SS 的智能体受到该人的监督，如<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>所述，本文件中的任何内容都不适用于它。<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-6-3">当用户更改智能体的决定 SS 时，PS 在执行任何新操作之前会将智能体的活动状态重播到新的 SS <a href="#replay" class="auto internal xref">Section 14</a>。<a href="#section-6-3" class="pilcrow">¶</a></p>
+<p id="section-6-4">组织可以（MAY）在PS上为其管辖的人员配置路由，以便其智能体由组织运营的SS决定。即PS处的配置和SS处的策略，这里不作其他处理。<a href="#section-6-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="common-request">
+<section id="section-7">
+      <h2 id="name-authentication-and-common-r">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-authentication-and-common-r" class="section-name selfRef">身份验证和通用请求格式</a>
+      </h2>
+<div id="ps-authentication">
+<section id="section-7.1">
+        <h3 id="name-ps-authentication">
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-ps-authentication" class="section-name selfRef">PS认证</a>
+        </h3>
+<p id="section-7.1-1">从 PS 到 SS 的每个请求都是带有 HTTP Sig（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，HTTP 消息签名配置文件）的签名 POST 或 GET。 PS作为服务器签名，采用<code>jwks_uri</code>Signature-Key方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>），命名其<code>issuer</code>及其所在服务器元数据文档：<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-7.1-2">
+<pre>Signature-Key: sig=jwks_uri;id="https://ps.example";
+    dwk="aauth-person.json";kid="key-1"
+
+</pre><a href="#section-7.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-7.1-3">签名必须（MUST）盖在<code>content-digest</code>和<code>content-type</code>上，要求带有主体，连同底座部件。 SS 验证签名并从中获取 PS 的身份。 SS必须（MUST）只接受来自它所连接的<code>sub</code>请求名称<a href="#connect" class="auto internal xref">Section 8</a>的PS的请求，并用<code>unsupported_iss</code>或<code>unknown_sub</code><a href="#errors" class="auto internal xref">Section 15</a>回答其他的请求。<a href="#section-7.1-3" class="pilcrow">¶</a></p>
+<p id="section-7.1-4">党卫军从未向PS<a href="#why-ss-never-calls" class="auto internal xref">Appendix A.4</a>提出要求。党卫军所说的一切都是回应。<a href="#section-7.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="envelope">
+<section id="section-7.2">
+        <h3 id="name-envelope">
+<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-envelope" class="section-name selfRef">信封</a>
+        </h3>
+<p id="section-7.2-1">每个请求主体都是一个 JSON 对象，除了端点定义的成员之外，还包含以下成员：<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.2-2.1"><code>sdi</code>（监管请求上的必需（REQUIRED））：监管决策标识符，由PS铸造，在其中唯一<a href="#sdi" class="auto internal xref">Section 7.3</a>。<a href="#section-7.2-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.2-2.2"><code>id</code>（事件和报告上的必需（REQUIRED））：事件的标识符，由 PS 创建，在事件中是唯一的。 <code>(iss, id)</code>为去重密钥，<code>iss</code>为PS验证的身份。<a href="#section-7.2-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.2-2.3"><code>iat</code>（必需（REQUIRED））：PS 上的动作时间，以纪元以来的秒数表示。在重试请求时，它没有改变；签名的创建时间是交付时间，而不是行为时间。<a href="#section-7.2-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.2-2.4"><code>sub</code>（必需（REQUIRED））：人，作为 PS 为该 SS 作为受众派生的定向标识符，按照相同的规则，它为任何资源派生出<code>sub</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，定向标识符）。 <code>(iss, sub)</code>在一个PS中命名一个人，它是PS所连接的值<a href="#connect" class="auto internal xref">Section 8</a>。<a href="#section-7.2-2.4" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.2-2.5"><code>agent</code>（必需（REQUIRED））：智能体的标识符<code>aauth:local@domain</code>，来自智能体出示的智能体令牌的<code>iss</code>和<code>sub</code>。<a href="#section-7.2-2.5" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.2-2.6"><code>mission_s256</code>（可选（OPTIONAL））：该行为所属的使命，当它命名时。<a href="#section-7.2-2.6" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-7.2-3">SS 在请求中收到的令牌携带着针对其自己受众的其他定向标识符。 SS 在<code>sub</code>上键入其状态，并将转发的令牌内的标识符视为不透明。<a href="#section-7.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sdi">
+<section id="section-7.3">
+        <h3 id="name-supervision-decision-identi">
+<a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-supervision-decision-identi" class="section-name selfRef">监督决策标识符</a>
+        </h3>
+<p id="section-7.3-1">PS 在提出请求之前，会为每个监督请求铸造一个<code>sdi</code>。同样的<code>sdi</code>在PS日志中命名请求，请求的重试，<code>202</code>和随后的民意调查，其下的澄清往返，报告用户在<code>ask</code>之后决定的事件<code>decision.resolved</code>，以及决定允许的令牌的<code>person_token.issued</code>或<code>auth_token.issued</code>事件。党卫军从未答复的决定仍然有<code>sdi</code>和完整的日志条目。<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="delivery">
+<section id="section-7.4">
+        <h3 id="name-delivery">
+<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-delivery" class="section-name selfRef">发货</a>
+        </h3>
+<p id="section-7.4-1">PS 按照行为发生的顺序传送对一对<code>(sub, SS)</code>的请求。 PS 在相同的<code>id</code>或<code>sdi</code>下重试未收到终端响应的请求，直到收到为止。 SS 在<code>(iss, id)</code>上进行重复数据删除，并用<code>201</code>回答重复事件，但没有任何新记录。重复监督请求按<a href="#idempotence" class="auto internal xref">Section 9.3</a>答复。<a href="#section-7.4-1" class="pilcrow">¶</a></p>
+<p id="section-7.4-2">PS应当（SHOULD）对每个监督请求发送<code>Prefer: wait</code>（<span>[<a href="#RFC7240" class="cite xref">RFC7240</a>]</span>），并等待30秒建议（RECOMMENDED），因此在其内部做出决定的SS永远不必持有待处理记录。等待期间无法应答的 SS 返回延迟响应<a href="#deferred-decisions" class="auto internal xref">Section 9.1</a>。<a href="#section-7.4-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="connect">
+<section id="section-8">
+      <h2 id="name-connect">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-connect" class="section-name selfRef">连接</a>
+      </h2>
+<p id="section-8-1">在 PS 将某个人的任何内容发送给 SS 之前，它会连接该人。连接呼叫在 SS 处建立该 PS 代表此 <code>sub</code>，并给予 SS 机会让该人确认它。<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">PS 向<code>connect_endpoint</code>：<a href="#section-8-2" class="pilcrow">¶</a>发送签名 POST</p>
+<div class="lang-http sourcecode" id="section-8-3">
+<pre>POST /connect HTTP/1.1
+Host: ss.example
+Content-Type: application/json
+Prefer: wait=30
+Signature-Key: sig=jwks_uri;id="https://ps.example";
+    dwk="aauth-person.json";kid="key-1"
+
+{
+  "action": "connect",
+  "id": "c-8f3k2n9p",
+  "iat": 1790600000,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "tenant": "acme.example"
+}
+
+</pre><a href="#section-8-3" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-8-4.1"><code>action</code>（必需（REQUIRED））：<code>connect</code>或<code>disconnect</code>。<a href="#section-8-4.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-8-4.2"><code>tenant</code>（可选（OPTIONAL））：该人的租户，根据<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>的<code>tenant</code>主张，当 PS 主张一时。为某个组织运作的 SS 使用它来接受该组织人员的 PS，无需交互。<a href="#section-8-4.2" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-8-5">党卫军以三种方式之一回答：<a href="#section-8-5" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8-6.1">已连接（<code>200 OK</code>）：SS 已接受该<code>sub</code>的该 PS，无论是来自配置、来自它信任此 PS 的租户，还是来自较早的连接。 PS继续进行。<a href="#section-8-6.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-8-6.2">需要交互（<code>202 Accepted</code>）：SS 返回带有<code>requirement=interaction</code>、<code>url</code>和<code>code</code>的延迟响应，与任何服务器在<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，需要交互下所做的完全一样。 PS 将人引导至<code>{url}?code={code}</code>。该人在 SS 处确认 PS，代码被使用，PS 使用签名的 GET 轮询<code>Location</code>，直到<code>200 OK</code>。 SS可以（MAY）通过它已有的通道与人完成交互，正如协议允许任何交互 URL 的主机所做的那样。这是党卫军与人互动的地方，这是设置，而不是监督。<a href="#section-8-6.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-8-6.3">拒绝（<code>403 Forbidden</code>、<code>unsupported_iss</code>）：党卫军不接受此PS。 PS告诉人。<a href="#section-8-6.3" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-8-7">连接后，SS 记录<code>(iss, sub)</code>并接受命名该对的请求。后来的<code>connect</code>对于连接的一对答案<code>200 OK</code>。<a href="#section-8-7" class="pilcrow">¶</a></p>
+<p id="section-8-8">A<code>disconnect</code>告诉SS此人已将其删除，或者PS不再将该人的任何智能体路由到它。 SS 的答案<code>200 OK</code>和可以（MAY）放弃了该对的答案。断开连接后的请求得到应答<code>unknown_sub</code>。<a href="#section-8-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="decisions">
+<section id="section-9">
+      <h2 id="name-supervision-decisions">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-supervision-decisions" class="section-name selfRef">监管决定</a>
+      </h2>
+<p id="section-9-1">SS 通过四种方式之一回答监督请求。三是决定：它们是终端，PS作用于它们，它们关闭<code>sdi</code>。第四个，澄清，不是：党卫军在做出决定之前向特工询问一些事情，并且<code>sdi</code>保持开放，直到三个以下之一。<a href="#section-9-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-2">
+        <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">回应</th>
+            <th class="text-left" rowspan="1" colspan="1">状态</th>
+            <th class="text-left" rowspan="1" colspan="1">关闭<code>sdi</code></th>
+            <th class="text-left" rowspan="1" colspan="1">党员</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>allow</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>200</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">是的</td>
+            <td class="text-left" rowspan="1" colspan="1">继续实施该法案，并按照决定的规定缩小范围</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>deny</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>200</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">是的</td>
+            <td class="text-left" rowspan="1" colspan="1">拒绝该行为</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>ask</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>200</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">是的</td>
+            <td class="text-left" rowspan="1" colspan="1">将行为告知该人并报告他们的决定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>clarify</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1"><code>202</code>与<code>requirement=clarification</code></td>
+            <td class="text-left" rowspan="1" colspan="1">不</td>
+            <td class="text-left" rowspan="1" colspan="1">将问题转达给座席并返回答案<a href="#ss-clarification" class="auto internal xref">Section 9.2</a></td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-9-3">决策是一个 <code>200 OK</code>，其主体是一个 JSON 对象，其 <code>decision</code> 成员为：<a href="#section-9-3" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-9-4.1"><code>allow</code>：PS 继续执行该操作。决定可以（MAY）缩小了范围，成员定义了端点：比要求更窄的<code>scope</code>，早于PS否则发布的<code>exp</code>，或者对于任务提案，精炼任务<a href="#ss-mission-proposal" class="auto internal xref">Section 10.1</a>。<a href="#section-9-4.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-9-4.2"><code>deny</code>：PS拒绝该行为。决策可以（MAY）带有一个<code>reason</code>，一个 Markdown 字符串，PS 将其传递给智能体，协议为智能体提供了一个理由。<a href="#section-9-4.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-9-4.3"><code>ask</code>：SS不决定，PS把行动交给人。决策应当（SHOULD）带有<code>summary</code>，即 PS 与请求一起显示的 Markdown 字符串； 可以（MAY）携带<code>allow</code>或<code>deny</code>的<code>recommendation</code>；对于任务提案可以（MAY），PS 会进行<code>proposed</code>细化，供人员确认或编辑<a href="#ss-mission-proposal" class="auto internal xref">Section 10.1</a>；并可以（MAY）携带<code>apply_options</code>，到达SS提供者为他们的答案<a href="#apply" class="auto internal xref">Section 12.2</a>。 PS 报告该人在<code>decision.resolved</code>事件<a href="#event-decision-resolved" class="auto internal xref">Section 12.1</a>中做出的决定。<a href="#section-9-4.3" class="pilcrow">¶</a></li>
+      </ul>
+<div class="lang-http sourcecode" id="section-9-5">
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "sdi": "d-4d2a91",
+  "decision": "ask",
+  "summary": "The agent wants to book a $3,200 flight. The mission budget is $5,000 and $2,900 is spent.",
+  "recommendation": "deny"
+}
+
+</pre><a href="#section-9-5" class="pilcrow">¶</a>
+</div>
+<p id="section-9-6">响应必须（MUST）呼应请求的<code>sdi</code>。 PS必须（MUST）验证是否匹配。<a href="#section-9-6" class="pilcrow">¶</a></p>
+<p id="section-9-7">党卫军应用该人之前给出的答案<a href="#apply" class="auto internal xref">Section 12.2</a>。 PS 不应用任何内容：配置 SS 后，每个动作都会发送到 SS，并且 PS 永远不会根据自己的记录进行回答<a href="#why-ps-never-decides" class="auto internal xref">Appendix A.1</a>。<a href="#section-9-7" class="pilcrow">¶</a></p>
+<div id="deferred-decisions">
+<section id="section-9.1">
+        <h3 id="name-deferred-decisions">
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-deferred-decisions" class="section-name selfRef">推迟的决定</a>
+        </h3>
+<p id="section-9.1-1">一个不能在PS的等待中回答的SS返回一个<code>202 Accepted</code>推迟反应 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>延期回应)<code>Location</code>并且<code>Retry-After</code>.PS通过签署的GET,与提出请求的同一身份签署,并没有发送任何实体。必须（MUST）验证该身份和必须（MUST）答案<code>unknown_pending</code><a href="#errors" class="auto internal xref">Section 15</a>终端响应是决定,<a href="#signed-decisions" class="auto internal xref">Section 9.4</a>.<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-2">PS 进行轮询，直到做出决定或直到智能体自己在 PS 处的待处理请求到期。此时，PS 认为 SS 无法做出此决定<a href="#unavailable" class="auto internal xref">Section 13</a>，并且 SS 之后返回的决定将被丢弃。<a href="#section-9.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ss-clarification">
+<section id="section-9.2">
+        <h3 id="name-clarification">
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-clarification" class="section-name selfRef">澄清</a>
+        </h3>
+<p id="section-9.2-1">需要智能体在决定之前回答问题的 SS 返回带有 <code>requirement=clarification</code> 和 <code>clarification</code> 正文的 <code>202 Accepted</code>，与 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 完全相同，需要澄清定义它，并在 <code>"status": "pending"</code> 旁边的正文中包含 <code>"decision": "clarify"</code>，因此四个响应读起来相似：<a href="#section-9.2-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-9.2-2">
+<pre>HTTP/1.1 202 Accepted
+Location: /pending/q7x2
+Retry-After: 0
+Cache-Control: no-store
+AAuth-Requirement: requirement=clarification
+Content-Type: application/json
+
+{
+  "sdi": "d-4d2a92",
+  "status": "pending",
+  "decision": "clarify",
+  "clarification": "Is the fare refundable?",
+  "timeout": 120
+}
+
+</pre><a href="#section-9.2-2" class="pilcrow">¶</a>
+</div>
+<p id="section-9.2-3">PS 将问题转发给其自己的待处理 URL 上的智能体，并通过签名的 POST 将智能体的答案转发回 SS 的待处理 URL（其中 <code>action</code> 为 <code>clarification_response</code> 或 <code>updated_request</code>），或者当智能体取消时，根据该文档中的智能体对澄清的响应，将签名的 DELETE 转发回来。然后 SS 做出决定，或者在 PS 执行的回合限制内进一步澄清。<a href="#section-9.2-3" class="pilcrow">¶</a></p>
+<p id="section-9.2-4">澄清是 SS 通过 PS 与特工交谈。不是党卫军在跟这个人说话；而是党卫军在跟这个人说话。即<code>ask</code>。<a href="#section-9.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="idempotence">
+<section id="section-9.3">
+        <h3 id="name-idempotence">
+<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-idempotence" class="section-name selfRef">幂等性</a>
+        </h3>
+<p id="section-9.3-1">根据<code>sdi</code>的重复监督请求，党卫军已经答复必须（MUST），并以相同的决定进行答复，并且在党卫军签署的地方，签署了相同的答复。党卫军仍在决定的<code>sdi</code>下的重复请求，得到了相同的<code>Location</code>答复<code>202</code>。 SS 保留其做出的决定至少直到该决定可能允许的任何令牌的<code>exp</code>，并且可以（MAY）保留更长时间。<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="signed-decisions">
+<section id="section-9.4">
+        <h3 id="name-signed-decisions">
+<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-signed-decisions" class="section-name selfRef">签署决定</a>
+        </h3>
+<p id="section-9.4-1">发布<code>jwks_uri</code>的SS使用HTTP 消息签名（<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>，第2.4节和第3节）对每个监管请求的终端响应进行签名，并在<code>jwks_uri</code>方案下在响应上使用<code>Signature-Key</code>标头标识签名密钥，命名其<code>issuer</code>和本文档的元数据文件：<a href="#section-9.4-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-9.4-2">
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Digest: sha-256=:X48E9qOokqqrvdts8nOJRJN3OWDUoyWxBf7kbu9DBPE=:
+Signature-Key: sig=jwks_uri;id="https://ss.example";
+    dwk="aauth-supervisor.json";kid="ss-key-1"
+Signature-Input: sig=("@status" "content-type" "content-digest"
+    "content-digest";req "@authority";req "@path";req);
+    created=1790600030;keyid="ss-key-1"
+Signature: sig=:...:
+
+{
+  "sdi": "d-4d2a91",
+  "decision": "allow",
+  "scope": "calendar.read"
+}
+
+</pre><a href="#section-9.4-2" class="pilcrow">¶</a>
+</div>
+<p id="section-9.4-3">PS 要求在请求上签名<code>Accept-Signature</code>（<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>，第 5.1 节），并命名其想要涵盖的组件。签名必须（MUST）覆盖<code>@status</code>、<code>content-type</code>和<code>content-digest</code>，以及应当（SHOULD）覆盖请求的<code>content-digest</code>、<code>@authority</code>和<code>@path</code>作为<code>;req</code>组件，它们将同步决策绑定到它应答的请求。在待处理的 URL 处返回的决定是对 PS 的 GET 的响应，其<code>;req</code>组件将其绑定到该轮询；监督请求的约束力是正文中的<code>sdi</code>。<a href="#section-9.4-3" class="pilcrow">¶</a></p>
+<p id="section-9.4-4">PS必须（MUST）根据密钥设置SS的元数据名称验证签名，并且必须（MUST）验证响应的<code>Signature-Key</code>中的<code>id</code>是它所调用的SS的<code>issuer</code>。未通过任一检查的签名响应将被视为<code>server_error</code>。来自发布<code>jwks_uri</code>的SS的未签名终端响应同样被视为<code>server_error</code>。<a href="#section-9.4-4" class="pilcrow">¶</a></p>
+<p id="section-9.4-5">PS 记录交换、签名时的请求以及收到的响应，作为决策的日志条目。响应本身识别了其签名者，因此可以稍后验证该条目，而无需知道当时配置了哪个 SS。<a href="#section-9.4-5" class="pilcrow">¶</a></p>
+<blockquote id="section-9.4-6">
+          <p id="section-9.4-6.1">编者注：<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>将<code>Signature-Key</code>定义为请求标头。该文档的问题跟踪器（第 43 期）中提议将其用于签名响应，以识别响应者，本节取决于它。<a href="#section-9.4-6.1" class="pilcrow">¶</a></p>
+</blockquote>
+</section>
+</div>
+</section>
+</div>
+
+<div id="mission-endpoint">
+<section id="section-10">
+      <h2 id="name-mission-endpoint">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-mission-endpoint" class="section-name selfRef">任务端点</a>
+      </h2>
+<p id="section-10-1">任务终点承载着任务本身的变化。它的 URL 形状和<code>action</code>鉴别器镜像 PS 自己的任务端点（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Mission），因此 PS 转发智能体发送的内容并添加信封。<a href="#section-10-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-3">
+        <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">请求</th>
+            <th class="text-left" rowspan="1" colspan="1">种类</th>
+            <th class="text-left" rowspan="1" colspan="1">回答</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>POST {mission_endpoint}</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">监督要求：提案</td>
+            <td class="text-left" rowspan="1" colspan="1">决定<a href="#ss-mission-proposal" class="auto internal xref">Section 10.1</a></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1"><code>POST {mission_endpoint}/{mission_s256}</code>与<code>action: approved</code></td>
+            <td class="text-left" rowspan="1" colspan="1">报告</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>201</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1"><code>POST {mission_endpoint}/{mission_s256}</code>与<code>action: update</code></td>
+            <td class="text-left" rowspan="1" colspan="1">监督要求</td>
+            <td class="text-left" rowspan="1" colspan="1">一个决定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1"><code>POST {mission_endpoint}/{mission_s256}</code>与<code>action: completion</code></td>
+            <td class="text-left" rowspan="1" colspan="1">监督要求</td>
+            <td class="text-left" rowspan="1" colspan="1">一个决定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1"><code>POST {mission_endpoint}/{mission_s256}</code>与<code>action: terminated</code></td>
+            <td class="text-left" rowspan="1" colspan="1">报告</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>201</code>
+</td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-10-3"><code>action</code>是针对任务 URL 的请求必需（REQUIRED），SS 必须（MUST）用<code>invalid_request</code>拒绝丢失或无法识别的<code>action</code>。<a href="#section-10-3" class="pilcrow">¶</a></p>
+<div id="ss-mission-proposal">
+<section id="section-10.1">
+        <h3 id="name-proposal">
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-proposal" class="section-name selfRef">提案</a>
+        </h3>
+<p id="section-10.1-1">PS转发智能体提案：<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-10.1-2">
+<pre>POST /mission HTTP/1.1
+Host: ss.example
+Content-Type: application/json
+Prefer: wait=30
+Accept-Signature: sig=("@status" "content-type" "content-digest"
+    "content-digest";req "@authority";req "@path";req)
+Signature-Key: sig=jwks_uri;id="https://ps.example";
+    dwk="aauth-person.json";kid="key-1"
+
+{
+  "sdi": "d-7a1c02",
+  "iat": 1790600000,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "agent_token": "eyJhbGc...",
+  "description": "# Plan Japan Vacation\n\nPlan and book a trip to Japan next month for 2 adults. Budget around $5k. Propose an itinerary before booking.",
+  "tools": [
+    { "name": "WebSearch", "description": "Search the web" },
+    { "name": "BookFlight", "description": "Book flights" }
+  ],
+  "resources": [
+    "https://flights.example",
+    "https://hotels.example"
+  ]
+}
+
+</pre><a href="#section-10.1-2" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-10.1-3.1"><code>agent_token</code>（必需（REQUIRED））：智能体出示的智能体令牌。它带有智能体提供方所声称的任何姿态，而党卫军是评估它们的一方。<a href="#section-10.1-3.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-10.1-3.2"><code>description</code>、<code>tools</code>、<code>resources</code>：智能体寄出。<a href="#section-10.1-3.2" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-10.1-4"><code>allow</code>携带批准的任务，在成员中PS写入任务blob：<a href="#section-10.1-4" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-10.1-5">
+<pre>{
+  "sdi": "d-7a1c02",
+  "decision": "allow",
+  "description": "# Plan Japan Vacation\n\nPlan and book a trip to Japan next month for 2 adults. Budget $5,000. Propose an itinerary before booking. Do not book non-refundable fares.",
+  "approved_tools": [
+    { "name": "WebSearch", "description": "Search the web" }
+  ],
+  "approved_resources": [
+    "https://flights.example",
+    "https://hotels.example"
+  ],
+  "expires_at": "2026-11-01T00:00:00Z"
+}
+
+</pre><a href="#section-10.1-5" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-10.1-6.1"><code>description</code>（必需（REQUIRED））：批准的描述。 可以（MAY）与提案不同。<a href="#section-10.1-6.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-10.1-6.2"><code>approved_tools</code>（可选（OPTIONAL））：所提议工具的子集或细化。缺席意味着没有预先批准。<a href="#section-10.1-6.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-10.1-6.3"><code>approved_resources</code>（可选（OPTIONAL））：PS 批准时要发行用户身份令牌的资源。<a href="#section-10.1-6.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-10.1-6.4"><code>expires_at</code>（可选（OPTIONAL））：任务结束时。<a href="#section-10.1-6.4" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-10.1-7">PS 从这些中组装任务 blob，计算<code>s256</code>，发出用户身份令牌，记录任务，并将批准返回给智能体，所有这些都按照 AAuth 协议的定义。党卫军精炼； PS构建。<a href="#section-10.1-7" class="pilcrow">¶</a></p>
+<p id="section-10.1-8"><code>ask</code>可以（MAY）携带着<code>proposed</code>下的相同成员。 PS 将它们作为主管提出的改进方案呈现给该人员，该人员确认或编辑它们，然后 PS 根据该人员批准的内容构建 blob。<a href="#section-10.1-8" class="pilcrow">¶</a></p>
+<p id="section-10.1-9">A<code>deny</code>结束提案。 PS 将拒绝返回给智能体，并带有<code>reason</code>（如果有的话）。<a href="#section-10.1-9" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="approved">
+<section id="section-10.2">
+        <h3 id="name-approved">
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-approved" class="section-name selfRef">已批准</a>
+        </h3>
+<p id="section-10.2-1">一旦 PS 建立并记录了任务，它就会报告：<a href="#section-10.2-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-10.2-2">
+<pre>{
+  "action": "approved",
+  "id": "e-9b2f",
+  "sdi": "d-7a1c02",
+  "iat": 1790600045,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "mission": "eyJhZ2VudCI6ImFhdXRoOmFzc2lzdGFudEBhZ2VudC5leGFtcGxlIiwiYXBwcm92..."
+}
+
+</pre><a href="#section-10.2-2" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-10.2-3.1"><code>sdi</code>：本次批准所依据的提案决定。<a href="#section-10.2-3.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-10.2-3.2"><code>s256</code>和<code>mission</code>：返回给智能体的任务标识符和 blob 字节。 SS应当（SHOULD）验证<code>s256</code>是<code>mission</code>的摘要。<a href="#section-10.2-3.2" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-10.2-4">党卫军回答<code>201 Created</code>。从这里开始，SS 就得到了后面的每一个<code>mission_s256</code>所指的确切字节。<a href="#section-10.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="update">
+<section id="section-10.3">
+        <h3 id="name-update">
+<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-update" class="section-name selfRef">更新</a>
+        </h3>
+<p id="section-10.3-1">PS 将智能体的更新转发到<code>{mission_endpoint}/{mission_s256}</code>，连同<code>action: update</code>和智能体的<code>description</code>。党卫军做出了决定。在<code>allow</code>，PS接受更新，将其附加到任务日志中，并将其<code>s256</code>返回给智能体。 <code>ask</code>，该人在PS上评论了它。决定可以（MAY）缩小范围：是否接受更新。<a href="#section-10.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="completion">
+<section id="section-10.4">
+        <h3 id="name-completion">
+<a href="#section-10.4" class="section-number selfRef">10.4. </a><a href="#name-completion" class="section-name selfRef">完成</a>
+        </h3>
+<p id="section-10.4-1">PS转发智能体的完成建议<code>action: completion</code>和智能体的<code>summary</code>。 <code>allow</code>，PS以<code>completed</code>理由终止任务，返回<code>200 OK</code>给Agent，然后上报终止<a href="#ss-mission-terminated" class="auto internal xref">Section 10.5</a>。 <code>ask</code>日，当事人在PS处查看摘要，并可在接受前通过澄清聊天向智能体提问； PS报告结果见<code>decision.resolved</code>。在<code>deny</code>，任务保持活跃并通知特工。<a href="#section-10.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ss-mission-terminated">
+<section id="section-10.5">
+        <h3 id="name-terminated">
+<a href="#section-10.5" class="section-number selfRef">10.5. </a><a href="#name-terminated" class="section-name selfRef">终止</a>
+        </h3>
+<p id="section-10.5-1">当任务因任何原因结束时，PS 会从任务管理的<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>终止原因中报告<code>action: terminated</code>和<code>reason</code>。党卫军回答<code>201 Created</code>和可以（MAY）放弃它为任务保留的东西。<a href="#section-10.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="decision-endpoint">
+<section id="section-11">
+      <h2 id="name-decision-endpoint">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-decision-endpoint" class="section-name selfRef">决策端点</a>
+      </h2>
+<p id="section-11-1">决策端点在人的权限下进行行为，无论是否有任务。每个请求都是一个监督请求，由<code>act</code>成员命名。 PS转发智能体提供的令牌和正文，因此SS看到PS看到的东西。<a href="#section-11-1" class="pilcrow">¶</a></p>
+<div id="person-token">
+<section id="section-11.1">
+        <h3 id="name-person-token">
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-person-token" class="section-name selfRef">用户身份令牌</a>
+        </h3>
+<div class="lang-json sourcecode" id="section-11.1-1">
+<pre>{
+  "sdi": "d-4d2a91",
+  "act": "person_token",
+  "iat": 1790600100,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "agent_token": "eyJhbGc...",
+  "resource": "https://calendar.example",
+  "upstream_token": "eyJhbGc..."
+}
+
+</pre><a href="#section-11.1-1" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-11.1-2.1"><code>resource</code>（必需（REQUIRED））：用户身份令牌所针对的资源。<a href="#section-11.1-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-11.1-2.2"><code>agent_token</code>（必需（REQUIRED））：提交的智能体令牌。<a href="#section-11.1-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-11.1-2.3"><code>upstream_token</code>（可选（OPTIONAL））：当请求是智能体发送的调用链的一部分时出现。<a href="#section-11.1-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-11.1-2.4"><code>subagent_token</code>（可选（OPTIONAL））：当父智能体请求子智能体时出现，如智能体发送的那样。<a href="#section-11.1-2.4" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-11.1-3"><code>allow</code>可以（MAY）携带<code>exp</code>，不晚于发行令牌<code>exp</code>必须（MUST）的时间。<a href="#section-11.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="auth-token">
+<section id="section-11.2">
+        <h3 id="name-auth-token">
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-auth-token" class="section-name selfRef">授权令牌</a>
+        </h3>
+<div class="lang-json sourcecode" id="section-11.2-1">
+<pre>{
+  "sdi": "d-4d2a92",
+  "act": "auth_token",
+  "iat": 1790600200,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "agent_token": "eyJhbGc...",
+  "resource_token": "eyJhbGc...",
+  "presented_token": "eyJhbGc...",
+  "justification": "I need to read your calendar to find a week with no meetings."
+}
+
+</pre><a href="#section-11.2-1" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-11.2-2.1"><code>resource_token</code>、<code>presented_token</code>（必需（REQUIRED））：作为智能体发送的。资源令牌承载着资源、其所需的范围以及资源所附加的任何预算或其他要求。<a href="#section-11.2-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-11.2-2.2"><code>upstream_token</code>、<code>subagent_token</code>（可选（OPTIONAL））：同上。<a href="#section-11.2-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-11.2-2.3"><code>justification</code>（可选（OPTIONAL））：智能体发送的理由。<a href="#section-11.2-2.3" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-11.2-3"><code>allow</code>可以（MAY）携带<code>scope</code>，范围比请求的资源令牌窄，以及<code>exp</code>。 PS 将它们应用于它发出的授权令牌，或者将它们传递给与其联合的 AS，AS 接受它们； PS如何缩小联邦请求是AS的事，这里不讨论<a href="#section-11.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="permission">
+<section id="section-11.3">
+        <h3 id="name-permission">
+<a href="#section-11.3" class="section-number selfRef">11.3. </a><a href="#name-permission" class="section-name selfRef">许可</a>
+        </h3>
+<div class="lang-json sourcecode" id="section-11.3-1">
+<pre>{
+  "sdi": "d-4d2a93",
+  "act": "permission",
+  "iat": 1790600300,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "action": "SendEmail",
+  "description": "Send the proposed itinerary to the user",
+  "parameters": {
+    "to": "user@example.com",
+    "subject": "Japan trip itinerary"
+  }
+}
+
+</pre><a href="#section-11.3-1" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-11.3-2.1"><code>action</code>、<code>description</code>、<code>parameters</code>：作为智能体将它们发送到PS的权限端点。<a href="#section-11.3-2.1" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-11.3-3">智能体的<code>allow</code>变为<code>permission: granted</code>； a <code>deny</code> 与 <code>reason</code> 一起变成<code>permission: denied</code>。<a href="#section-11.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="event-endpoint">
+<section id="section-12">
+      <h2 id="name-event-endpoint">
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-event-endpoint" class="section-name selfRef">事件端点</a>
+      </h2>
+<p id="section-12-1">事件端点携带发生的事情。每个请求都是一份带有<code>event</code>成员的报告，而党卫军则以没有主体的方式回答<code>201 Created</code>。党卫军并不决定事件；它记录下来，并在以后的决策中使用它。可以（MAY）。<a href="#section-12-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-4">
+        <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">
+              <code>event</code>
+</th>
+            <th class="text-left" rowspan="1" colspan="1">会员</th>
+            <th class="text-left" rowspan="1" colspan="1">含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>person_token.issued</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>sdi</code>, <code>jti</code>, <code>aud</code>, <code>exp</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">PS根据决定发行用户身份令牌<code>sdi</code></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>auth_token.issued</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>sdi</code>, <code>jti</code>, <code>aud</code>, <code>scope</code>, <code>exp</code>, <code>issuer</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">PS 发布了一个 auth token，或者 AS 在 PS 的联邦上发布了一个 auth token，参见<code>sdi</code>； <code>issuer</code>是PS还是AS</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>decision.resolved</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1"><a href="#event-decision-resolved" class="auto internal xref">Section 12.1</a></td>
+            <td class="text-left" rowspan="1" colspan="1">该人在<code>ask</code>之后或当 SS 无法使用时做出的决定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>audit.recorded</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>action</code>, <code>description</code>, <code>parameters</code>, <code>result</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">智能体在 PS 的审核端点处记录了发送的操作</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>interaction.requested</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>type</code>, <code>url</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">客服人员要求 PS 将交互转发给此人，PS 照做了。不是决定<a href="#why-interaction-is-an-event" class="auto internal xref">Appendix A.7</a></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>agent.bound</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>agent_iss</code>, <code>agent_sub</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">PS 在首次批准时将智能体与该人绑定</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>revocation.received</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>token_type</code>, <code>iss</code>, <code>jti</code>, <code>exp</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">PS 收到撤销：来自智能体提供方的智能体令牌，或来自资源的资源令牌。党卫军被告知；它不参与级联</td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-12-3">每个活动都带有信封<a href="#envelope" class="auto internal xref">Section 7.2</a>。中继交互的<code>code</code>不转发。<a href="#section-12-3" class="pilcrow">¶</a></p>
+<div id="event-decision-resolved">
+<section id="section-12.1">
+        <h3 id="name-decision-resolved">
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-decision-resolved" class="section-name selfRef">决定已解决</a>
+        </h3>
+<p id="section-12.1-1">在<code>ask</code>之后，以及由于 SS 不可用而导致 PS 向该人做出的任何决定之后<a href="#unavailable" class="auto internal xref">Section 13</a>，PS 会报告该人的决定：<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-12.1-2">
+<pre>{
+  "event": "decision.resolved",
+  "id": "e-c3d4",
+  "sdi": "d-4d2a91",
+  "iat": 1790600130,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "agent": "aauth:assistant@agent.example",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "answer": "allow",
+  "apply": "mission",
+  "recommendation": "deny",
+  "transcript": [
+    { "from": "person", "text": "Is this fare refundable?" },
+    { "from": "agent", "text": "Yes, fully refundable until 48 hours before departure." }
+  ]
+}
+
+</pre><a href="#section-12.1-2" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-12.1-3.1"><code>answer</code>（必需（REQUIRED））：<code>allow</code>或<code>deny</code>，或<code>abandoned</code>，当该人在请求过期之前没有答复时。<a href="#section-12.1-3.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.2"><code>apply</code>（可选（OPTIONAL））：到达的人给出了答案<a href="#apply" class="auto internal xref">Section 12.2</a>。缺席指<code>once</code>。<a href="#section-12.1-3.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.3"><code>recommendation</code>（可选（OPTIONAL））：党卫军在<code>ask</code>中给出的建议，与此相呼应，以便党卫军可以将其政策与该人的回答进行比较。<a href="#section-12.1-3.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.4"><code>proposed</code>（可选（OPTIONAL））：对于任务提案，经过任何编辑后，经批准者的细化。<a href="#section-12.1-3.4" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.5"><code>transcript</code>（可选（OPTIONAL））：本人与 PS 处智能体之间的澄清聊天（如有），按顺序排列。每个条目都有<code>from</code>、<code>person</code>或<code>agent</code>之一，以及<code>text</code>、Markdown。<a href="#section-12.1-3.5" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.6"><code>supervisor</code>（可选（OPTIONAL））：<code>unavailable</code>当PS把行为交给该人时，因为它无法到达SS。这种情况下没有<code>recommendation</code>。<a href="#section-12.1-3.6" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.1-3.7"><code>reason</code>(可选（OPTIONAL）一个原因,马克唐。可以（MAY）提供一个理性领域,不得（MUST NOT）需要一个。<a href="#section-12.1-3.7" class="pilcrow">¶</a></li>
+        </ul>
+</section>
+</div>
+<div id="apply">
+<section id="section-12.2">
+        <h3 id="name-reach-of-an-answer">
+<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-reach-of-an-answer" class="section-name selfRef">得出答案</a>
+        </h3>
+<p id="section-12.2-1">当 PS 在<code>ask</code>之后向人们提出一个行为时，它可以（MAY）为他们提供了一个选择，即他们的答案达到了多远。该人的选择作为<code>decision.resolved</code>中的<code>apply</code>返回给SS，SS记住并将其应用到后面的行为<a href="#why-ps-never-decides" class="auto internal xref">Appendix A.1</a>中。 PS 没有任何作用。<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<p id="section-12.2-2">SS 知道它的策略可以匹配什么，而 PS 不知道，因此 SS 命名选择。一个<code>ask</code>可以（MAY）携带<code>apply_options</code>，一个数组对象，每个对象有一个<code>value</code>SS会识别和一个<code>label</code>，Markdown，PS显示的人：<a href="#section-12.2-2" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-12.2-3">
+<pre>{
+  "sdi": "d-4d2a91",
+  "decision": "ask",
+  "summary": "The agent wants to book a $3,200 refundable fare.",
+  "apply_options": [
+    { "value": "once", "label": "This booking only" },
+    { "value": "refundable-under-4k", "label": "Any refundable fare under $4,000 on this trip" },
+    { "value": "mission", "label": "Anything else this agent asks on this trip" }
+  ]
+}
+
+</pre><a href="#section-12.2-3" class="pilcrow">¶</a>
+</div>
+<p id="section-12.2-4">PS 显示标签并将所选的<code>value</code>返回为<code>apply</code>。当<code>ask</code>不带<code>apply_options</code>时，PS可以（MAY）提供这三个，其含义是固定的：<a href="#section-12.2-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-12.2-5.1"><code>once</code>：仅此行为。<a href="#section-12.2-5.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.2-5.2"><code>mission</code>：在该使命下的每一次此类行为，直至终止。<a href="#section-12.2-5.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-12.2-5.3"><code>always</code>：该特工的每一次此类行为，无论是否有任何使命，直到该人改变为止。<a href="#section-12.2-5.3" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-12.2-6"><code>mission</code>、<code>always</code>的“这种”是什么意思，由党卫军决定，因为是党卫军适用的。提供它们的 PS 应当（SHOULD）如上所述，不再精确。<a href="#section-12.2-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="unavailable">
+<section id="section-13">
+      <h2 id="name-unavailable-supervisor">
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-unavailable-supervisor" class="section-name selfRef">没有空的主管</a>
+      </h2>
+<p id="section-13-1">当PS无法达成决定时,SS无法做出决定:连接失败或时机关闭,响应是错误的,SS回答 <code>server_error</code>,或SS回答 <code>rate_limited</code> <code>Retry-After</code> 经过智能体的请求会过期。一个回答 <code>202</code>的SS并不不可用;PS调查它描述为 <a href="#deferred-decisions" class="auto internal xref">Section 9.1</a>,并且只有当智能体的请求会过期时才无法做出决定。<a href="#section-13-1" class="pilcrow">¶</a></p>
+<p id="section-13-2">当 SS 不可用时，PS 会将操作交给该人员，就像未配置 SS 时一样。 <code>sdi</code>成立，PS的日志条目记录没有咨询SS，当SS再次可达时，PS在<code>decision.resolved</code>中用<code>supervisor: unavailable</code>报告结果。无法发送的事件将按顺序发送。<a href="#section-13-2" class="pilcrow">¶</a></p>
+<p id="section-13-3">在党卫军缺席的情况下，社会党不会做出决定。它询问人或者等待。<a href="#section-13-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="replay">
+<section id="section-14">
+      <h2 id="name-replay-and-recovery">
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-replay-and-recovery" class="section-name selfRef">重播和恢复</a>
+      </h2>
+<p id="section-14-1">SS 持有状态：它所看到的任务、在任务下发出的令牌、该人先前给出的答案的范围。 PS 可以在 SS 不询问的情况下为 SS 提供最新信息，因为 SS 从不调用 PS。<a href="#section-14-1" class="pilcrow">¶</a></p>
+<p id="section-14-2">路由改变。当智能体的决策SS发生变化时，PS在任何新的行为之前发送新的SS：智能体的为<code>agent.bound</code>；对于每个活动任务，<code>action: approved</code>带有 blob 和<code>s256</code>，后面是按顺序排列的任务日志条目，每个条目都是事件或报告；每个未完成的令牌的<code>person_token.issued</code>和<code>auth_token.issued</code>。每个重播事件的 <code>id</code> 是它所拥有的 <code>id</code>，或者如果该条目早于其记录之一，则 PS 铸造一个。 <a href="#section-14-2" class="pilcrow">¶</a></p>
+<p id="section-14-3">未知的任务。当SS用<code>unknown_mission</code><a href="#errors" class="auto internal xref">Section 15</a>应答请求时，PS如上所述重放该任务，然后在相同的<code>sdi</code>或<code>id</code>下重新发送请求。<a href="#section-14-3" class="pilcrow">¶</a></p>
+<p id="section-14-4">PS的任务日志具有权威性<a href="#why-ps-authoritative" class="auto internal xref">Appendix A.3</a>。 Replay就是PS给SS一份副本；这并不是党卫军成为党卫队的记录。<a href="#section-14-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="errors">
+<section id="section-15">
+      <h2 id="name-errors">
+<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-errors" class="section-name selfRef">错误</a>
+      </h2>
+<p id="section-15-1">错误响应使用格式<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，错误响应格式。签名未验证的请求将使用 <code>Signature-Error</code> 标头 (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>) 进行应答<code>401</code>。<a href="#section-15-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-5">
+        <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">错误</th>
+            <th class="text-left" rowspan="1" colspan="1">状态</th>
+            <th class="text-left" rowspan="1" colspan="1">含义</th>
+            <th class="text-left" rowspan="1" colspan="1">PS动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>invalid_request</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">400</td>
+            <td class="text-left" rowspan="1" colspan="1">身体畸形、成员失踪、无法识别<code>action</code>、<code>act</code>或<code>event</code></td>
+            <td class="text-left" rowspan="1" colspan="1">记录它并将 SS 视为无法执行此操作。是PS缺陷或者版本不匹配，重试也无济于事</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>unsupported_iss</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">403</td>
+            <td class="text-left" rowspan="1" colspan="1">SS 不接受来自此 PS 的请求</td>
+            <td class="text-left" rowspan="1" colspan="1">将 SS 视为不可用，并告诉该人 SS 已断开配对</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>unknown_sub</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">404</td>
+            <td class="text-left" rowspan="1" colspan="1">党卫军接受此PS，但与此无关<code>sub</code></td>
+            <td class="text-left" rowspan="1" colspan="1">连接<a href="#connect" class="auto internal xref">Section 8</a>，然后在相同的<code>sdi</code>或<code>id</code>下重新发送</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>unknown_mission</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">404</td>
+            <td class="text-left" rowspan="1" colspan="1">党卫军没有<code>mission_s256</code>的记录</td>
+            <td class="text-left" rowspan="1" colspan="1">重播任务，然后重新发送<a href="#replay" class="auto internal xref">Section 14</a></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>unknown_pending</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">404</td>
+            <td class="text-left" rowspan="1" colspan="1">轮询或澄清回复指定了 SS 不持有的待处理 URL，或者轮询者不是请求者</td>
+            <td class="text-left" rowspan="1" colspan="1">将 SS 视为无法执行此操作</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>rate_limited</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">429</td>
+            <td class="text-left" rowspan="1" colspan="1">党卫军暂时不会从这个 PS 中获取更多。 <code>Retry-After</code>是必需（REQUIRED）</td>
+            <td class="text-left" rowspan="1" colspan="1">等待<code>Retry-After</code>；如果超过了智能体的请求期限，则不可用</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>server_error</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">500</td>
+            <td class="text-left" rowspan="1" colspan="1">内部故障</td>
+            <td class="text-left" rowspan="1" colspan="1">将 SS 视为无法执行此操作</td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-15-3">轮询待处理 URL 使用 AAuth 协议的轮询错误代码。不在本表中的状态或错误被视为<code>server_error</code>。<a href="#section-15-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="security-considerations">
+<section id="section-16">
+      <h2 id="name-security-considerations">
+<a href="#section-16" class="section-number selfRef">16. </a><a href="#name-security-considerations" class="section-name selfRef">安全考虑</a>
+      </h2>
+<div id="the-supervisor-holds-the-person-s-authority">
+<section id="section-16.1">
+        <h3 id="name-the-supervisor-holds-the-pe">
+<a href="#section-16.1" class="section-number selfRef">16.1. </a><a href="#name-the-supervisor-holds-the-pe" class="section-name selfRef">主管拥有该人的权力</a>
+        </h3>
+<p id="section-16.1-1">党卫军代表该人决定路由到它的每个特工可以做什么。一个妥协的党卫军可以允许该人可以允许的任何事情，也可以拒绝一切。这与受损的 PS 拥有的同意权相同，由第二方持有。选择 SS 的人就是选择谁来行使他们的判断力，PS 应当（SHOULD）在该人注册时就清楚地表明了这一点。<a href="#section-16.1-1" class="pilcrow">¶</a></p>
+<p id="section-16.1-2">党卫军无法行动；它只能回答。它不发行令牌，不到达任何资源，也不调用任何人<a href="#why-ss-never-calls" class="auto internal xref">Appendix A.4</a>。它允许的所有内容均由 PS 发布，受智能体要求的限制，并可由 AAuth 协议命名的各方在 PS 上撤销。<a href="#section-16.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="forwarded-tokens">
+<section id="section-16.2">
+        <h3 id="name-forwarded-tokens">
+<a href="#section-16.2" class="section-number selfRef">16.2. </a><a href="#name-forwarded-tokens" class="section-name selfRef">转发令牌</a>
+        </h3>
+<p id="section-16.2-1">监督请求携带智能体令牌、资源令牌和智能体发送的令牌。每个都通过其<code>cnf</code>绑定到智能体的密钥，并且对于没有该密钥的持有者来说是没有用的。党卫军向他们学习；它无法呈现它们。仅限<code>jti</code>活动名称发行令牌。<a href="#section-16.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="connect-1">
+<section id="section-16.3">
+        <h3 id="name-connect-2">
+<a href="#section-16.3" class="section-number selfRef">16.3. </a><a href="#name-connect-2" class="section-name selfRef">连接</a>
+        </h3>
+<p id="section-16.3-1">连接时的交互是人们在他们选择的服务器上确认 PS 在那里代表他们讲话。能够完成该人未发起的<code>sub</code>交互的攻击者将拥有他们控制的 PS 被接受为该人的。 SS必须（MUST）显示连接PS的<code>issuer</code>和<code>name</code>确认，而应当（SHOULD）显示<code>code</code>，因此该人可以识别他们没有启动的连接。 AAuth协议中的交互代码误导适用。<a href="#section-16.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="response-authenticity">
+<section id="section-16.4">
+        <h3 id="name-response-authenticity">
+<a href="#section-16.4" class="section-number selfRef">16.4. </a><a href="#name-response-authenticity" class="section-name selfRef">响应真实性</a>
+        </h3>
+<p id="section-16.4-1">通过 TLS 到达 PS 从个人注册中解析的来源，未签名的决定在到达时是真实的。当日志条目被不在连接上的人读取时，签名的决定是真实的。必须显示其主管所说的内容的 PS 应当（SHOULD）需要具有 <code>jwks_uri</code> 的 SS。检查响应的<code>id</code>是 SS，PS 称为<a href="#signed-decisions" class="auto internal xref">Section 9.4</a>，这可以阻止一个 SS 签署的决定被呈现为另一个的决定。<a href="#section-16.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="egress">
+<section id="section-16.5">
+        <h3 id="name-egress">
+<a href="#section-16.5" class="section-number selfRef">16.5. </a><a href="#name-egress" class="section-name selfRef">出口</a>
+        </h3>
+<p id="section-16.5-1">这个人命名了党卫军，任何人都可以管理党卫军。发布到 SS 元数据指定的任何端点的 PS 可能会被诱导将签名的请求发送到它不应到达的地址。在 PS 获取 SS 的元数据或调用其中的端点之前，应用<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>的出口准入规则。<a href="#section-16.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="privacy-considerations">
+<section id="section-17">
+      <h2 id="name-privacy-considerations">
+<a href="#section-17" class="section-number selfRef">17. </a><a href="#name-privacy-considerations" class="section-name selfRef">隐私考虑</a>
+      </h2>
+<div id="what-the-supervisor-sees">
+<section id="section-17.1">
+        <h3 id="name-what-the-supervisor-sees">
+<a href="#section-17.1" class="section-number selfRef">17.1. </a><a href="#name-what-the-supervisor-sees" class="section-name selfRef">主管看到什么</a>
+        </h3>
+<p id="section-17.1-1">SS 可以看到 PS 为路由到它的特工提供的所有内容：任务文本、理由、特工获得的资源、采取的行动以及人员的决定。这就是重点；主管看到的东西越少，他的决定就越少。这是个人自己选择的一方查看，由智能体智能体<a href="#routing" class="auto internal xref">Section 6</a>，PS应当（SHOULD）在该人注册SS时这么说。<a href="#section-17.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="identifiers">
+<section id="section-17.2">
+        <h3 id="name-identifiers">
+<a href="#section-17.2" class="section-number selfRef">17.2. </a><a href="#name-identifiers" class="section-name selfRef">标识符</a>
+        </h3>
+<p id="section-17.2-1">PS 发送的<code>sub</code>是定向到 SS 的，不会出现在其他地方。在监督请求中转发的令牌携带其自己受众的定向标识符，并且 SS 可以轻松地将它们关联起来，因为每个请求都命名相同的<code>sub</code>。向自己的主管隐瞒这一点不会有任何好处，也不会造成任何损失：其他方不会收到党卫军的<code>sub</code>。<a href="#section-17.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="organizational-supervisors">
+<section id="section-17.3">
+        <h3 id="name-organizational-supervisors">
+<a href="#section-17.3" class="section-number selfRef">17.3. </a><a href="#name-organizational-supervisors" class="section-name selfRef">组织主管</a>
+        </h3>
+<p id="section-17.3-1">当一个组织将其人员的智能体路由到它所运营的党卫军时，该组织就会看到党卫军所看到的东西。连接处的<code>tenant</code>是党卫军如何知道自己具有这种地位的。组织可以合法查看其成员智能体的信息不在本文件范围内。<a href="#section-17.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="iana-considerations">
+<section id="section-18">
+      <h2 id="name-iana-considerations">
+<a href="#section-18" class="section-number selfRef">18. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 事项</a>
+      </h2>
+<div id="well-known-uri-registration">
+<section id="section-18.1">
+        <h3 id="name-well-known-uri-registration">
+<a href="#section-18.1" class="section-number selfRef">18.1. </a><a href="#name-well-known-uri-registration" class="section-name selfRef">众所周知的 URI 注册</a>
+        </h3>
+<p id="section-18.1-1">本规范根据<span>[<a href="#RFC8615" class="cite xref">RFC8615</a>]</span>注册了以下众所周知的URI：<a href="#section-18.1-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-6">
+          <caption><a href="#table-6" class="selfRef">Table 6</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">URI 后缀</th>
+              <th class="text-left" rowspan="1" colspan="1">变更控制器</th>
+              <th class="text-left" rowspan="1" colspan="1">参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>aauth-supervisor.json</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">IETF</td>
+              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#ss-metadata" class="auto internal xref">Section 5</a></td>
+            </tr>
+          </tbody>
+        </table></div>
+</section>
+</div>
+</section>
+</div>
+
+<div id="implementation-status">
+<section id="section-19">
+      <h2 id="name-implementation-status">
+<a href="#section-19" class="section-number selfRef">19. </a><a href="#name-implementation-status" class="section-name selfRef">实现现状</a>
+      </h2>
+<p id="section-19-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-19-1" class="pilcrow">¶</a></p>
+<p id="section-19-2">在撰写本文时，还没有该规范的已知实现。<a href="#section-19-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="document-history">
+<section id="section-20">
+      <h2 id="name-document-history">
+<a href="#section-20" class="section-number selfRef">20. </a><a href="#name-document-history" class="section-name selfRef">文档修订历史</a>
+      </h2>
+<p id="section-20-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-20-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-20-2.1">-00：初始版本。监管元数据、连接、三个端点、监管决策、事件、重播、签名决策。<a href="#section-20-2.1" class="pilcrow">¶</a></li>
+      </ul>
+</section>
+</div>
+
+<div id="acknowledgments">
+<section id="section-21">
+      <h2 id="name-acknowledgments">
+<a href="#section-21" class="section-number selfRef">21. </a><a href="#name-acknowledgments" class="section-name selfRef">致谢</a>
+      </h2>
+<p id="section-21-1">待定<a href="#section-21-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<section id="section-22">
+      <h2 id="name-normative-references">
+<a href="#section-22" class="section-number selfRef">22. </a><a href="#name-normative-references" class="section-name selfRef">规范性参考文献</a>
+      </h2>
+<dl class="references">
+<dt id="I-D.hardt-httpbis-signature-key">[I-D.hardt-httpbis-signature-key]</dt>
+      <dd><span class="refAuthor">Hardt, D.</span>和<span class="refAuthor">T. Meunier</span>，“HTTP签名密钥”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
+      <dd><span class="refAuthor">Hardt, D.</span>、“AAuth协议”、<time datetime="2026" class="refDate">2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC7240">[RFC7240]</dt>
+      <dd><span class="refAuthor">Snell, J.</span>，“HTTP 首选标头”，RFC 7240，DOI 10.17487/RFC7240，<time datetime="2014-06" class="refDate">June 2014</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7240">https://www.rfc-editor.org/info/rfc7240</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC8615">[RFC8615]</dt>
+      <dd><span class="refAuthor">Nottingham, M.</span>，“众所周知的统一资源标识符（URI）”，RFC 8615，DOI 10.17487/RFC8615，<time datetime="2019-05" class="refDate">May 2019</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc8615">https://www.rfc-editor.org/info/rfc8615</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9421">[RFC9421]</dt>
+    <dd><span class="refAuthor">Backman, A., Ed.</span>、<span class="refAuthor">Richer, J., Ed.</span>和<span class="refAuthor">M. Sporny</span>，“HTTP 消息签名”，RFC 9421，DOI 10.17487/RFC9421，<time datetime="2024-02" class="refDate">February 2024</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9421">https://www.rfc-editor.org/info/rfc9421</a>&gt;。</dd>
+<dd class="break"></dd>
+</dl>
+</section>
+
+<div id="design-rationale">
+<section id="appendix-A">
+      <h2 id="name-design-rationale">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-design-rationale" class="section-name selfRef">设计理由</a>
+      </h2>
+<div id="why-ps-never-decides">
+<section id="appendix-A.1">
+        <h3 id="name-why-the-ps-never-decides">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-the-ps-never-decides" class="section-name selfRef">为什么 PS 永远不会做出决定</a>
+        </h3>
+<p id="appendix-A.1-1">一个 PS 本身应用该人的一些长期决策并转发其余部分，该 PS 将保留该人政策的一部分，而 SS 则保留另一部分。这样，该人就无法在不丢失 PS 所持有内容的情况下更换其主管，而且双方都无法获得决定如何达成的完整记录。将每项行为路由到 SS 将策略保留在一个地方，并使 PS 成为协议所希望的样子：验证、发布和记录的一方，而无需自己进行判断。 因此，答案的范围<a href="#apply" class="auto internal xref">Section 12.2</a>被传递给SS并在那里应用，而没有SS的人则得不到答案。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-three-endpoints">
+<section id="appendix-A.2">
+        <h3 id="name-why-three-endpoints">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-three-endpoints" class="section-name selfRef">为什么三个端点</a>
+        </h3>
+<p id="appendix-A.2-1">带有鉴别器的一个端点将承载所有内容，并且实现者以任何一种方式编写一个调度。这三者是根据返回的内容来划分的：任务型答案、决定或确认。活动量大且一劳永逸；决策很少且受延迟限制。单独的 URL 可以单独部署、扩展和限制速率，并让任务端点镜像 PS 自己的端点，因此其形状已经已知。<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-ps-authoritative">
+<section id="appendix-A.3">
+        <h3 id="name-why-the-ps-is-authoritative">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-why-the-ps-is-authoritative" class="section-name selfRef">为什么PS具有权威性</a>
+        </h3>
+<p id="appendix-A.3-1">一个人可能没有 SS，一个或多个，每个特工一个。只有PS才能看到这个人的每一个行为，所以只有PS才能保持整个记录。党卫军拥有它所需要的东西，并且可能会在任务结束时放弃任务。重播使任何 SS 都来自 PS 的记录。 SS 持有的记录还需要 PS 从 SS 读取，而 SS 是 PS 信任的应答方，而不是 PS 信任的可访问方。<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-ss-never-calls">
+<section id="appendix-A.4">
+        <h3 id="name-why-the-ss-never-calls-the-">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-the-ss-never-calls-the-" class="section-name selfRef">为什么党卫军从不打电话给PS</a>
+        </h3>
+<p id="appendix-A.4-1">可以呼叫 PS 的 SS 需要 PS 信任的密钥、PS 上用于 SS 可以执行的操作的授权模型以及人员绑定它的方法。党卫军需要说的一切都适合回应：决定、改进、向特工提出的问题。在文档定义的授权模型下，它不能在响应中执行的操作（例如事件之间的操作）属于任务控制。没有入站呼叫的 SS 除了其应答之外也没有针对 PS 的攻击面。<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-the-sdi-is-minted-by-the-ps">
+<section id="appendix-A.5">
+        <h3 id="name-why-the-sdi-is-minted-by-th">
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-the-sdi-is-minted-by-th" class="section-name selfRef">为什么<code>sdi</code>是PS铸造的</a>
+        </h3>
+<p id="appendix-A.5-1">PS 的决策日志条目在 SS 应答之前开始，并且在 SS 从未应答时必须完成。 SS 分配的标识符将在条目存在之后到达（如果有的话）。在 PS 上铸造它使得一个标识符从一开始就涵盖了请求、重试、民意调查、澄清、人的回答以及发行的令牌。<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-decisions-are-signed-responses-not-jwts">
+<section id="appendix-A.6">
+        <h3 id="name-why-decisions-are-signed-re">
+<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-decisions-are-signed-re" class="section-name selfRef">为什么决策是签名响应，而不是 JWT</a>
+        </h3>
+<p id="appendix-A.6-1">JWT 是对已经是 JSON 的主体的第二种编码，以及一种新的令牌类型。响应上的 HTTP 消息签名使正文保持原样，通过 <code>;req</code> 组件将决策绑定到请求，并通过响应上的 <code>Signature-Key</code> 使存储的交换表明谁签署了它。日志条目就是交换本身、请求和响应，每个都携带其签名者的身份。<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-interaction-is-an-event">
+<section id="appendix-A.7">
+        <h3 id="name-why-interaction-relay-is-an">
+<a href="#appendix-A.7" class="section-number selfRef">A.7. </a><a href="#name-why-interaction-relay-is-an" class="section-name selfRef">为什么互动接力赛是一项赛事</a>
+        </h3>
+<p id="appendix-A.7-1">当智能体请求 PS 中继交互时，资源或 AS 已经决定需要此人；中继未授权。来自 SS 的 <code>deny</code> 可以停止 PS 中继，但是协议然后让智能体直接指示该人本身，因此拒绝将删除该人的更好通道并且不会停止任何操作。 SS 被告知，因此不断将人员发送到交互页面的智能体在其记录中可见。<a href="#appendix-A.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-routing-only">
+<section id="appendix-A.8">
+        <h3 id="name-why-routing-not-fan-out">
+<a href="#appendix-A.8" class="section-number selfRef">A.8. </a><a href="#name-why-routing-not-fan-out" class="section-name selfRef">为什么是路由而不是扇出</a>
+        </h3>
+<p id="appendix-A.8-1">向两个 SS 执行相同的操作会引发其中一个决定哪一个以及另一个的用途。每个智能体有一个决定性 SS 应答第一个，而被动的第二个主管是一种 PS 配置功能，不会在线路上添加任何内容：仅接收事件的 SS 已经获得相同的呼叫并应答<code>201</code>。可以在不改变本文档的情况下添加。<a href="#appendix-A.8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="authors-addresses">
+<section id="appendix-B">
+      <h2 id="name-authors-address">
+<a href="#name-authors-address" class="section-name selfRef">作者联系方式</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
+<div dir="auto" class="left"><span class="org">Hellō</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:dick.hardt@gmail.com" class="email">dick.hardt@gmail.com</a>
+</div>
+</address>
+</section>
+</div>
+
+
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <a class="footer-lockup" href="/zh/" aria-label="Speedle Engine 首页"><img src="/img/speedle/Speedle_logo_home_bold.svg?v=4" width="304" height="104" alt="Speedle"><span class="footer-divider" aria-hidden="true"></span><span class="footer-product">Engine</span></a>
+        <p class="footer-tagline">开源授权引擎</p>
+        <nav class="social" aria-label="社区链接">
+          <a href="mailto:contact@speedle.io" aria-label="发送邮件至 contact@speedle.io" title="contact@speedle.io"><img src="/img/speedle/28.%20Mail.svg" width="40" height="40" alt=""></a>
+          <a href="https://groups.google.com/forum/#!forum/speedle-users" aria-label="Google Groups 讨论组" title="Google Groups — speedle-users"><img src="/img/speedle/Google-Groups.svg" width="24" height="24" alt=""></a>
+          <a href="https://github.com/teramoby/speedle-plus" aria-label="GitHub"><img src="/img/speedle/18.%20Github.svg" width="40" height="40" alt=""></a>
+          <a href="https://discord.gg/uaY2xVsbbT" aria-label="Discord"><img src="/img/speedle/Discord.svg" width="64" height="48" alt=""></a>
+        </nav>
+      </div>
+      <nav class="footer-family" aria-label="Speedle 产品"><svg class="sphere-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-speedle-sphere" viewBox="22 22 114 114"><!-- Source: img/speedle/Speedle_logo_home_bold.svg, sphere group only. Colours changed only (stroke currentColor). No path edits. --><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-miterlimit="3" stroke-linecap="butt"><polygon stroke-width="3.6" points="41.83 47.82 30.67 80.15 42.9 112.09 72.8 128.69 106.38 122.19 127.93 95.63 127.36 61.43 104.94 35.6 71.16 30.23"/><g stroke-width="2.4"><polygon points="81.97 43.92 52.19 57.23 44.03 88.8 63.62 114.87 96.22 115.81 117.28 90.9 110.94 58.91"/><polygon points="68.57 60.42 57.6 86.19 78.73 104.59 102.75 90.18 96.47 62.88"/><path d="M41.83 47.82L52.19 57.23 68.57 60.42 81.97 43.92 71.16 30.23 M30.67 80.15L44.03 88.8 42.9 112.09 M52.19 57.23L57.6 86.19 44.03 88.8 78.73 104.59 63.62 114.87 72.8 128.69 M78.73 104.59L96.22 115.81 106.38 122.19 M96.22 115.81L102.75 90.18 117.28 90.9 127.93 95.63 M117.28 90.9L127.36 61.43 110.94 58.91 104.94 35.6 81.97 43.92 M110.94 58.91L96.47 62.88 117.28 90.9"/></g></g></symbol></svg>
+        <ul>
+          <li><a class="footer-card" href="https://engine.speedle.io/zh/" aria-current="page"><svg class="product-sphere product-engine" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle Engine</span><span class="footer-card-description">开源授权引擎</span><svg class="footer-card-check" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="footer-card" href="https://cloud.speedle.io/zh-CN/"><svg class="product-sphere product-cloud" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle Cloud<span class="product-badge">测试版</span></span><span class="footer-card-description">面向开发者的托管授权服务</span></a></li>
+          <li><a class="footer-card" href="https://ai.speedle.io/zh/"><svg class="product-sphere product-ai" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle AI</span><span class="footer-card-description">用 AI 做权限，为 AI 管权限</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-bar">
+      <p class="footer-legal"><span>基于 Universal Permissive License v1.0 授权。</span><span class="footer-legal-sep"> · </span><span>版权所有 &copy; 2019–2026 The Speedle Authors。</span></p>
+    </div>
+  </footer>
+</body>
+</html>

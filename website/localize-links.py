@@ -200,7 +200,8 @@ class Site:
         self.pages = {}
         for file in self.root.rglob("*.html"):
             relative = file.relative_to(self.root)
-            if relative.parts[0] == "hugo":
+            # AAuth translations are standalone articles without locale counterparts.
+            if relative.parts[0] in {"hugo", "aauth"}:
                 continue
             route = "/" + relative.as_posix()
             if route.endswith("index.html"):

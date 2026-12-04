@@ -1,0 +1,2129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="AAuth 预算的简体中文译本，供个人参考。">
+<meta property="og:title" content="AAuth 预算 · Speedle Engine">
+<title>AAuth 预算 · Speedle Engine</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link href="/css/navigation.css?v=header-20261106-v8" rel="stylesheet">
+    <script src="/js/navigation.js?v=header-20261106-v8" defer></script>
+<link rel="stylesheet" href="/aauth/draft.css">
+<script>document.documentElement.classList.add('navigation-js');addEventListener('DOMContentLoaded',function(){if(!document.querySelector('header.site-header.navigation-ready'))document.documentElement.classList.remove('navigation-js')});</script>
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/zh/#top" aria-label="Speedle Engine 首页"><img class="brand-logo" src="/img/speedle/Speedle_logo_home_bold.svg?v=4" width="304" height="104" alt=""><span class="brand-divider" aria-hidden="true"></span><span class="brand-product">Engine</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="展开导航">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <div class="products"><button class="products-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="products-panel">产品<svg class="products-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="products-heading" aria-hidden="true">产品</span><div class="products-panel" id="products-panel" role="group" aria-label="产品"><a class="product-row" href="https://engine.speedle.io/zh/" aria-current="page"><img class="product-mark" src="/img/speedle/speedle-mark-engine.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle Engine</span><span class="product-desc">开源授权引擎</span></span><svg class="product-check" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="product-row" href="https://cloud.speedle.io/zh-CN/"><img class="product-mark" src="/img/speedle/speedle-mark-cloud.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle Cloud <span class="product-badge">测试版</span></span><span class="product-desc">面向开发者的托管授权服务</span></span></a><a class="product-row" href="https://ai.speedle.io/zh/"><img class="product-mark" src="/img/speedle/speedle-mark-ai.svg" alt="" width="20" height="20"><span class="product-text"><span class="product-name">Speedle AI</span><span class="product-desc">用 AI 做权限，为 AI 管权限</span></span></a></div></div>
+        <a href="/zh/#about">关于</a><a href="/zh/#features">功能</a>
+        <a href="/zh/quick-start/">快速入门</a><a href="/zh/docs/">文档</a><a href="/zh/playground/">策略实验室</a>
+        <div class="languages"><button class="languages-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="languages-panel">中文<svg class="languages-chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="languages-heading" aria-hidden="true">语言</span><div class="languages-panel" id="languages-panel" role="group" aria-label="语言"><a class="language-row" href="/docs/" lang="en" hreflang="en">English</a><a class="language-row" href="/ja/docs/" lang="ja" hreflang="ja">日本語</a><a class="language-row" href="/ko/docs/" lang="ko" hreflang="ko">한국어</a><a class="language-row" href="/es/docs/" lang="es" hreflang="es">Español</a><a class="language-row" href="/zh/docs/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a></div></div>
+        <a class="nav-github" href="https://github.com/teramoby/speedle-plus">GitHub</a>
+      </nav>
+    </div>
+  </header>
+<main class="draft-document" id="draft-content">
+<h1 id="title">AAuth 预算</h1>
+
+<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>机器翻译，已抽查技术术语。代码、请求示例和协议字段保留原文。原文的版权和许可见本文版权声明。遇到理解差异时请以 <a href="https://www.ietf.org/archive/id/draft-hardt-aauth-budgets-00.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">draft-hardt-aauth-budgets-00</p></aside>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">工作组</dt>
+<dd class="workgroup">TBD</dd>
+<dt class="label-internet-draft">互联网草案</dt>
+<dd class="internet-draft">draft-hardt-aauth-budgets-00</dd>
+<dt class="label-published">发布日期</dt>
+<dd class="published">
+<time datetime="2026-09-28" class="published">2026 年 9 月 28 日</time>
+    </dd>
+<dt class="label-intended-status">拟定状态</dt>
+<dd class="intended-status">标准轨</dd>
+<dt class="label-expires">到期日期</dt>
+<dd class="expires"><time datetime="2027-04-01">2027 年 4 月 1 日</time></dd>
+<dt class="label-authors">作者</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">D. Hardt</div>
+<div class="org">Hellō</div>
+</div>
+</dd>
+</dl>
+</div>
+
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">摘要</a></h2>
+<p id="section-abstract-1">本文件定义 AAuth 预算扩展（基于 [<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]），使个人服务器能够向资源传递消费上限。预算限制智能体可在单个资源上消费的量，按资源声明的单位计量，作为声明写入授权令牌，由资源执行。预算与权限范围的传递结构相同：智能体提出请求，资源给出额度，个人服务器与访问服务器可以缩减，授权令牌载明最终批准的额度。本扩展在资源令牌和授权令牌中加入 <code>budget</code> 声明，并以 <code>budget_consumed</code> 报告所出示授权令牌已经消费的量。资源元数据新增 <code>budget_units</code> 和 <code>usage_endpoint</code>，响应首部 <code>AAuth-Budget</code> 则报告本次请求的成本及剩余额度。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+</section>
+
+<section class="note" id="section-note.1">
+      <h2 id="name-discussion-venues">
+<a href="#name-discussion-venues" class="section-name selfRef">讨论渠道</a>
+      </h2>
+<p id="section-note.1-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。该草案的来源和问题跟踪器可以在<a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a>找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+</section>
+
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">本文状态</a>
+        </h2>
+<p id="section-boilerplate.1-1">本互联网草案按 BCP 78 和 BCP 79 的规定提交。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">互联网草案是互联网工程任务组（IETF）的工作文件。其他组织也可以互联网草案的形式分发工作文件。现行互联网草案列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">互联网草案的最长有效期为六个月，随时可能被更新、替代或废止。互联网草案不宜作为参考资料，引用时应标明它是「进行中的工作」。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">本网络草案将于2027年4月1日到期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">版权声明</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">本文件受 BCP 78 和本文件发布之日有效的 <a href="https://trustee.ietf.org/license-info">IETF Trust《IETF 文件相关法律条款》</a>约束。请仔细阅读这些文件，它们说明了您对本文件享有的权利及所受的限制。从本文件中提取的代码组件必须包含《法律条款》第 4.e 节所述的修订版 BSD 许可文本，并依修订版 BSD 许可的规定按无担保方式提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="toc" aria-label="章节目录">
+<section id="section-toc.1">
+        <a href="#" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">目录</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">引言</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-non-goals" class="internal xref">Non-Goals</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">约定与定义</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology" class="internal xref">术语</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-budget-model" class="internal xref">预算模型</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-a-budget-is-structurally-a-" class="internal xref">预算在结构上是一个范围</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-the-narrowing-chain" class="internal xref">链条变窄</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-value-representation" class="internal xref">价值表示</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-range-limits" class="internal xref">范围限制</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.5">
+                <p id="section-toc.1-1.4.2.5.1"><a href="#section-4.5" class="auto internal xref">4.5</a>.  <a href="#name-the-budget-object" class="internal xref">预算对象</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-resource-metadata-extension" class="internal xref">资源元数据扩展</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-authorization-endpoint-exte" class="internal xref">授权端点扩展</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-resource-token-extensions" class="internal xref">资源令牌扩展</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-the-consumption-record" class="internal xref">消费记录</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-auth-token-endpoint-extensi" class="internal xref">授权令牌端点扩展</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-what-the-ps-is-deciding" class="internal xref">PS 正在决定什么</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-what-the-ps-reads" class="internal xref">PS 读什么</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-how-the-ps-responds" class="internal xref">PS 如何回应</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-ps-to-as-token-request-exte" class="internal xref">PS 到 AS 令牌请求扩展</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-auth-token-extensions" class="internal xref">授权令牌扩展</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-aauth-budget-response-heade" class="internal xref">AAuth-预算响应标头</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-sending-rules" class="internal xref">发送规则</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-denomination-conflict" class="internal xref">教派冲突</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-streaming" class="internal xref">流媒体</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-when-cost-is-omitted" class="internal xref">省略<code>cost</code>时</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
+                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-trailer-rules" class="internal xref">预告片规则</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
+                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-ambiguous-failures" class="internal xref">模棱两可的失败</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-budget-exhaustion" class="internal xref">预算耗尽</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
+                <p id="section-toc.1-1.13.2.1.1"><a href="#section-13.1" class="auto internal xref">13.1</a>.  <a href="#name-the-reason-parameter" class="internal xref"><code>reason</code>参数</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
+                <p id="section-toc.1-1.13.2.2.1"><a href="#section-13.2" class="auto internal xref">13.2</a>.  <a href="#name-refusing-a-request-that-doe" class="internal xref">拒绝不合适的请求</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
+                <p id="section-toc.1-1.13.2.3.1"><a href="#section-13.3" class="auto internal xref">13.3</a>.  <a href="#name-deferred-delivery" class="internal xref">延期交货</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.4">
+                <p id="section-toc.1-1.13.2.4.1"><a href="#section-13.4" class="auto internal xref">13.4</a>.  <a href="#name-boundaries" class="internal xref">边界</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-enforcement" class="internal xref">执行</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
+                <p id="section-toc.1-1.14.2.1.1"><a href="#section-14.1" class="auto internal xref">14.1</a>.  <a href="#name-the-resource-enforces" class="internal xref">资源强制执行</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.2">
+                <p id="section-toc.1-1.14.2.2.1"><a href="#section-14.2" class="auto internal xref">14.2</a>.  <a href="#name-budgets-require-auth-token-" class="internal xref">预算需要 Auth-Token 模式</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.3">
+                <p id="section-toc.1-1.14.2.3.1"><a href="#section-14.3" class="auto internal xref">14.3</a>.  <a href="#name-token-scope" class="internal xref">令牌范围</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4">
+                <p id="section-toc.1-1.14.2.4.1"><a href="#section-14.4" class="auto internal xref">14.4</a>.  <a href="#name-unreported-allocations" class="internal xref">未报告的分配</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.4.2.1">
+                    <p id="section-toc.1-1.14.2.4.2.1.1"><a href="#section-14.4.1" class="auto internal xref">14.4.1</a>.  <a href="#name-settlement" class="internal xref">结算</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.5">
+                <p id="section-toc.1-1.14.2.5.1"><a href="#section-14.5" class="auto internal xref">14.5</a>.  <a href="#name-aggregation" class="internal xref">聚合</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.6">
+                <p id="section-toc.1-1.14.2.6.1"><a href="#section-14.6" class="auto internal xref">14.6</a>.  <a href="#name-the-billing-account" class="internal xref">计费帐户</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.7">
+                <p id="section-toc.1-1.14.2.7.1"><a href="#section-14.7" class="auto internal xref">14.7</a>.  <a href="#name-concurrency" class="internal xref">并发性</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.8">
+                <p id="section-toc.1-1.14.2.8.1"><a href="#section-14.8" class="auto internal xref">14.8</a>.  <a href="#name-the-budget-is-a-hard-cap" class="internal xref">预算是硬性上限</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.9">
+                <p id="section-toc.1-1.14.2.9.1"><a href="#section-14.9" class="auto internal xref">14.9</a>.  <a href="#name-failed-calls" class="internal xref">呼叫失败</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.10">
+                <p id="section-toc.1-1.14.2.10.1"><a href="#section-14.10" class="auto internal xref">14.10</a>. <a href="#name-delegation" class="internal xref">代表团</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.11">
+                <p id="section-toc.1-1.14.2.11.1"><a href="#section-14.11" class="auto internal xref">14.11</a>. <a href="#name-mission-attribution" class="internal xref">任务归因</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-usage-counters" class="internal xref">使用计数器</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#section-15.1" class="auto internal xref">15.1</a>.  <a href="#name-usage-request" class="internal xref">使用请求</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
+                <p id="section-toc.1-1.15.2.2.1"><a href="#section-15.2" class="auto internal xref">15.2</a>.  <a href="#name-usage-response" class="internal xref">使用反应</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2.2.1">
+                    <p id="section-toc.1-1.15.2.2.2.1.1"><a href="#section-15.2.1" class="auto internal xref">15.2.1</a>.  <a href="#name-calendar-counters" class="internal xref">日历计数器</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2.2.2">
+                    <p id="section-toc.1-1.15.2.2.2.2.1"><a href="#section-15.2.2" class="auto internal xref">15.2.2</a>.  <a href="#name-per-key-figures" class="internal xref">每个关键数字</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2.2.3">
+                    <p id="section-toc.1-1.15.2.2.2.3.1"><a href="#section-15.2.3" class="auto internal xref">15.2.3</a>.  <a href="#name-one-unit-per-response" class="internal xref">每个响应一个单元</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2.2.4">
+                    <p id="section-toc.1-1.15.2.2.2.4.1"><a href="#section-15.2.4" class="auto internal xref">15.2.4</a>.  <a href="#name-the-signed-response" class="internal xref">签署的回应</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.3">
+                <p id="section-toc.1-1.15.2.3.1"><a href="#section-15.3" class="auto internal xref">15.3</a>.  <a href="#name-authorization-and-errors" class="internal xref">授权与错误</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.4">
+                <p id="section-toc.1-1.15.2.4.1"><a href="#section-15.4" class="auto internal xref">15.4</a>.  <a href="#name-division-of-labor" class="internal xref">分工</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#section-16" class="auto internal xref">16</a>. <a href="#name-capability-negotiation" class="internal xref">能力谈判</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#section-17" class="auto internal xref">17</a>. <a href="#name-errors" class="internal xref">错误</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.1">
+                <p id="section-toc.1-1.17.2.1.1"><a href="#section-17.1" class="auto internal xref">17.1</a>.  <a href="#name-declining-with-guidance" class="internal xref">在指导下拒绝</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
+            <p id="section-toc.1-1.18.1"><a href="#section-18" class="auto internal xref">18</a>. <a href="#name-standing-authorization-for-" class="internal xref">计量推理的长期授权</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
+            <p id="section-toc.1-1.19.1"><a href="#section-19" class="auto internal xref">19</a>. <a href="#name-security-considerations" class="internal xref">安全考虑</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.1">
+                <p id="section-toc.1-1.19.2.1.1"><a href="#section-19.1" class="auto internal xref">19.1</a>.  <a href="#name-the-header-is-unsigned" class="internal xref">标头未签名</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.2">
+                <p id="section-toc.1-1.19.2.2.1"><a href="#section-19.2" class="auto internal xref">19.2</a>.  <a href="#name-budget-is-not-a-substitute-" class="internal xref">预算不能代替范围</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.3">
+                <p id="section-toc.1-1.19.2.3.1"><a href="#section-19.3" class="auto internal xref">19.3</a>.  <a href="#name-over-issuance-through-concu" class="internal xref">通过并发超额发行</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.4">
+                <p id="section-toc.1-1.19.2.4.1"><a href="#section-19.4" class="auto internal xref">19.4</a>.  <a href="#name-consumption-reports-as-atta" class="internal xref">消费报告作为攻击面</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.5">
+                <p id="section-toc.1-1.19.2.5.1"><a href="#section-19.5" class="auto internal xref">19.5</a>.  <a href="#name-unit-substitution" class="internal xref">单位替换</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
+            <p id="section-toc.1-1.20.1"><a href="#section-20" class="auto internal xref">20</a>. <a href="#name-privacy-considerations" class="internal xref">隐私考虑</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
+            <p id="section-toc.1-1.21.1"><a href="#section-21" class="auto internal xref">21</a>. <a href="#name-iana-considerations" class="internal xref">IANA 事项</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21.2.1">
+                <p id="section-toc.1-1.21.2.1.1"><a href="#section-21.1" class="auto internal xref">21.1</a>.  <a href="#name-http-header-field-registrat" class="internal xref">HTTP 标头字段注册</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21.2.2">
+                <p id="section-toc.1-1.21.2.2.1"><a href="#section-21.2" class="auto internal xref">21.2</a>.  <a href="#name-jwt-claims-registration" class="internal xref">智威汤逊声明登记</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21.2.3">
+                <p id="section-toc.1-1.21.2.3.1"><a href="#section-21.3" class="auto internal xref">21.3</a>.  <a href="#name-aauth-capability-value-regi" class="internal xref">AAuth 能力值注册表</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21.2.4">
+                <p id="section-toc.1-1.21.2.4.1"><a href="#section-21.4" class="auto internal xref">21.4</a>.  <a href="#name-no-budget-unit-registry" class="internal xref">无预算单位登记</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22">
+            <p id="section-toc.1-1.22.1"><a href="#section-22" class="auto internal xref">22</a>. <a href="#name-implementation-status" class="internal xref">实现现状</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.22.2.1">
+                <p id="section-toc.1-1.22.2.1.1"><a href="#section-22.1" class="auto internal xref">22.1</a>.  <a href="#name-implementations-in-progress" class="internal xref">实施中</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.23">
+            <p id="section-toc.1-1.23.1"><a href="#section-23" class="auto internal xref">23</a>. <a href="#name-document-history" class="internal xref">文档修订历史</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.24">
+            <p id="section-toc.1-1.24.1"><a href="#section-24" class="auto internal xref">24</a>. <a href="#name-acknowledgments" class="internal xref">致谢</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.25">
+            <p id="section-toc.1-1.25.1"><a href="#section-25" class="auto internal xref">25</a>. <a href="#name-references" class="internal xref">参考文献</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.25.2.1">
+                <p id="section-toc.1-1.25.2.1.1"><a href="#section-25.1" class="auto internal xref">25.1</a>.  <a href="#name-normative-references" class="internal xref">规范性参考文献</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.25.2.2">
+                <p id="section-toc.1-1.25.2.2.1"><a href="#section-25.2" class="auto internal xref">25.2</a>.  <a href="#name-informative-references" class="internal xref">资料性参考文献</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26">
+            <p id="section-toc.1-1.26.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">设计理由</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.1">
+                <p id="section-toc.1-1.26.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-an-integer-in-a-declare" class="internal xref">为什么在声明的范围内使用整数</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.2">
+                <p id="section-toc.1-1.26.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-the-scale-is-explicit" class="internal xref">为什么尺度是明确的</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.3">
+                <p id="section-toc.1-1.26.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-decimals-is-in-the-sign" class="internal xref">为什么<code>decimals</code>出现在已签署的权利要求中</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.4">
+                <p id="section-toc.1-1.26.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-one-record" class="internal xref">为什么有一份记录</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.5">
+                <p id="section-toc.1-1.26.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-the-agent-is-not-told-i" class="internal xref">为什么智能体不知道其累计消耗量</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.6">
+                <p id="section-toc.1-1.26.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-the-granted-budget-is-n" class="internal xref">为什么授予的预算不是个人的上限</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.7">
+                <p id="section-toc.1-1.26.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-a-trailer-only-adds-a-m" class="internal xref">为什么预告片只添加一个成员</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.8">
+                <p id="section-toc.1-1.26.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-not-ratelimit" class="internal xref">为何不<code>RateLimit</code></a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.9">
+                <p id="section-toc.1-1.26.2.9.1"><a href="#appendix-A.9" class="auto internal xref">A.9</a>.  <a href="#name-why-budget-is-not-a-mission" class="internal xref">为什么预算不是任务总量</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.26.2.10">
+                <p id="section-toc.1-1.26.2.10.1"><a href="#appendix-A.10" class="auto internal xref">A.10</a>. <a href="#name-why-units-are-not-registere" class="internal xref">为什么单位没有注册</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27">
+            <p id="section-toc.1-1.27.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-prior-art" class="internal xref">现有技术</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.1">
+                <p id="section-toc.1-1.27.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-rfc-9396-rich-authorization" class="internal xref">RFC 9396，丰富的授权请求</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.2">
+                <p id="section-toc.1-1.27.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-tpx" class="internal xref">TPX</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.3">
+                <p id="section-toc.1-1.27.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-uk-open-banking-variable-re" class="internal xref">英国开放银行可变定期付款</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.4">
+                <p id="section-toc.1-1.27.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-stripe-issuing-spending-con" class="internal xref">Stripe 发行支出控制</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.5">
+                <p id="section-toc.1-1.27.2.5.1"><a href="#appendix-B.5" class="auto internal xref">B.5</a>.  <a href="#name-w3c-payment-request-api" class="internal xref">W3C 支付请求 API</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.6">
+                <p id="section-toc.1-1.27.2.6.1"><a href="#appendix-B.6" class="auto internal xref">B.6</a>.  <a href="#name-x402" class="internal xref">x402</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.7">
+                <p id="section-toc.1-1.27.2.7.1"><a href="#appendix-B.7" class="auto internal xref">B.7</a>.  <a href="#name-odrl" class="internal xref">ODRL</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.27.2.8">
+                <p id="section-toc.1-1.27.2.8.1"><a href="#appendix-B.8" class="auto internal xref">B.8</a>.  <a href="#name-ratelimit-header-fields" class="internal xref">RateLimit 标头字段</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.28">
+            <p id="section-toc.1-1.28.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者联系方式</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">引言</a>
+      </h2>
+<p id="section-1-1">状态：探索草案<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）让个个人服务器（PS）决定智能体是否可以访问资源，并让资源表达它提供的访问权限。双方都没有办法说出多少。<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">对于按调用进行计量和收费的资源，这种省略就是整个授权决策。在一个人的账户上调用模型推理端点的智能体工具可以不受限制地支出：范围<code>inference.completions</code>要么被授予，要么不被授予，并且一旦授予，它就不会说明智能体是否可以消耗该人的十美分或一万美元的钱。该人唯一的控制权在协议之外——提供商仪表板、卡限额、事后到达的账单。<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">本文档定义了预算：智能体可以在一种资源上消耗的上限，以资源声明的单位计价，作为授权令牌中的声明携带，并由资源强制执行。<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">预算是一种授权，而不是暗示。 PS 已授权智能体在规定的金额内支出，而资源才是最重要的一方。这种区别几乎决定了本文档中的每一个设计选择，特别是为什么余额不能通过<code>RateLimit</code>（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>）报告——参见<a href="#why-not-ratelimit" class="auto internal xref">Appendix A.8</a>。<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-6">授予的预算是一种分配，而不是个人的上限。上限是个个人服务器自己的状态：没有声明携带它，并且它不能与智能体共享。 PS 根据迄今为止的工作成本来调整每个授权令牌的大小，并且令牌到期或其预算耗尽（以先到者为准）会将智能体带回进行下一次分配。那return就是监督点，PS的选项里面有<a href="#ps-token-endpoint" class="auto internal xref">Section 8</a>的主题。 没有人知道任务批准时特工的工作成本是多少；预先固定的图形要么太小而无法完成，要么太大而无法作为对照<a href="#why-not-the-ceiling" class="auto internal xref">Appendix A.6</a>。<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">计量推理是初始用例，<a href="#inference" class="auto internal xref">Section 18</a>将其作为命名部署模式进行覆盖。该机制是通用的：任何按调用计量和收费的资源都不会改变地使用它。<a href="#section-1-7" class="pilcrow">¶</a></p>
+<p id="section-1-8">TPX <span>[<a href="#TPX" class="cite xref">TPX</a>]</span>为 OAuth 2.0 提供了相同的授权：一个人从该人选择并支付的提供商那里向人类驱动的应用程序授予计量的推理预算——“损害上限，而不是付款”。该文档是 AAuth 的对应文件：相同的授权，通过缩小的链传递给自治智能体，并泛化到超出任何计量资源的推断范围。实现两者的提供商接受超过一米的两个授权信封<a href="#inference" class="auto internal xref">Section 18</a>。<a href="#section-1-8" class="pilcrow">¶</a></p>
+<div id="non-goals">
+<section id="section-1.1">
+        <h3 id="name-non-goals">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-non-goals" class="section-name selfRef">Non-Goals</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="section-1.1-1.1">不是一个任务集合。预算涵盖单个单元中的单个资源。它并不表示跨资源总额，例如“日本之旅 5,000 美元”。整个任务范围内的总计需要对不同单位计量的资源进行汇总，而本文件并未对此进行定义。<a href="#section-1.1-1.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.2">不是速率限制。预算是累积消耗，而不是每个窗口的吞吐量。 <code>RateLimit</code>和<code>RateLimit-Policy</code>（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>）涵盖吞吐量。两者可以（MAY）都出现在与<code>AAuth-Budget</code>相同的响应上，含义不同。<a href="#section-1.1-1.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.3">不定价。资源为自己的服务定价。预算限制以资源收费的任何价格进行支出；本文档没有定义表达价格的方式。<a href="#section-1.1-1.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.4">不是复合的。预算是一个单位的一笔金额。一种以不同速率计量多个数量（输入令牌、输出令牌、缓存读取）的资源，在确定预算之前将它们折叠为一个计费单位（通常是货币）。<a href="#section-1.1-1.4" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.5">不是付款或结算。没有资金流动。 <code>402 Payment Required</code>以及该资源与该人的商业安排未受影响。<a href="#section-1.1-1.5" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.6">在请求时未强制实施 PS。 PS 授权了一个号码。资源对它不利。 PS不在请求路径中<a href="#section-1.1-1.6" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-1.1-1.7">不是 OAuth 扩展。本文档定义了 AAuth 令牌（<code>aa-resource+jwt</code>、<code>aa-auth+jwt</code>）中的声明、<code>aauth-resource.json</code>中的字段、资源端点、AAuth 功能值和 AAuth 响应标头。它在 OAuth 注册表中未注册任何内容。 <a href="#prior-art" class="auto internal xref">Appendix B</a>中调查的文件被引用为现有技术并且是非规范性的。<a href="#section-1.1-1.7" class="pilcrow">¶</a></li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+
+<div id="conventions-and-definitions">
+<section id="section-2">
+      <h2 id="name-conventions-and-definitions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">约定与定义</a>
+      </h2>
+<p id="section-2-1">{::boilerplate bcp14-tagged}<a href="#section-2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="terminology">
+<section id="section-3">
+      <h2 id="name-terminology">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">术语</a>
+      </h2>
+<ul class="compact">
+<li class="compact" id="section-3-1.1">预算：智能体在一种资源上可以消耗的上限，以资源声明的单位金额表示。<a href="#section-3-1.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.2">单位：所计量内容的资源声明标识符——货币代码、令牌计数、调用计数。<a href="#section-3-1.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.3">比例：预算金额所隐含的小数位数，记为<code>decimals</code>。 <code>5000000</code>与<code>6</code>的<code>decimals</code>的金额是单位的5.000000。<a href="#section-3-1.3" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.4">授予的预算：授权令牌的<code>budget</code>声明。资源强制执行的数字。<a href="#section-3-1.4" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.5">消耗：在相同单位和规模下，资源根据授予的预算计量的内容。<a href="#section-3-1.5" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.6">消耗记录：一对<code>{jti, consumed}</code>报告资源根据一个授权令牌的预算计量的内容，截至承载它的资源令牌。携带于资源令牌的主张<code>budget_consumed</code>中。<a href="#section-3-1.6" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-3-1.7">使用计数器：个个人服务器在资源的<code>usage_endpoint</code>处读取的与日历对齐的消耗总计。<a href="#section-3-1.7" class="pilcrow">¶</a></li>
+      </ul>
+</section>
+</div>
+
+<div id="budget-model">
+<section id="section-4">
+      <h2 id="name-budget-model">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-budget-model" class="section-name selfRef">预算模型</a>
+      </h2>
+<div id="budget-is-scope">
+<section id="section-4.1">
+        <h3 id="name-a-budget-is-structurally-a-">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-a-budget-is-structurally-a-" class="section-name selfRef">预算在结构上是一个范围</a>
+        </h3>
+<p id="section-4.1-1">AAuth 协议在三个位置定义了<code>scope</code>，并具有缩小规则（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，范围）。预算占据相同的三个位置，加上四方访问中的 PS 到 AS 跳：<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-1">
+          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">职位</th>
+              <th class="text-left" rowspan="1" colspan="1">
+                <code>scope</code>
+</th>
+              <th class="text-left" rowspan="1" colspan="1">
+                <code>budget</code>
+</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">授权端点请求</td>
+              <td class="text-left" rowspan="1" colspan="1">智能体要求什么</td>
+              <td class="text-left" rowspan="1" colspan="1">智能体要求什么</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">资源令牌</td>
+              <td class="text-left" rowspan="1" colspan="1">资源将授予什么</td>
+              <td class="text-left" rowspan="1" colspan="1">资源将授予什么</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">PS 到 AS 令牌请求</td>
+              <td class="text-left" rowspan="1" colspan="1">(n/a)</td>
+              <td class="text-left" rowspan="1" colspan="1">PS 将允许什么</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">授权令牌</td>
+              <td class="text-left" rowspan="1" colspan="1">理所当然，不得（MUST NOT）范围更广</td>
+              <td class="text-left" rowspan="1" colspan="1">理所当然，不得（MUST NOT）超过</td>
+            </tr>
+          </tbody>
+        </table></div>
+<p id="section-4.1-3">基本协议的规则是资源令牌必须（MUST）仅包括资源在其<code>scope_descriptions</code>元数据中声明的资源范围，这里有直接的并行：资源令牌必须（MUST）仅命名资源在<code>budget_units</code><a href="#budget-units" class="auto internal xref">Section 5</a>中声明的单元。<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+<p id="section-4.1-4">因此，此扩展引入了一种新的声明形状，并且没有新的授权语义。每个已经知道如何缩小范围的各方都知道如何缩小预算。<a href="#section-4.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="narrowing-chain">
+<section id="section-4.2">
+        <h3 id="name-the-narrowing-chain">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-the-narrowing-chain" class="section-name selfRef">链条变窄</a>
+        </h3>
+<p id="section-4.2-1">每个阶段不得（MUST NOT）都超过前一个阶段。数量和面额之间存在一种不对称：资源决定面额，任何后来者都不得改变。<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<div class="lang-ascii-art sourcecode" id="section-4.2-2">
+<pre>Agent            Resource          PS               AS
+  |                 |               |                |
+  | budget request  |               |                |
+  | (OPTIONAL)      |               |                |
+  |----------------&gt;|               |                |
+  |                 | sets unit and decimals,        |
+  |                 | MAY lower amount               |
+  |                 |               |                |
+  |  resource token (budget)        |                |
+  |&lt;----------------|               |                |
+  |                 |               |                |
+  |  resource token |               |                |
+  |--------------------------------&gt;|                |
+  |                 |               | MAY lower      |
+  |                 |               | amount         |
+  |                 |               |                |
+  |                 |     budget (four-party only)   |
+  |                 |               |---------------&gt;|
+  |                 |               |                | MAY lower
+  |                 |               |                | amount
+  |                 |               |  auth token    |
+  |                 |               |&lt;---------------|
+  |  auth token (granted budget)    |                |
+  |&lt;--------------------------------|                |
+
+</pre><a href="#section-4.2-2" class="pilcrow">¶</a>
+</div>
+<p id="section-4.2-3">{: #fig-narrowing title="Budget narrowing. Only the resource sets the unit and scale."}<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-4.2-4">
+<li id="section-4.2-4.1">
+            <p id="section-4.2-4.1.1">智能体请求。 可选（OPTIONAL）。授权端点请求<a href="#authorization-endpoint" class="auto internal xref">Section 6</a>中的<code>budget</code>对象。省略它意味着资源应用其自己的默认值。请求超出资源允许范围的资源并不是错误；资源缩小。<a href="#section-4.2-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.2-4.2">
+            <p id="section-4.2-4.2.1">资源设定单位和规模，可以（MAY）降低数量。资源是执行者，也是唯一知道自己定价的一方，因此它决定面额。它可以（MAY）改变了智能体请求的内容<code>unit</code>——例如将以令牌计价的请求转换为货币金额。在此阶段之后，<code>unit</code>和<code>decimals</code>在补助金的有效期内被固定。<a href="#section-4.2-4.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.2-4.3">
+            <p id="section-4.2-4.3.1">PS可以（MAY）用量较低。将PS不得（MUST NOT）改为<code>unit</code>或<code>decimals</code>。它将个人的政策应用于以资源计价的数字；重新命名的 PS 会以资源可能无法计量的内容来说明预算。<a href="#section-4.2-4.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-4.2-4.4">
+            <p id="section-4.2-4.4.1">AS可以（MAY）出于自身信用或风险原因降低了金额（仅限四方）。同样禁止变更<code>unit</code>或<code>decimals</code>。<a href="#section-4.2-4.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ol>
+<p id="section-4.2-5">由于资源可以（MAY）更改了单位，智能体不得（MUST NOT）假设授予的预算与其请求的预算直接相当。智能体读取它从其授权令牌的<code>budget</code>声明中实际获得的内容。<a href="#section-4.2-5" class="pilcrow">¶</a></p>
+<p id="section-4.2-6">资源令牌携带一位数字，而不是智能体的请求和资源自身的最大值。它是两者中的最小值，与<code>scope</code>完全相同。智能体最初的要求与 PS 的决定无关；一个智能体希望 PS 知道它属于<code>justification</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Auth Token Endpoint）。<a href="#section-4.2-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="value-representation">
+<section id="section-4.3">
+        <h3 id="name-value-representation">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-value-representation" class="section-name selfRef">价值表示</a>
+        </h3>
+<p id="section-4.3-1">预算金额是资源声明的比例中的非负整数。它不是浮点数，也不是十进制字符串。<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">预算的价值是<code>amount</code>除以10的<code>decimals</code>次方，在<code>unit</code>中。 <code>5000000</code>的<code>amount</code>与<code>USD</code>的<code>unit</code>和<code>6</code>的<code>decimals</code>是五美元。<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+<p id="section-4.3-3">该比例是按单位声明的，而不是全局声明的。每次推理调用计量美元的资源需要 6 的<code>decimals</code>来代表微美元；资源计量日元需要0，匹配ISO 4217<span>[<a href="#ISO4217" class="cite xref">ISO4217</a>]</span>小单位；资源计量令牌需要0.<a href="#section-4.3-3" class="pilcrow">¶</a></p>
+<p id="section-4.3-4"><code>decimals</code>是名称 x402 <span>[<a href="#x402" class="cite xref">x402</a>]</span>，ERC-20 <span>[<a href="#ERC20" class="cite xref">ERC20</a>]</span>用于此数量。 ISO 4217 和 ISO 20022 将其称为次要单位。本文档没有介绍第三个名称。请参见<a href="#why-integer" class="auto internal xref">Appendix A.1</a>了解为什么该值是整数，参见<a href="#why-explicit-scale" class="auto internal xref">Appendix A.2</a>了解为什么比例随金额移动而不是从单位标识符导出。<a href="#section-4.3-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="range-limits">
+<section id="section-4.4">
+        <h3 id="name-range-limits">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-range-limits" class="section-name selfRef">范围限制</a>
+        </h3>
+<p id="section-4.4-1">两个载体限定了可表示范围：<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-4.4-2.1">结构化字段整数（<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>，第 3.3.1 节）限制为 15 位数字，其范围是<code>AAuth-Budget</code>标头<a href="#aauth-budget-header" class="auto internal xref">Section 11</a>中的<code>remaining</code>、<code>cost</code>和<code>reserved</code>。<a href="#section-4.4-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-4.4-2.2">JSON 数字仅精确到 2^53（大约 9.0 x 10^15），它限制了<code>budget</code>声明的<code>amount</code>成员。<a href="#section-4.4-2.2" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-4.4-3">因此，每项预算的 <code>decimals</code> 美元接近 10^9，这远远超出了任何合理的拨款。实现不得（MUST NOT）发布预算<code>amount</code>超过999,999,999,999,999（15位数字），以便该金额和每个派生数字在两个运营商中都可以表示。<a href="#section-4.4-3" class="pilcrow">¶</a></p>
+<p id="section-4.4-4">如果需要 18 位小数的资产进入范围，则两个载体都会中断，并且 <code>amount</code> 必须变成字符串，就像 x402 中一样。本文件没有定义这种变化。<a href="#section-4.4-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="budget-object">
+<section id="section-4.5">
+        <h3 id="name-the-budget-object">
+<a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-the-budget-object" class="section-name selfRef">预算对象</a>
+        </h3>
+<p id="section-4.5-1">每个位置都出现一种形状——授权端点请求、资源令牌、PS-to-AS 令牌请求和授权令牌：<a href="#section-4.5-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-4.5-2">
+<pre>{
+  "amount": 5000000,
+  "unit": "USD",
+  "decimals": 6
+}
+
+</pre><a href="#section-4.5-2" class="pilcrow">¶</a>
+</div>
+<p id="section-4.5-3">成员：<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-4.5-4.1"><code>amount</code>（必需（REQUIRED））。非负整数，服从<a href="#range-limits" class="auto internal xref">Section 4.4</a>。<a href="#section-4.5-4.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-4.5-4.2"><code>unit</code>（必需（REQUIRED））。标识计量内容的字符串。对于货币，值应当（SHOULD）是 ISO 4217 <span>[<a href="#ISO4217" class="cite xref">ISO4217</a>]</span>字母代码。单位是资源声明的；本文档没有建立单位值的注册表，出于同样的原因，基础协议也没有建立范围值的注册表。<a href="#section-4.5-4.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-4.5-4.3"><code>decimals</code>（必需（REQUIRED））。一个非负整数，给出<code>amount</code>的范围。当<code>unit</code>是ISO 4217代码时，<code>decimals</code>不受该货币的小单位的限制；见<a href="#why-explicit-scale" class="auto internal xref">Appendix A.2</a>。<a href="#section-4.5-4.3" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-4.5-5">无论两者都存在，该对象都会出现在<code>scope</code>旁边：<a href="#section-4.5-5" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-4.5-6">
+<pre>{
+  "scope": "inference.completions",
+  "budget": { "amount": 5000000, "unit": "USD", "decimals": 6 }
+}
+
+</pre><a href="#section-4.5-6" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+</section>
+</div>
+
+<div id="budget-units">
+<section id="section-5">
+      <h2 id="name-resource-metadata-extension">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-resource-metadata-extension" class="section-name selfRef">资源元数据扩展</a>
+      </h2>
+<p id="section-5-1">本文档扩展了 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的<code>/.well-known/aauth-resource.json</code>文档，包含两个字段：<a href="#section-5-1" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-5-2">
+<pre>{
+  "issuer": "https://inference.example",
+  "jwks_uri": "https://inference.example/.well-known/jwks.json",
+  "access_mode": "auth-token",
+  "authorization_endpoint": "https://inference.example/authorize",
+  "scope_descriptions": {
+    "inference.completions": "Generate completions,
+      billed to your account"
+  },
+  "budget_units": [
+    { "unit": "USD", "decimals": 6, "max": 10000000 },
+    { "unit": "tokens", "decimals": 0, "max": 5000000 }
+  ],
+  "usage_endpoint": "https://inference.example/usage",
+  "revocation_endpoint": "https://inference.example/revoke"
+}
+
+</pre><a href="#section-5-2" class="pilcrow">¶</a>
+</div>
+<p id="section-5-3"><code>budget_units</code>（可选（OPTIONAL））。一组对象，每个对象声明一个资源单位将在其中计价预算。每个对象包含：<a href="#section-5-3" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5-4.1"><code>unit</code>（必需（REQUIRED））。单位标识符。<a href="#section-5-4.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-4.2"><code>decimals</code>（必需（REQUIRED））。该单位资源使用的规模。资源必须（MUST）在它为该单元发出的每个<code>budget</code>中使用该值。<a href="#section-5-4.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-4.3"><code>max</code>（建议（RECOMMENDED））。一个非负整数，在此单位的范围内，给出资源在单个授权令牌上可接受的最大数量。它让主动路径上的智能体请求资源会尊重的东西，而不是通过缩小其请求范围来发现上限。<a href="#section-5-4.3" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-5-4.4"><code>description</code>（可选（OPTIONAL））。描述单位计量内容的 Markdown 字符串，用于在同意屏幕上显示。实现必须（MUST）在呈现给用户之前清理 Markdown。<a href="#section-5-4.4" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-5-5">声明<code>budget_units</code>不得（MUST NOT）的资源发出一个资源令牌，其<code>budget.unit</code>在数组中不存在，并且必须（MUST）设置<code>budget.decimals</code>为该单元声明的值。<a href="#section-5-5" class="pilcrow">¶</a></p>
+<p id="section-5-6"><code>usage_endpoint</code>（可选（OPTIONAL））。个个人服务器或访问服务器查询使用计数器的 HTTPS URL <a href="#usage-counters" class="auto internal xref">Section 15</a>。 URL 必须（MUST）符合基础协议对端点 URL 的要求（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>、端点和其他 URL）。<a href="#section-5-6" class="pilcrow">¶</a></p>
+<p id="section-5-7">该示例还带有<code>revocation_endpoint</code>，基本协议建议将其用于接受用户身份令牌的资源，就像计量资源一样（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源元数据）。撤销令牌的结算取决于它<a href="#settlement" class="auto internal xref">Section 14.4.1</a>。<a href="#section-5-7" class="pilcrow">¶</a></p>
+<p id="section-5-8">根据<code>dwk</code>声明(<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>)，接收携带<code>budget</code>的资源令牌的PS或AS已经获取<code>{iss}/.well-known/aauth-resource.json</code>以发现资源的JWKS。单位申报到达时已经进行了提取，因此<a href="#errors" class="auto internal xref">Section 17</a>中的交叉检查不需要额外的往返费用。<a href="#section-5-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="authorization-endpoint">
+<section id="section-6">
+      <h2 id="name-authorization-endpoint-exte">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-authorization-endpoint-exte" class="section-name selfRef">授权端点扩展</a>
+      </h2>
+<p id="section-6-1">智能体可以（MAY）在授权端点请求主体中包含<code>budget</code>对象<a href="#budget-object" class="auto internal xref">Section 4.5</a>以及<code>scope</code>：<a href="#section-6-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-6-2">
+<pre>POST /authorize HTTP/1.1
+Host: inference.example
+Content-Type: application/json
+AAuth-Capabilities: interaction, budget
+Signature-Input: sig=("@method" "@authority"
+    "@path" "signature-key");created=1754611200
+Signature: sig=:...signature bytes...:
+Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCIsImtpZCI6InBzLWtleS0xIn0..."
+
+{
+  "scope": "inference.completions",
+  "budget": { "amount": 10000000, "unit": "USD", "decimals": 6 }
+}
+
+</pre><a href="#section-6-2" class="pilcrow">¶</a>
+</div>
+<p id="section-6-3">根据基本协议的要求，智能体在授权端点处提供用户身份令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权端点）。<a href="#section-6-3" class="pilcrow">¶</a></p>
+<p id="section-6-4"><code>budget</code>（可选（OPTIONAL））。智能体要求的上限。当<code>budget</code>在场时，预算对象的所有三名成员都是必需（REQUIRED）。<a href="#section-6-4" class="pilcrow">¶</a></p>
+<p id="section-6-5">资源不得（MUST NOT）拒绝请求，因为<code>budget.amount</code>超出了它所授予的权限；它反而变窄了<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>。资源可以（MAY）拒绝尚未声明<a href="#errors" class="auto internal xref">Section 17</a>的<code>budget</code>，其<code>unit</code>尚未声明。<a href="#section-6-5" class="pilcrow">¶</a></p>
+<p id="section-6-6">当智能体从<code>401</code>质询而不是授权端点（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，需要授权令牌）获取其资源令牌时，它没有说明预算，并且资源自行决定资源令牌的大小。这就是为什么<code>budget_units</code>中的<code>max</code>很重要：它使得主动路径在第一次尝试时变得有用。<a href="#section-6-6" class="pilcrow">¶</a></p>
+<p id="section-6-7">在 R3 (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>) 应答第一个呼叫之前，智能体如何知道操作是计量的：资源可以（MAY）用预算注释在其词汇表中注释各个操作，并且读取操作的智能体知道在此请求中包含<code>budget</code>。注释说明了计量的事实； <code>budget_units</code>规定单位和上限。<a href="#section-6-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="resource-token">
+<section id="section-7">
+      <h2 id="name-resource-token-extensions">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-resource-token-extensions" class="section-name selfRef">资源令牌扩展</a>
+      </h2>
+<p id="section-7-1">本文档通过两个可选声明扩展了资源令牌（带有<code>typ: aa-resource+jwt</code>的 JWT）。<a href="#section-7-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7-2.1"><code>budget</code>（可选（OPTIONAL））：预算对象<a href="#budget-object" class="auto internal xref">Section 4.5</a>。资源愿意授予的上限。按<a href="#budget-units" class="auto internal xref">Section 5</a>。<a href="#section-7-2.1" class="pilcrow">¶</a>规定</li>
+        <li class="compact" id="section-7-2.2"><code>budget_consumed</code>（可选（OPTIONAL））：针对该资源令牌应答的请求中呈现的授权令牌的消耗记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>——迄今为止它已消耗了什么。不是补助金。<a href="#section-7-2.2" class="pilcrow">¶</a></li>
+      </ul>
+<div class="lang-json sourcecode" id="section-7-3">
+<pre>{
+  "iss": "https://inference.example",
+  "dwk": "aauth-resource.json",
+  "aud": "https://ps.example",
+  "jti": "rt-4c81fa",
+  "ps": "https://ps.example",
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "presented_jti": "at-71b9d0",
+  "agent_jkt": "NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
+  "tenant": "corp",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "scope": "inference.completions",
+  "budget": { "amount": 5000000, "unit": "USD", "decimals": 6 },
+  "budget_consumed": { "jti": "at-71b9d0", "consumed": 2000000 },
+  "iat": 1754612400,
+  "exp": 1754612700
+}
+
+</pre><a href="#section-7-3" class="pilcrow">¶</a>
+</div>
+<p id="section-7-4">此示例是资源令牌在对请求提出质询时发出的资源令牌，一旦该令牌的授权被用完，该请求就会呈现<a href="#auth-token" class="auto internal xref">Section 10</a>的授权令牌，因此<code>presented_jti</code>和记录都命名该令牌。<a href="#section-7-4" class="pilcrow">¶</a></p>
+<div id="budget-consumed">
+<section id="section-7.1">
+        <h3 id="name-the-consumption-record">
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-the-consumption-record" class="section-name selfRef">消费记录</a>
+        </h3>
+<p id="section-7.1-1"><code>budget_consumed</code>是有两个会员的单次消费记录，都是必需（REQUIRED）：<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.1-2.1"><code>jti</code>：<code>jti</code>在该资源令牌应答的请求上提出的授权令牌的声明。这是资源通证所携带的值<code>presented_jti</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源通证结构）。<a href="#section-7.1-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-7.1-2.2"><code>consumed</code>：截至该资源令牌的<code>iat</code>，该资源根据该令牌的预算计量的内容：同一资源令牌中的<code>budget</code>声明的<code>unit</code>和<code>decimals</code>中的非负整数。<a href="#section-7.1-2.2" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-7.1-3">一个资源不得（MUST NOT）包括<code>budget_consumed</code>除非<code>budget</code>具有相同的特征,必须（MUST）遗漏它,而不是在另一个尺度中表示  — 一个记录在一个过时的尺度中是千倍的错误<a href="#errors" class="auto internal xref">Section 17</a>在微型中。<a href="#section-7.1-3" class="pilcrow">¶</a></p>
+<p id="section-7.1-4">签发方需要一个数字的记录,并且无法计算。<code>budget-exhausted</code>这意味着整个补助金已被花费,但<code>insufficient-budget</code><a href="#exhaustion" class="auto internal xref">Section 13</a>并且在预算剩余的令牌上,到目前为止,令牌的支出仅仅是资源持有的数字 — ,而没有它,签发方将分配的账单作为完全消耗的数字<a href="#unreported-allocations" class="auto internal xref">Section 14.4</a>资源发行资源令牌在挑战一个持有 auth令牌的请求时应当（SHOULD）包括记录。 资源发行一用户身份令牌,在其授权端点或第一次挑战赠款,没有作者令牌报告和遗漏声明。在四方访问中,资源令牌在PS令牌请求内部前往AS,因此记录无需使用查询都能到达两家发行商。<a href="#section-7.1-4" class="pilcrow">¶</a></p>
+<p id="section-7.1-5">该记录是资源令牌的 (<code>iat</code>) 截止。它是一个快照:它命名的令牌仍然有效,因为一个资源只根据持有有效人令牌或作者令牌的请求发行资源令牌,并且令牌可能在到期之前花费更多。同一令牌的 (<code>jti</code>) 后续记录取代了早期的。一个令牌的最终数字由使用阅读 (<a href="#settlement" class="auto internal xref">Section 14.4.1</a>) 结算。<a href="#section-7.1-5" class="pilcrow">¶</a></p>
+<p id="section-7.1-6">一条记录故意由两名成员组成，仅此而已。它命名的<code>jti</code>是PS发行的令牌——或者，在四方访问中，从AS转发的令牌——因此签发方已经持有授予的金额、使命、范围和发行时间，并从自己的账本加入它们。再次携带这些值将复制签发方所知道的内容，并将更多的人的财务详细信息放入智能体也读取的令牌中。签发方无法知道的，以及记录所提供的，是资源实际计量的内容。<a href="#section-7.1-6" class="pilcrow">¶</a></p>
+<p id="section-7.1-7">记录在资源令牌中骑着,因为它已经在PS重新决定的那一刻就在了资源 →智能体 → PS:没有额外的回路,没有资源签名,并且可以解释而不需要传输数据。它命名了呈现的令牌,没有其他任何东西。一个人的其他令牌的支出是在使用终点 (<a href="#usage-counters" class="auto internal xref">Section 15</a>) 上服务,该问题更好地回答了每个键,每个任务,在一个运行的 — 历期中。之前的修订将达到二十个记录;<a href="#why-one-record" class="auto internal xref">Appendix A.4</a>说为什么一个是足够的。<a href="#section-7.1-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="ps-token-endpoint">
+<section id="section-8">
+      <h2 id="name-auth-token-endpoint-extensi">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-auth-token-endpoint-extensi" class="section-name selfRef">授权令牌端点扩展</a>
+      </h2>
+<p id="section-8-1">没有为智能体向PS的请求定义新的请求参数<code>auth_token_endpoint</code>。预算达到资源通证内的PS。<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">寻求更大的预算的智能体从资源中获取一个新的资源令牌  — 在授权终点请求中表示更大的数字<a href="#authorization-endpoint" class="auto internal xref">Section 6</a>或被交给一个一个<code>401</code><a href="#exhaustion" class="auto internal xref">Section 13</a> — 和应当（SHOULD）解释需要的<code>justification</code>标志请求的参数。<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-3">当 PS 自己（三方）颁发授权令牌时，它会应用该人的策略并根据<a href="#auth-token" class="auto internal xref">Section 10</a>发出。当它联合（四方）时，它按照<a href="#as-token-endpoint" class="auto internal xref">Section 9</a>进行。<a href="#section-8-3" class="pilcrow">¶</a></p>
+<div id="ps-decision">
+<section id="section-8.1">
+        <h3 id="name-what-the-ps-is-deciding">
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-what-the-ps-is-deciding" class="section-name selfRef">PS 正在决定什么</a>
+        </h3>
+<p id="section-8.1-1">资源令牌的<code>budget</code>说明了资源允许的内容。这是一个要约，而不是PS有义务完整答复的请求。<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">Against that offer the PS holds a ceiling for the person at this resource — a standing limit, a mission's stated intent, an organizational policy, or a figure the person supplied when asked.上限是PS状态。该文档没有定义它的有线格式，没有携带它的声明，也没有智能体可以读取它的方式。 PS发行的是针对它的拨款。<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">调整分配大小是 PS 的监督工作。每次发出资源全部报价的 PS 都已授权资源的最大值，并且在钱用完之前什么也学不到。发出一小部分的 PS 在花费该部分时再次看到智能体，并掌握令牌的消费记录，然后决定工作是否按预期进行。<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+<p id="section-8.1-4">时间间隔不是由时钟固定的。授权令牌会在一小时内过期，无论花费了多少工作，它的预算都会耗尽——以先到者为准，将智能体返回到 PS。运行成本低廉的任务按整点报告；一个运行费用昂贵的报告只需几分钟。 PS 通过调整分配大小来设置该频率，并且没有任何一方对其进行配置<a href="#token-scope" class="auto internal xref">Section 14.3</a>。<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ps-inputs">
+<section id="section-8.2">
+        <h3 id="name-what-the-ps-reads">
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-what-the-ps-reads" class="section-name selfRef">PS 读什么</a>
+        </h3>
+<p id="section-8.2-1">做出决定时有四个输入可用，应用该人的政策的 PS 应当（SHOULD） 使用所有这些：<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2-2.1"><code>budget_consumed</code><a href="#budget-consumed" class="auto internal xref">Section 7.1</a>在智能体刚刚提供的资源令牌中：它所提供的令牌到目前为止有成本，资源签名，没有往返成本。<a href="#section-8.2-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-8.2-2.2">资源<code>usage_endpoint</code>处的使用计数器<a href="#usage-counters" class="auto internal xref">Section 15</a>：日历期间的总计，对于任务查询该任务迄今为止的总计 - 涵盖智能体未与 PS 交谈时的时间段的数字。<a href="#section-8.2-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-8.2-2.3">任务日志（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Mission Log）：本次任务中之前的每一个令牌请求、理由和澄清，这就是PS实际上可以做出的“比预期更快”的判断。<a href="#section-8.2-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-8.2-2.4">该请求的参数<code>justification</code>：为什么智能体说需要更多。<a href="#section-8.2-2.4" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-8.2-3">前两项是支出；后两个是上下文。两者缺一不可解释预算升级。<a href="#section-8.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ps-responses">
+<section id="section-8.3">
+        <h3 id="name-how-the-ps-responds">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-how-the-ps-responds" class="section-name selfRef">PS 如何回应</a>
+        </h3>
+<p id="section-8.3-1">有六种回应可供选择。本文档并非新内容；基本协议定义了每一项，本节说明了哪些适用于预算决策。<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-2">
+          <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">回应</th>
+              <th class="text-left" rowspan="1" colspan="1">机制</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">授予报价</td>
+              <td class="text-left" rowspan="1" colspan="1">发出授权令牌，其<code>budget</code>等于资源令牌的<a href="#auth-token" class="auto internal xref">Section 10</a></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">补助少</td>
+              <td class="text-left" rowspan="1" colspan="1">下发<code>amount</code><a href="#narrowing-chain" class="auto internal xref">Section 4.2</a></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">询问智能体</td>
+              <td class="text-left" rowspan="1" colspan="1"><code>202</code>与<code>requirement=clarification</code></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">询问那个人</td>
+              <td class="text-left" rowspan="1" colspan="1"><code>202</code>与<code>requirement=interaction</code></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">用数字拒绝</td>
+              <td class="text-left" rowspan="1" colspan="1">错误响应携带<code>suggested_budget</code><a href="#declining" class="auto internal xref">Section 17.1</a></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">结束工作</td>
+              <td class="text-left" rowspan="1" colspan="1">终止任务</td>
+            </tr>
+          </tbody>
+        </table></div>
+<p id="section-8.3-3">授予较少不需要任何信号：发出的声明中的<code>amount</code>就是答案，智能体从收到的令牌中读取它<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>。<a href="#section-8.3-3" class="pilcrow">¶</a></p>
+<p id="section-8.3-4">澄清是对升级的回应，PS 尚未准备好拒绝或批准。看到消费超前于任务暗示的 PS 可以（MAY）返回<code>202</code>和<code>requirement=clarification</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，需要澄清），在决定之前向智能体提出问题。这是让 PS 告诉智能体它超支的渠道，仅靠缩小范围是无法做到的——较小的<code>amount</code>是沉默的，智能体无法区分 PS 施加压力与资源降低自己的报价。<a href="#section-8.3-4" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-8.3-5">
+<pre>HTTP/1.1 202 Accepted
+Location: /pending/abc123
+Retry-After: 0
+Cache-Control: no-store
+AAuth-Requirement: requirement=clarification
+Content-Type: application/json
+
+{
+  "status": "pending",
+  "clarification": "This mission has spent $18 of an
+    expected $25 and has not booked anything yet. What
+    is the remaining $12 for?",
+  "timeout": 120
+}
+
+</pre><a href="#section-8.3-5" class="pilcrow">¶</a>
+</div>
+<p id="section-8.3-6">智能体的三个回复已经定义，这三个回复在这里都很有用：解释支出的<code>clarification_response</code>，携带较小数字的新鲜资源令牌的<code>updated_request</code>以及用于获取它的<code>presented_token</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，更新的请求），或者撤回请求的<code>DELETE</code>。基本协议对澄清轮次的限制适用（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，澄清限制）。未声明<code>clarification</code>能力的特工不能被询问，PS在没有它的情况下做出决定。<a href="#section-8.3-6" class="pilcrow">¶</a></p>
+<p id="section-8.3-7">向人询问是同样的机制，更进一步，当答案是人的而不是智能体的时，这是正确的反应——提高上限而不是分配。<a href="#section-8.3-7" class="pilcrow">¶</a></p>
+<p id="section-8.3-8">向同意者提交预算的 PS 必须（MUST） 将金额显示为人类可读的数字，单位为“$5.00”，而不是<code>{5000000, USD, 6}</code>，在视觉上与任何资源提供的描述不同，后者是 Markdown 的，并且必须（MUST） 在渲染之前经过净化<a href="#budget-units" class="auto internal xref">Section 5</a>。金额是这个人正在做出的决定。<a href="#section-8.3-8" class="pilcrow">¶</a></p>
+<p id="section-8.3-9">结束工作是对 PS 无法解释其支出的智能体的回应。终止任务不是预算机制，本文件对此没有任何定义；之所以在这里命名，是因为预算升级是可靠地表明特工行为与其任务不同的少数信号之一。<a href="#section-8.3-9" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="as-token-endpoint">
+<section id="section-9">
+      <h2 id="name-ps-to-as-token-request-exte">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-ps-to-as-token-request-exte" class="section-name selfRef">PS 到 AS 令牌请求扩展</a>
+      </h2>
+<p id="section-9-1">本文档对PS-to-AS Token请求（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS-to-AS Token Request）进行了扩展，只有一个参数，仅用于四方访问。<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2"><code>budget</code>（可选（OPTIONAL））：预算对象<a href="#budget-object" class="auto internal xref">Section 4.5</a>承载 PS 允许的上限。<a href="#section-9-2" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-9-3">
+<pre>POST /token HTTP/1.1
+Host: as.inference.example
+Content-Type: application/json
+Content-Digest: sha-256=:...:
+Signature-Input: sig=("@method" "@authority" "@path"
+    "content-type" "content-digest"
+    "signature-key");created=1754611200
+Signature: sig=:...signature bytes...:
+Signature-Key: sig=jwks_uri;id="https://ps.example";
+    dwk="aauth-person.json";kid="key-1"
+
+{
+  "resource_token": "eyJhbGc...",
+  "agent_token": "eyJhbGc...",
+  "presented_token": "eyJhbGc...",
+  "budget": { "amount": 2000000, "unit": "USD", "decimals": 6 }
+}
+
+</pre><a href="#section-9-3" class="pilcrow">¶</a>
+</div>
+<p id="section-9-4">PS必须（MUST）从资源令牌<code>budget</code>中复制<code>unit</code>和<code>decimals</code>，主张不变，而不得（MUST NOT）设置为高于资源令牌<code>budget.amount</code>的<code>amount</code>。 AS不得（MUST NOT）发出超过该参数的<code>budget</code>声明，并可以（MAY）进一步降低该参数。<a href="#section-9-4" class="pilcrow">¶</a></p>
+<p id="section-9-5">当AS返回一个Auth令牌时,PS 必须（MUST）与基协议的Auth Token Delivery检查一起验证,当PS发送一个 (<code>budget</code>) 参数时,该令牌具有一个 (<code>budget</code>) 声明,该令牌具有该参数的 (<code>unit</code>) 和 (<code>decimals</code>) 声明,并且没有更高的 (<code>amount</code>) 声明,当PS发送一个 (<code>budget</code>) 参数时,该令牌没有 (<code>budget</code>声明。如果没有 (<code>budget</code>声明,该令牌将离开资源来应用自己的默认,这可能超过PS允许的。 失败的令牌是未通过传递验证的认证令牌，PS 应答智能体<code>as_unreachable</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，认证令牌传递）。这是基础协议的预算对应部分，检查 AS 的 <code>scope</code> 不比资源令牌的更宽。 <a href="#section-9-5" class="pilcrow">¶</a></p>
+<p id="section-9-6">当资源令牌携带<code>budget</code>且PS省略该参数时，AS不得（MUST NOT）发出<code>budget</code>声明。授予资源全部报价的 PS 通过回显资源令牌的<code>budget</code>来表示这一点； omission 是未实现此扩展的 PS 发送的内容，它不得（MUST NOT）被解读为授权。然后，授权令牌不进行任何分配，并且资源将其自己的默认值应用于它<a href="#auth-token" class="auto internal xref">Section 10</a>。将遗漏解读为完整报价会将 PS 的不参与转变为最大补助，这与忽略未经认可的声明的目的相反。<a href="#section-9-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="auth-token">
+<section id="section-10">
+      <h2 id="name-auth-token-extensions">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-auth-token-extensions" class="section-name selfRef">授权令牌扩展</a>
+      </h2>
+<p id="section-10-1">本文档使用一个可选声明扩展了授权令牌（带有 <code>typ: aa-auth+jwt</code> 的 JWT）。<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-2"><code>budget</code>（可选（OPTIONAL））：预算对象<a href="#budget-object" class="auto internal xref">Section 4.5</a>。这是批准的预算，具有权威性。<a href="#section-10-2" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-10-3">
+<pre>{
+  "iss": "https://ps.example",
+  "dwk": "aauth-person.json",
+  "aud": "https://inference.example",
+  "jti": "at-71b9d0",
+  "ps": "https://ps.example",
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "cnf": { "jwk": { "kty": "OKP", "crv": "Ed25519",
+                    "x": "NzbLsXh8uDCcd...", "alg": "Ed25519" } },
+  "tenant": "corp",
+  "mission_s256": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+  "scope": "inference.completions",
+  "budget": { "amount": 2000000, "unit": "USD", "decimals": 6 },
+  "iat": 1754611200,
+  "exp": 1754614800
+}
+
+</pre><a href="#section-10-3" class="pilcrow">¶</a>
+</div>
+<p id="section-10-4">签发方规则：<a href="#section-10-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-10-5.1">签发方必须（MUST）从资源令牌的<code>budget</code>声明中复制<code>unit</code>和<code>decimals</code>，保持不变。<a href="#section-10-5.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-10-5.2">签发方不得（MUST NOT）设置的<code>amount</code>高于资源令牌的<code>budget.amount</code>，或者，在四方访问时，高于PS-to-AS令牌请求<a href="#as-token-endpoint" class="auto internal xref">Section 9</a>的<code>budget</code>参数。<a href="#section-10-5.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-10-5.3">当资源令牌不携带<code>budget</code>声明时，签发方不得（MUST NOT）将<code>budget</code>包含在授权令牌中。命名的是资源，而不是PS或AS。<a href="#section-10-5.3" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-10-6">资源规则：<a href="#section-10-6" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-10-7.1">在资源令牌中发出<code>budget</code>并接收没有<code>budget</code>声明必须（MUST）的授权令牌的资源会将该请求视为在此扩展下不携带预算授权，并应用其自己的默认值。<a href="#section-10-7.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-10-7.2">资源必须（MUST）强制执行针对授权令牌的<code>unit</code>和<code>decimals</code>，而不是针对其自身当前的<code>budget_units</code>元数据。授权令牌的有效期长达一小时，元数据可能会在该小时内发生变化；见<a href="#why-signed-decimals" class="auto internal xref">Appendix A.3</a>。<a href="#section-10-7.2" class="pilcrow">¶</a></li>
+      </ul>
+</section>
+</div>
+
+<div id="aauth-budget-header">
+<section id="section-11">
+      <h2 id="name-aauth-budget-response-heade">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-aauth-budget-response-heade" class="section-name selfRef">AAuth-预算响应标头</a>
+      </h2>
+<p id="section-11-1"><code>AAuth-Budget</code>是一个响应标头，包含授予预算的剩余余额。它是一个字典（<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>，第3.2节），匹配<code>AAuth-Requirement</code>。<a href="#section-11-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-11-2">
+<pre>AAuth-Budget: cost=221200, remaining=1568800,
+    unit="USD", decimals=6
+
+</pre><a href="#section-11-2" class="pilcrow">¶</a>
+</div>
+<p id="section-11-3">成员：<a href="#section-11-3" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-11-4.1"><code>remaining</code>（必需（REQUIRED））：一个非负整数，在授予的范围内，给出此授权令牌上预算的剩余部分，扣除飞行中请求的预订<a href="#overshoot" class="auto internal xref">Section 14.8</a>。这是一个底线——承诺的消费不会超过拨款——尽管这个数字可能滞后于计量。疲惫由<code>requirement=auth-token</code>挑战发出，如<code>401</code>或<code>202</code><a href="#exhaustion" class="auto internal xref">Section 13</a>，智能体无论如何都要做好准备。<a href="#section-11-4.1" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-11-4.2"><code>cost</code>（可选（OPTIONAL））：一个非负整数，在所授予的范围内，给出了这个请求的成本。当资源在写入响应时知道该数字时，它会在标头中发送它；当它了解<a href="#streaming" class="auto internal xref">Section 12</a>之后的数字时，它会在预告片中发送它；而当它无法及时学习时，则根本不发送它。第三种情况以<a href="#cost-omitted" class="auto internal xref">Section 12.1</a>为界。<a href="#section-11-4.2" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-11-4.3"><code>reserved</code>（可选（OPTIONAL））：一个非负整数，在授予范围内，给出资源针对该请求的授予而持有且尚未提交的资源<a href="#overshoot" class="auto internal xref">Section 14.8</a>。仅当<code>cost</code>未知时才有意义，因此在实践中它伴随着流式响应。这是关于此请求的声明，而不是运行总计，并且从未修改过。 必需（REQUIRED），其中<code>cost</code>被省略<a href="#cost-omitted" class="auto internal xref">Section 12.1</a>。<a href="#section-11-4.3" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-11-4.4"><code>required</code>（可选（OPTIONAL））：一个非负整数，在授予的范围内，给出根据<code>reason=insufficient-budget</code><a href="#reason-parameter" class="auto internal xref">Section 13.1</a>拒绝的请求计算的资源的最大成本。只寄那拒绝，那里是建议（RECOMMENDED）。这是请求所需要的，而不是资源要求 PS 接下来授予的；见<a href="#required-member" class="auto internal xref">Section 13.2</a>。<a href="#section-11-4.4" class="pilcrow">¶</a></li>
+        <li class="compact" id="section-11-4.5"><code>unit</code>（可选（OPTIONAL））：命名单位的字符串。 <code>decimals</code>（可选（OPTIONAL））：给出其比例的整数。两者都是信息性的，并且它们是一对：发送者必须（MUST）包括两者或都不包含。它们的存在是为了那些从不解析 JWT 的读者——代理、日志、仪表板。这些读者会误解没有单位的金额（10^小数）。<a href="#section-11-4.5" class="pilcrow">¶</a></li>
+      </ul>
+<p id="section-11-5">接收者必须（MUST）忽略他们不认识的成员。<a href="#section-11-5" class="pilcrow">¶</a></p>
+<p id="section-11-6">标头不包含<code>granted</code>成员，不包含累积消费数字，也不包含令牌参考。智能体持有用于签署请求的授权令牌，并从那里读取<code>granted</code>；每个响应所需要的是该调用的成本以及剩下的内容，即该字段携带的内容。累计消耗是面向签发方的数字，在资源通证<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>和使用端点<a href="#usage-counters" class="auto internal xref">Section 15</a>中报告；参见<a href="#why-no-cumulative" class="auto internal xref">Appendix A.5</a>了解为什么没有同时报告给智能体。<a href="#section-11-6" class="pilcrow">¶</a></p>
+<p id="section-11-7">报告数字的范围是该授权令牌的预算，因为预算随令牌一起过期<a href="#enforcement" class="auto internal xref">Section 14</a>。<a href="#section-11-7" class="pilcrow">¶</a></p>
+<div id="header-rules">
+<section id="section-11.1">
+        <h3 id="name-sending-rules">
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-sending-rules" class="section-name selfRef">发送规则</a>
+        </h3>
+<p id="section-11.1-1">授予预算的资源 应当（SHOULD） 包括对带有该授权令牌的请求的每个响应的 <code>AAuth-Budget</code> — 成功、错误和挑战 <code>401</code> 或 <code>202</code> <a href="#exhaustion-deferred" class="auto internal xref">Section 13.3</a>，其中在 <code>AAuth-Requirement</code> 标头 <a href="#exhaustion" class="auto internal xref">Section 13</a> 旁边显示 <code>remaining=0</code>。 <a href="#section-11.1-1" class="pilcrow">¶</a></p>
+<p id="section-11.1-2">这是应当（SHOULD）而不是必须（MUST），因为失败层可能位于计量层之下：网关超时、工作人员崩溃或计量本身的错误产生的响应没有预算数字可以依赖。资源不得（MUST NOT）因任何其他原因而省略该字段。错过该字段的智能体会从下一个响应中学习平衡，并在此之前应用<a href="#ambiguous-failure" class="auto internal xref">Section 12.3</a>。<a href="#section-11.1-2" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-11.1-3">
+<pre>HTTP/1.1 401 Unauthorized
+AAuth-Requirement: requirement=auth-token;
+    resource-token="eyJ..."; reason=budget-exhausted
+AAuth-Budget: remaining=0, unit="USD", decimals=6
+
+</pre><a href="#section-11.1-3" class="pilcrow">¶</a>
+</div>
+<p id="section-11.1-4">无论状态如何，该字段都会出现在每个响应中，这就是将其放入标头中的要点。无论主体是 JSON、服务器发送的事件流、流式完成还是问题文档，智能体都会读取相同的字段<span>[<a href="#RFC9457" class="cite xref">RFC9457</a>]</span>。<a href="#section-11.1-4" class="pilcrow">¶</a></p>
+<p id="section-11.1-5">中介机构不得（MUST NOT）添加、更改或删除<code>AAuth-Budget</code>。该字段报告资源发出的授权的状态；中介重写它断言它不持有授权状态。这与允许中介机构收紧价值的规则<code>RateLimit</code>相反（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>）——参见<a href="#why-not-ratelimit" class="auto internal xref">Appendix A.8</a>。<a href="#section-11.1-5" class="pilcrow">¶</a></p>
+<p id="section-11.1-6">接收者必须（MUST）忽略从缓存提供的带有肯定<code>current_age</code>的响应<code>AAuth-Budget</code>（<span>[<a href="#RFC9111" class="cite xref">RFC9111</a>]</span>，第4.2.3节）。这是一条保持不变的规则<code>RateLimit</code>。<a href="#section-11.1-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="unit-conflict">
+<section id="section-11.2">
+        <h3 id="name-denomination-conflict">
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-denomination-conflict" class="section-name selfRef">教派冲突</a>
+        </h3>
+<p id="section-11.2-1">auth token 的<code>budget</code>声明是权威的。接收者不得（MUST NOT）对标头<code>unit</code>或<code>decimals</code>进行操作，该标头与它所提供的授权令牌中的<code>budget</code>声明不一致，并且应当（SHOULD）将整个字段视为对该响应不可靠。<a href="#section-11.2-1" class="pilcrow">¶</a></p>
+<p id="section-11.2-2">包含该对使得字段能够对从不解析 JWT 的代理和日志进行自描述，但代价是复制有符号值；冲突规则是成本明确。<a href="#section-11.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="streaming">
+<section id="section-12">
+      <h2 id="name-streaming">
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-streaming" class="section-name selfRef">流媒体</a>
+      </h2>
+<p id="section-12-1">响应标头写在正文之前，并且只有在流结束时才知道流式响应的实际成本。因此，该资源不能在标头中声明<code>cost</code>。它能说的就是它所持有的：它在上菜前就预留了<a href="#overshoot" class="auto internal xref">Section 14.8</a>，而<code>remaining</code>已经扣除了该预留。<a href="#section-12-1" class="pilcrow">¶</a></p>
+<p id="section-12-2">提供流媒体响应的资源应当（SHOULD）发送<code>reserved</code>在标题中和<code>cost</code>一个不能发送拖车的资源发送<code>reserved</code>一个人<a href="#cost-omitted" class="auto internal xref">Section 12.1</a>.<a href="#section-12-2" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-12-3">
+<pre>HTTP/1.1 200 OK
+Content-Type: text/event-stream
+Trailer: AAuth-Budget
+AAuth-Budget: remaining=1568800, reserved=431200,
+    unit="USD", decimals=6
+
+   ...stream...
+
+AAuth-Budget: cost=221200
+
+</pre><a href="#section-12-3" class="pilcrow">¶</a>
+</div>
+<p id="section-12-4">智能体在请求后计算余额为<code>remaining + reserved - cost</code>。这里是1,778,800：持有的431,200没有全部花完，未花的210,000返回补助金。<a href="#section-12-4" class="pilcrow">¶</a></p>
+<div id="cost-omitted">
+<section id="section-12.1">
+        <h3 id="name-when-cost-is-omitted">
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-when-cost-is-omitted" class="section-name selfRef">省略<code>cost</code>时</a>
+        </h3>
+<p id="section-12.1-1">并非每个资源都可以发送预告片。预告片仅存在于分块或 HTTP/2 及更高版本的响应中，并且多个广泛部署的服务器运行时根本无法发出预告片。处于该位置的资源只有在最后一次报告机会之后才知道流式响应的成本。<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.1-2">这样的资源省略了标头中的<code>cost</code>和必须（MUST）发送<code>reserved</code>。智能体从以下响应中恢复了数字：<a href="#section-12.1-2" class="pilcrow">¶</a></p>
+<p id="section-12.1-3"><code>cost</code> = 先前<code>remaining</code> + <code>reserved</code> - 当前<code>remaining</code><a href="#section-12.1-3" class="pilcrow">¶</a></p>
+<p id="section-12.1-4">减法之所以有效，是因为<code>remaining</code>已经是扣除保留的净值<a href="#aauth-budget-header" class="auto internal xref">Section 11</a>：前面的数字是保留的净额，后面的数字反映了提交和释放未使用的剩余部分。 <code>reserved</code>是连接它们的术语，这就是为什么它在这里不再是可选的。<a href="#section-12.1-4" class="pilcrow">¶</a></p>
+<p id="section-12.1-5">仅当该令牌上的请求是串行的时，它才恢复一个请求的成本。在一个令牌上进行多个请求的智能体将恢复两个响应之间结算的所有内容的净值，而不是任何单个响应的成本，因为每个并发请求都会移动相同的<code>remaining</code>。想要从省略<code>cost</code>的资源中获取每个请求数据的智能体会在该令牌上序列化其请求；只需要余额的智能体则不必。<a href="#section-12.1-5" class="pilcrow">¶</a></p>
+<p id="section-12.1-6">在下一个响应到达之前，智能体会申请<a href="#ambiguous-failure" class="auto internal xref">Section 12.3</a>并将该请求视为已花费全部<code>reserved</code>金额。这是保守的方向，智能体已经将同样的规则应用于从未收到的响应。<a href="#section-12.1-6" class="pilcrow">¶</a></p>
+<p id="section-12.1-7">资源不得（MUST NOT）省略<code>cost</code>和<code>reserved</code>。该组合报告发生了计量请求，但没有给智能体任何数据，既不准确也不保守。<a href="#section-12.1-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="trailer-rules">
+<section id="section-12.2">
+        <h3 id="name-trailer-rules">
+<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-trailer-rules" class="section-name selfRef">预告片规则</a>
+        </h3>
+<p id="section-12.2-1">资源可以（MAY）发送<code>AAuth-Budget</code>作为预告片字段，遵守三个规则：<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-12.2-2">
+<li id="section-12.2-2.1">响应必须（MUST）在<code>Trailer</code>标头字段中列出<code>AAuth-Budget</code>（<span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>，第6.6.1节）。<a href="#section-12.2-2.1" class="pilcrow">¶</a></li>
+          <li id="section-12.2-2.2">预告片实例不得（MUST NOT）重述了标头实例所携带的成员。它只携带<code>cost</code>。<a href="#section-12.2-2.2" class="pilcrow">¶</a></li>
+          <li id="section-12.2-2.3">接收者不得（MUST NOT）根据需要对待拖车。从未交付的回应是完整的。<a href="#section-12.2-2.3" class="pilcrow">¶</a></li>
+        </ol>
+<p id="section-12.2-3">规则 2 保证了无论收件人以何种方式处理拖车，场地都是安全的。丢弃尾部的接收者保留标题的<code>remaining</code>，这是一个底面，因此如果保守的话是正确的。将尾部字段合并到标头集中的接收者会生成一个字典，其键不会发生冲突，因为没有键出现两次。 重述成员是会破坏的情况：<code>AAuth-Budget</code>是一个字典，重复的键解决最后获胜的问题（<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>，第3.2节），而获胜的值将取决于接收者是否合并——这是发送者无法观察或控制的差异。<a href="#section-12.2-3" class="pilcrow">¶</a></p>
+<p id="section-12.2-4">规则 3 源自在传输过程中可丢弃的预告片（<span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>，第 6.5.2 节）以及仅存在于分块或 HTTP/2 及更高版本响应上的预告片。拖车所携带的数字也在下一个响应的<code>remaining</code>中，因此没有任何丢失在下一次调用中无法恢复。<a href="#section-12.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="ambiguous-failure">
+<section id="section-12.3">
+        <h3 id="name-ambiguous-failures">
+<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-ambiguous-failures" class="section-name selfRef">模棱两可的失败</a>
+        </h3>
+<p id="section-12.3-1">响应永远不会到达的请求（连接断开、流中止）使智能体无法判断它是否已计量。没有预告片到达中止的流，并且本应携带的标头<code>cost</code>位于丢失的响应上。<a href="#section-12.3-1" class="pilcrow">¶</a></p>
+<p id="section-12.3-2">智能体必须（MUST）假设请求成本与资源为其持有的成本一样多：<code>reserved</code>在它看到一个的地方，否则请求的最大成本将受到资源的限制<a href="#overshoot" class="auto internal xref">Section 14.8</a>。它携带该假设，直到后来的响应的<code>remaining</code>取代它，并且它在不应（SHOULD NOT）之前重试收费请求。<a href="#section-12.3-2" class="pilcrow">¶</a></p>
+<p id="section-12.3-3">假设最大值是保守的方向：智能体低估了其没有的支出计划，并发现了短缺作为<code>401</code><a href="#exhaustion" class="auto internal xref">Section 13</a>。<a href="#section-12.3-3" class="pilcrow">¶</a></p>
+<p id="section-12.3-4">推理 API 通常会在流的终端事件中发出最终用法。那是应用程序层，不提供此标头存在的应用程序独立性，因此发出它的资源也可以发送预告片应当（SHOULD）发送两者。它的意思是，当流结束时，存在确切的数字，并且运行时不提供预告片的资源拥有该数字，并且在下一个响应之前没有协议载体<a href="#cost-omitted" class="auto internal xref">Section 12.1</a>。<a href="#section-12.3-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="exhaustion">
+<section id="section-13">
+      <h2 id="name-budget-exhaustion">
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-budget-exhaustion" class="section-name selfRef">预算耗尽</a>
+      </h2>
+<p id="section-13-1">授权令牌已过期。预算随令牌一起到期。基本协议让智能体在剩余时间少于五分钟时刷新授权令牌，并且不在该边界内显示它（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，到期和刷新边界）。无论如何呈现的过期令牌都会用<code>Signature-Error: error=expired_jwt</code>回答<code>401</code>，并且资源不颁发资源令牌。无论哪种方式，智能体都会在授权端点处使用用户身份令牌重新授权（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，重新授权）。这条路径上没有消耗记录，并且未报告的过期分配从使用读数中结算<a href="#settlement" class="auto internal xref">Section 14.4.1</a>。<a href="#section-13-1" class="pilcrow">¶</a></p>
+<p id="section-13-2">预算用完，令牌仍然有效。 <code>401</code>同<code>AAuth-Requirement: requirement=auth-token; resource-token="..."</code>。当请求需要比令牌提供的更多授权时，基本协议已经允许资源将带有新资源令牌的资源返回<code>requirement=auth-token</code>到已携带授权令牌的请求，并要求智能体随时为此做好准备（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，需要授权令牌）。预算耗尽就是这种情况，智能体的操作与任何升级相同：将新资源令牌带到其 PS，用尽的授权令牌为<code>presented_token</code>。 资源令牌的消耗记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>是迄今为止耗尽的令牌的花费。针对它发出的授权令牌的过期时间不晚于耗尽的授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权令牌结构），因此升级会更新分配，但不会更新令牌的生命周期。全长令牌来自于用新鲜人令牌重新授权。<a href="#section-13-2" class="pilcrow">¶</a></p>
+<p id="section-13-3">请求超过剩余部分。预算还有剩余，但该请求的最大成本超出了<a href="#overshoot" class="auto internal xref">Section 14.8</a>。与<code>401</code>相同的挑战，与<code>reason=insufficient-budget</code>相同。智能体在这里有第二个动作，但耗尽不会提供：降低请求的绑定以适应挑战旁边报告的<code>remaining</code>，并重试它已经持有的令牌。 <code>required</code>成员<a href="#required-member" class="auto internal xref">Section 13.2</a>使这一移动成为计算而不是搜索。<a href="#section-13-3" class="pilcrow">¶</a></p>
+<p id="section-13-4">拒绝根据本条不得（MUST NOT）提款的请求或出现在记录和柜台中。该资源拒绝为其提供服务；如果对拒绝进行计量，就会使疲惫持续下去。因此，拒绝不包含<code>cost</code>； <code>required</code><a href="#required-member" class="auto internal xref">Section 13.2</a>是图一拒绝报道。<a href="#section-13-4" class="pilcrow">¶</a></p>
+<p id="section-13-5">新鲜的资源令牌应当（SHOULD）携带所提供的令牌的消费记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>、迄今为止的支出——决定是否授权更多的上下文，以及告诉签发方实际消耗了多少被拒绝的分配的数字。<a href="#section-13-5" class="pilcrow">¶</a></p>
+<div id="reason-parameter">
+<section id="section-13.1">
+        <h3 id="name-the-reason-parameter">
+<a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-the-reason-parameter" class="section-name selfRef"><code>reason</code>参数</a>
+        </h3>
+<p id="section-13.1-1">资源具有挑战性，因为预算已耗尽，而不是因为令牌过期应当（SHOULD），在<code>requirement</code>成员上包含<code>reason</code>参数：<a href="#section-13.1-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-13.1-2">
+<pre>HTTP/1.1 401 Unauthorized
+AAuth-Requirement: requirement=auth-token;
+    resource-token="eyJ..."; reason=budget-exhausted
+AAuth-Budget: remaining=0,
+    unit="USD", decimals=6
+
+</pre><a href="#section-13.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-13.1-3"><code>reason</code>是一个Token。本文档定义了两个值：<a href="#section-13.1-3" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-13.1-4.1"><code>budget-exhausted</code>：拨款预算已支出。<a href="#section-13.1-4.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-13.1-4.2"><code>insufficient-budget</code>：预算有剩余，但该请求的最大成本超过<a href="#overshoot" class="auto internal xref">Section 14.8</a>。<a href="#section-13.1-4.2" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-13.1-5">对于任一值，所附的资源令牌可以（MAY）带有资源需要被授予的大小的<code>budget</code>。拒绝本身就是重新授权要约。<a href="#section-13.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="required-member">
+<section id="section-13.2">
+        <h3 id="name-refusing-a-request-that-doe">
+<a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-refusing-a-request-that-doe" class="section-name selfRef">拒绝不合适的请求</a>
+        </h3>
+<p id="section-13.2-1"><code>insufficient-budget</code>下拒绝的资源计算了请求的最大成本  —  <a href="#overshoot" class="auto internal xref">Section 14.8</a>要求其在交付  — 和 应当（SHOULD）之前,作为 <code>required</code> <code>AAuth-Budget</code>:<a href="#section-13.2-1" class="pilcrow">¶</a>成员报告该数字</p>
+<div class="lang-http sourcecode" id="section-13.2-2">
+<pre>HTTP/1.1 401 Unauthorized
+AAuth-Requirement: requirement=auth-token;
+    resource-token="eyJ..."; reason=insufficient-budget
+AAuth-Budget: remaining=150000, required=400000,
+    unit="USD", decimals=6
+
+</pre><a href="#section-13.2-2" class="pilcrow">¶</a>
+</div>
+<p id="section-13.2-3">智能体现在知道拒绝的两部分：它有 0.15，而请求需要 0.40。如果没有<code>required</code>，它只知道第一个，而移动<a href="#exhaustion" class="auto internal xref">Section 13</a>提供了它——降低请求的界限并重试它已经持有的令牌——变成了搜索。它本身无法计算该数字，因为界限是资源根据其自身定价进行的计算，并且本规范的任何部分都不需要资源发布操作成本。<a href="#section-13.2-3" class="pilcrow">¶</a></p>
+<p id="section-13.2-4"><code>required</code>与所附资源令牌的主张<code>budget</code>不是同一个数字，并且两者应当（SHOULD）不同。资源令牌的<code>budget</code>是发送给 PS 的重新授权提议，并且资源根据被拒绝的请求精确调整其大小，并返回一次调用所需的授权。 <code>required</code>是关于被拒绝的请求的事实，发送给智能体。标头携带它是因为智能体是对其进行操作的一方，并且因为它启用的重试路径根本不涉及个个人服务器。<a href="#section-13.2-4" class="pilcrow">¶</a></p>
+<p id="section-13.2-5">资源可以（MAY）在没有<code>required</code>的情况下拒绝——如果运营没有成本限制，它愿意声明，或者声明将披露资源未公布的定价。然后智能体单独回落到<code>remaining</code>。<a href="#section-13.2-5" class="pilcrow">¶</a></p>
+<p id="section-13.2-6">没有铸造新的<code>requirement</code>值。基本协议表示，无法识别<code>requirement</code>值不得（MUST NOT）的智能体将响应视为可满足的并将其显示为错误，而接收者必须（MUST）忽略<code>requirement</code>成员上的未知参数（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，要求响应）。在简单的<code>auth-token</code>正确解析的情况下，一个新的值将使每个不了解预算的智能体都难以失败。这种不对称性——未知值失败，未知参数被忽略——就是这个扩展通过参数扩展的原因。<a href="#section-13.2-6" class="pilcrow">¶</a></p>
+<p id="section-13.2-7">了解<code>reason</code>值的智能体知道除了重新授权之外还要做什么：对于<code>budget-exhausted</code>，请求更大的预算，并在发送到其 PS 的<code>justification</code>中说明原因；对于<code>insufficient-budget</code>，要么这样，要么缩小请求并重试，根本不涉及 PS。一个不理解的智能体会忽略该参数并重新授权，这总是正确的。<a href="#section-13.2-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="exhaustion-deferred">
+<section id="section-13.3">
+        <h3 id="name-deferred-delivery">
+<a href="#section-13.3" class="section-number selfRef">13.3. </a><a href="#name-deferred-delivery" class="section-name selfRef">延期交货</a>
+        </h3>
+<p id="section-13.3-1">资源可以（MAY）将拒绝作为<code>202</code>延迟响应而不是<code>401</code>交付，并保留调用（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，延迟交付）。标头<code>AAuth-Requirement</code>相同，包含<code>reason</code>，随附的资源令牌及其消耗记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>也是如此。不同之处在于请求的结果。在<code>401</code>下资源没有任何内容，智能体再次发送请求。 在<code>202</code>下，资源保留调用，智能体不会再次发送它：它获取授权令牌并轮询挂起的 URL，并且资源在提供有效授权令牌的第一次轮询时执行保留的调用。<a href="#section-13.3-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-13.3-2">
+<pre>HTTP/1.1 202 Accepted
+Location: /pending/f7a3b9c
+Retry-After: 5
+Cache-Control: no-store
+AAuth-Requirement: requirement=auth-token;
+    resource-token="eyJ..."; reason=budget-exhausted
+AAuth-Budget: remaining=0, unit="USD", decimals=6
+Content-Type: application/json
+
+{
+  "status": "pending"
+}
+
+</pre><a href="#section-13.3-2" class="pilcrow">¶</a>
+</div>
+<p id="section-13.3-3">根据本节持有调用的资源遵循四个规则：<a href="#section-13.3-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-13.3-4">
+<li id="section-13.3-4.1">举行期间不保留任何内容。对于保留的调用，资源不得（MUST NOT）针对原始请求上提供的令牌进行保留或计量。对于该令牌，<code>202</code> 是像<code>401</code> 一样的拒绝，并且它所拥有的任何剩余部分仍然可用于智能体的其他请求。<a href="#section-13.3-4.1" class="pilcrow">¶</a></li>
+          <li id="section-13.3-4.2">它根据完成令牌进行计量。保留的调用是根据完成它的轮询中显示的授权令牌来计量的。资源在执行之前将<a href="#overshoot" class="auto internal xref">Section 14.8</a>应用于该令牌：它根据该令牌的剩余部分保留调用的最大成本，提供服务并提交。<a href="#section-13.3-4.2" class="pilcrow">¶</a></li>
+          <li id="section-13.3-4.3">不适合的完成标记不会完成它。如果调用的最大成本超过轮询中显示的令牌的剩余部分，则资源不会执行它。它用另一个带有<code>requirement=auth-token</code>、<code>reason=insufficient-budget</code>的<code>202</code>和一个新的资源令牌（其<code>presented_jti</code>命名该令牌）来回答投票，并继续保留调用。<a href="#section-13.3-4.3" class="pilcrow">¶</a></li>
+          <li id="section-13.3-4.4">重播不会再次计量。根据基本协议的要求，响应重复呈现存储结果中的完成令牌的资源将再次计量调用不得（MUST NOT）。重放上的<code>AAuth-Budget</code>报告令牌的当前<code>remaining</code>，因此该数字仍然是一个楼层，而调用的<code>cost</code>资源有它而没有<code>reserved</code>。<a href="#section-13.3-4.4" class="pilcrow">¶</a></li>
+        </ol>
+<p id="section-13.3-5"><code>202</code>上的<code>AAuth-Budget</code>报告它将在<code>401</code>上报告的内容：在请求上呈现的令牌的<code>remaining</code>，在<code>insufficient-budget</code><a href="#required-member" class="auto internal xref">Section 13.2</a>下的<code>required</code>，以及<code>unit</code>和<code>decimals</code>。它没有<code>cost</code>和<code>reserved</code>，因为没有任何东西被送达或反对该授予。后来的一项民意调查<code>202</code>回答了带有授权令牌的民意调查，以相同的方式报告了该令牌<a href="#header-rules" class="auto internal xref">Section 11.1</a>。对完成轮询的响应带有完成令牌的<code>AAuth-Budget</code>，就像对带有它的请求的任何响应一样。<a href="#section-13.3-5" class="pilcrow">¶</a></p>
+<p id="section-13.3-6">在<code>insufficient-budget</code>下，智能体的另一个动作——降低请求的绑定并重试它已经持有的令牌<a href="#exhaustion" class="auto internal xref">Section 13</a>——放弃待处理的URL。智能体发送具有较小边界的新请求，并且不会再次轮询待处理的 URL。保留的调用永远不会被执行，并且由于没有为其保留任何内容（规则 1），因此放弃它不会花费任何授权。当挂起的 URL 的生命周期结束时，资源将其丢弃（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，挂起的 URL 安全性）。<a href="#section-13.3-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="exhaustion-boundaries">
+<section id="section-13.4">
+        <h3 id="name-boundaries">
+<a href="#section-13.4" class="section-number selfRef">13.4. </a><a href="#name-boundaries" class="section-name selfRef">边界</a>
+        </h3>
+<p id="section-13.4-1">本文档未使用<code>429 Too Many Requests</code>。基本协议已经赋予它两种含义——<code>slow_down</code>在待处理的 URL 上，它要求轮询智能体延长其间隔，<code>rate_limited</code>在撤销端点上，它拒绝调用者发送过多的工作 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>)。预算条件也不是。预算拒绝是关于下一个请求的成本，而不是请求到达的频率，智能体通过重新授权而不是等待来回答它。<a href="#section-13.4-1" class="pilcrow">¶</a></p>
+<p id="section-13.4-2"><code>402 Payment Required</code>是一种不同的情况：资源需要付费而不是从人那里重新授权。基本协议已经允许在<code>402</code>上使用<code>AAuth-Requirement</code>，并且本文档不会改变这一点。<a href="#section-13.4-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="enforcement">
+<section id="section-14">
+      <h2 id="name-enforcement">
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-enforcement" class="section-name selfRef">执行</a>
+      </h2>
+<div id="resource-enforces">
+<section id="section-14.1">
+        <h3 id="name-the-resource-enforces">
+<a href="#section-14.1" class="section-number selfRef">14.1. </a><a href="#name-the-resource-enforces" class="section-name selfRef">资源强制执行</a>
+        </h3>
+<p id="section-14.1-1">PS 授权了一个号码。资源很重要。 PS不在请求路径中，不计量<a href="#section-14.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="requires-auth-token">
+<section id="section-14.2">
+        <h3 id="name-budgets-require-auth-token-">
+<a href="#section-14.2" class="section-number selfRef">14.2. </a><a href="#name-budgets-require-auth-token-" class="section-name selfRef">预算需要 Auth-Token 模式</a>
+        </h3>
+<p id="section-14.2-1">预算包含在授权令牌的<code>budget</code>声明中，因此资源只能在需要授权令牌的情况下强制执行预算。声明<code>access_mode: person-token</code>并仅根据人员身份（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，人员身份访问）提供请求的资源没有可从中读取预算的授权令牌，在<code>agent-token</code>或<code>session-token</code>模式下运行的资源也没有。<a href="#section-14.2-1" class="pilcrow">¶</a></p>
+<p id="section-14.2-2">因此，计量资源需要在其计量的端点上有一个授权令牌（<code>access_mode: auth-token</code>）。它可以（MAY）继续在用户身份令牌上为不计量端点提供服务，因为资源可以（MAY）将不同的模式应用于不同的端点（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源访问模式）。资源不得（MUST NOT）依赖于它所服务的端点的此扩展，而无需授权令牌。<a href="#section-14.2-2" class="pilcrow">¶</a></p>
+<p id="section-14.2-3">如果资源本身保存授权状态而不是从签名的声明中读取授权状态，那么个个人服务器就没有任何限制。<a href="#section-14.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="token-scope">
+<section id="section-14.3">
+        <h3 id="name-token-scope">
+<a href="#section-14.3" class="section-number selfRef">14.3. </a><a href="#name-token-scope" class="section-name selfRef">令牌范围</a>
+        </h3>
+<p id="section-14.3-1">预算的范围仅限于携带预算的授权令牌，并随预算一起过期。没有持久的授权标识符，也没有要求 PS 在重新发行期间携带预算。这是机制，而不是间隙：重新发放是 PS 重新决定的地方<a href="#ps-decision" class="auto internal xref">Section 8.1</a>，而幸存下来的预算将是 PS 不再确定规模的常设拨款。<a href="#section-14.3-1" class="pilcrow">¶</a></p>
+<p id="section-14.3-2">预算随令牌一起撤销。撤销其资源上的授权令牌会结束其预算及其其余授权。在三方访问中，PS 会在那里撤销它；在四方访问中，PS 撤销 AS 处的用户身份令牌，AS 撤销针对其颁发的授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，令牌撤销）。没有撤销端点的资源将尊重已撤销的令牌，直到其出现<code>exp</code>。 已经承诺的消费不受影响——预算是支出的上限，而不是对支出的索取——并且已经在飞行中的请求完成，因为撤销会阻止令牌再次使用，而不是中断呼叫。本文档没有对该机制添加任何内容；之所以在这里命名，是因为按下止损的人预计资金会停止，而仅到期时间就限制在一个小时内。撤销对签发方自己的会计意味着什么——当其保留的分配可以释放时——是<a href="#settlement" class="auto internal xref">Section 14.4.1</a>。<a href="#section-14.3-2" class="pilcrow">¶</a></p>
+<p id="section-14.3-3">有两个条件可以使智能体返回 PS，其中任何一个都足够。授权令牌接近其<code>exp</code>：基本协议将授权令牌限制为一小时，并让智能体在剩余时间少于五分钟时刷新它（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，到期和刷新裕度）。或者它的预算已经耗尽<a href="#exhaustion" class="auto internal xref">Section 13</a>，无论花费了多少工作，这都会发生。 到期时间与时间成正比，耗尽与花费成正比，因此监督间隔跟踪哪个移动速度更快：运行成本低的任务按小时报告，运行昂贵的任务按分钟报告，并且没有一方配置差异。<a href="#section-14.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="unreported-allocations">
+<section id="section-14.4">
+        <h3 id="name-unreported-allocations">
+<a href="#section-14.4" class="section-number selfRef">14.4. </a><a href="#name-unreported-allocations" class="section-name selfRef">未报告的分配</a>
+        </h3>
+<p id="section-14.4-1">在签发方看到分配金额之前，分配可能会过期。仅当对提供令牌的请求提出质疑时，消费记录才会返回<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>。智能体通过刷新而退出的令牌（正如基本协议在刷新裕度内所做的那样<a href="#exhaustion" class="auto internal xref">Section 13</a>）从未在其中被命名，并且已崩溃或被放弃的智能体持有的令牌也不会被命名。在下一次使用查询之前，签发方知道赠款是有效的，但不知道它消耗了什么——真实的数字从零到全数<code>amount</code>。<a href="#section-14.4-1" class="pilcrow">¶</a></p>
+<p id="section-14.4-2">在签发方收到数据之前,必须（MUST）一个发行商假设不多于所花费的尺寸,而另一个发行商可能不存在,并且可以超越其拥有的天花板,而一个假设最大限度在最糟糕的情况下是暂时保守的,下一个数字纠正了这一点。<a href="#ambiguous-failure" class="auto internal xref">Section 12.3</a>在补贴的另一端上,  — 缺少数字的当事人假设最大的数字,直到真正的数字取代它。<a href="#section-14.4-2" class="pilcrow">¶</a></p>
+<p id="section-14.4-3">当通道命名令牌时，协调是幂等的。消费记录是一对<code>{jti, consumed}</code>，其<code>consumed</code>是截至携带它的资源令牌<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>的令牌总数，因此迟到或再次到达的记录会替换该令牌的假设，而不是添加到它。使用计数器和每键数字<a href="#usage-counters" class="auto internal xref">Section 15</a>名称编号<code>jti</code>；它们是签发方根据其假设的账本进行调节的汇总。<a href="#section-14.4-3" class="pilcrow">¶</a></p>
+<p id="section-14.4-4">该规则适用于根据其持有的上限调整分配规模的每一方。在三方访问中即是PS<a href="#ps-decision" class="auto internal xref">Section 8.1</a>。在四方访问中，也是 AS，其针对 PS 规定的上限发放<a href="#as-token-endpoint" class="auto internal xref">Section 9</a>，并且可以应用其自己的信用或风险限额<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>。两者都是使用端点的调用者<a href="#usage-authorization" class="auto internal xref">Section 15.3</a>。<a href="#section-14.4-4" class="pilcrow">¶</a></p>
+<div id="settlement">
+<section id="section-14.4.1">
+          <h4 id="name-settlement">
+<a href="#section-14.4.1" class="section-number selfRef">14.4.1. </a><a href="#name-settlement" class="section-name selfRef">结算</a>
+          </h4>
+<p id="section-14.4.1-1">签发方设定了每一次分配的<code>exp</code>，因此它知道何时可以解决假设。<a href="#section-14.4.1-1" class="pilcrow">¶</a></p>
+<p id="section-14.4.1-2">消费记录不能解决任何问题。这是快照<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>：令牌保持有效，智能体可能会在其上花费更多，并且在<code>insufficient-budget</code>下可能会对其重试较小的请求<a href="#exhaustion" class="auto internal xref">Section 13</a>。记录给签发方的是迄今为止的支出，用于当时正在做出的重新授权决定。<a href="#section-14.4.1-2" class="pilcrow">¶</a></p>
+<p id="section-14.4.1-3">使用情况读数总体上确定了每个分配。签发方从使用端点<a href="#usage-counters" class="auto internal xref">Section 15</a>取出人形，经过<code>as_of</code>完成，然后持有<a href="#section-14.4.1-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-14.4.1-4">
+<pre>free = ceiling − metered − Σ amount of every allocation not yet settled
+
+</pre><a href="#section-14.4.1-4" class="pilcrow">¶</a>
+</div>
+<p id="section-14.4.1-5">其中<code>metered</code>是人的计数器——对于立式天花板来说是<code>all_time</code>，对于日历计数器来说是匹配的日历计数器——一旦其<code>exp</code>等于或早于<code>as_of</code>，则通过读数来确定分配。固定的分配不需要自己的数字：无论它消耗什么，都在里面<code>metered</code>，并且不再保留。 <code>free</code>中唯一的超额计数是在仍然存在的令牌下的消费，在这两个术语中都存在；每次到期时它都会消失，下一次阅读会覆盖它。 消费记录中的每个令牌数据完善了签发方在读数之间实时分配的情况； <a href="#section-14.4.1-5" class="pilcrow">¶</a></p>
+<p id="section-14.4.1-6">被撤销的令牌不是早期的<code>exp</code>。撤销会停止支出；它本身不会释放保留，因为所花费的数字仍然会在下一次读取时到达。它的作用是移动一个时刻，之后不再可以花费，签发方从撤销自己的答案中了解该时刻是否存在：一旦其级联结束，接收者直接或在<code>202</code>的待处理URL处回答<code>200</code>，并且AS在<code>downstream</code>中报告每个资源的结果（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，撤销响应）。三个结果，三个答案：<a href="#section-14.4.1-6" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.4.1-7.1">已记录在资源中。不能再在该令牌上花费任何东西。分配由第一个使用读数（其<code>as_of</code>在记录撤销时或之后）结算，而不是第一个在<code>exp</code>或之后的读数 - 与任何其他结算相同的规则，因为那时花费的任何内容都在<code>metered</code>内。<a href="#section-14.4.1-7.1" class="pilcrow">¶</a></li>
+            <li class="compact" id="section-14.4.1-7.2"><code>revocation_unsupported</code>。资源在<code>exp</code>之前尊重令牌。分配将保留至<code>exp</code>，并按照未撤销的情况进行结算。<a href="#section-14.4.1-7.2" class="pilcrow">¶</a></li>
+            <li class="compact" id="section-14.4.1-7.3"><code>revocation_unavailable</code>。签发方无法判断自己拥有两者中的哪一个，因此保留保留分配，直到稍后<code>exp</code>和可以（MAY）再次撤销。<a href="#section-14.4.1-7.3" class="pilcrow">¶</a></li>
+          </ul>
+<p id="section-14.4.1-8">将每次撤销视为立即结算的签发方将释放没有撤销端点的资源仍在花费的空间，这与<a href="#unreported-allocations" class="auto internal xref">Section 14.4</a>相反，并且具有该部分排除的错误模式。<a href="#section-14.4.1-8" class="pilcrow">¶</a></p>
+<p id="section-14.4.1-9">上限为每个日历期间应当（SHOULD）的签发方在不迟于期间边界的情况下设定每次分配的<code>exp</code>。没有分配会跨越两个期间，当该期间结束时，该期间的每个分配都已过期，并且该期间无需查询即可结算。代价是在边界附近发行的令牌很短。日历积算盘无分日周期<a href="#calendar-counters" class="auto internal xref">Section 15.2.1</a>；具有每小时上限和削减分配的签发方永远不需要这样的签发方，而具有尾随窗口的签发方则可以根据连续<code>all_time</code>读数的差异来解决。<a href="#section-14.4.1-9" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="aggregation">
+<section id="section-14.5">
+        <h3 id="name-aggregation">
+<a href="#section-14.5" class="section-number selfRef">14.5. </a><a href="#name-aggregation" class="section-name selfRef">聚合</a>
+        </h3>
+<p id="section-14.5-1">计算两个东西，针对不同的键，并且它们不是相同的要求。<a href="#section-14.5-1" class="pilcrow">¶</a></p>
+<p id="section-14.5-2">资源强制执行的上限是每个授权令牌。这是所提供的令牌的<code>budget</code>声明，并且<a href="#overshoot" class="auto internal xref">Section 14.8</a>陈述了不变量：承诺的消费加上针对该令牌不得（MUST NOT）的未偿保留超过其授予的<code>amount</code>。资源不需要跨令牌算术来执行预算。<a href="#section-14.5-2" class="pilcrow">¶</a></p>
+<p id="section-14.5-3">资源保存的分类帐是按人计算的。资源必须（MUST）针对认证令牌的密钥<code>(ps, sub, aud)</code>聚合消耗，这是消耗记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>和使用计数器<a href="#usage-counters" class="auto internal xref">Section 15</a>报告的内容。 <code>(ps, sub)</code>标识人物：<code>sub</code>是由<code>ps</code>中命名的人物服务器铸造的，不同人物服务器的值是不同的人物。 <code>aud</code>是资源本身。在三方访问中<code>ps</code>等于<code>iss</code>。 四方访问中<code>iss</code>是AS，它没有铸造<code>sub</code>，因此<code>iss</code>上的一个密钥会让一个AS后面的两个服务器发生冲突； <code>ps</code>是经验证的AS发送令牌请求的个人服务器（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS-to-AS令牌请求）。本文件没有引入新的标识符。<a href="#section-14.5-3" class="pilcrow">¶</a></p>
+<p id="section-14.5-4">账本不是第二个天花板。资源不得（MUST NOT）拒绝符合其令牌预算的请求，因为每人总数已达到资源推断的某个数字；没有任何一方告诉它这样的数字，它收到的预算是它有权履行的。将一个人在并发令牌上的支出控制在一定范围内是 PS 的工作<a href="#concurrency" class="auto internal xref">Section 14.7</a>，因为 PS 是发行令牌的一方，也是唯一知道上限的一方<a href="#ps-decision" class="auto internal xref">Section 8.1</a>。<a href="#section-14.5-4" class="pilcrow">¶</a></p>
+<p id="section-14.5-5">每个智能体的上限也不是资源侧密钥。一台个个人服务器希望一个智能体的上限小于另一个智能体的上限，并向其发出较小的分配<a href="#ps-decision" class="auto internal xref">Section 8.1</a>；执行是令牌自己的预算，不涉及资源侧维度。资源无法仅通过分配来提供每个智能体实际花费的金额，因为分配是上限而不是数字——这就是使用端点处的每键查询所服务的<a href="#per-key" class="auto internal xref">Section 15.2.2</a>。<a href="#section-14.5-5" class="pilcrow">¶</a></p>
+<p id="section-14.5-6">账本的关键是人，而不是智能体，也不是任务。授权令牌不指定任何智能体，并且一个人在资源上的支出是他们的，无论哪个智能体产生了它；每次更换智能体时，每个智能体的密钥也会重置。 <code>mission_s256</code>是可选的——令牌可以携带或不携带——因此任务密钥分类账没有用于无任务令牌的存储桶，并且<a href="#inference" class="auto internal xref">Section 18</a>需要无任务令牌来用于长期推理预算。该人是每个授权令牌上存在的唯一密钥。 任务是账本的归属维度<a href="#mission-attribution" class="auto internal xref">Section 14.11</a>，而不是账本本身。<a href="#section-14.5-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="billing-account">
+<section id="section-14.6">
+        <h3 id="name-the-billing-account">
+<a href="#section-14.6" class="section-number selfRef">14.6. </a><a href="#name-the-billing-account" class="section-name selfRef">计费帐户</a>
+        </h3>
+<p id="section-14.6-1">计量资源通常会向某人收费，收费方是其自己系统中的帐户。预算中没有任何内容提及该帐户。上面的聚合密钥是<code>(ps, sub, aud)</code>，而<code>sub</code>是针对每个个人服务器的——它在一个 PS 上识别一个人，除了资源已经了解的内容之外，在资源上没有任何意义。<a href="#section-14.6-1" class="pilcrow">¶</a></p>
+<p id="section-14.6-2">对于大多数资源来说这已经足够了，不需要任何机制。基本协议精确地记录了个人与个个人服务器上的资源的关系<code>sub</code>，因此它可以在智能体更改后继续存在，并且每个人拥有一个帐户的资源从<code>(ps, sub)</code>查找帐户。 <code>tenant</code> 表示该人的组织名称，并且不是标识符的一部分（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，组织标识）。然后根据资源已有的帐户计量消耗。<a href="#section-14.6-2" class="pilcrow">¶</a></p>
+<p id="section-14.6-3">除此之外，还出现了两个不同的问题，它们是组合而不是替代。第一个问题每人询问一次；每次授权第二次。<a href="#section-14.6-3" class="pilcrow">¶</a></p>
+<p id="section-14.6-4">这是什么人？携带资源未见过的<code>sub</code>的第一个预算请求是个人而不是智能体的问题，两种访问模式都通过该人在持有帐户的一方完成的交互来回答它。<a href="#section-14.6-4" class="pilcrow">¶</a></p>
+<p id="section-14.6-5">在三方访问中资源请求。它将<code>interaction</code>声明放入资源令牌中，个人服务器在完成自己的同意之前通过资源自己的流程（登录、创建帐户、连接支付方式）将人员链接起来（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源发起的交互）。因为资源发出资源令牌，所以它决定何时再次询问：每人一次，或每个任务一次，因为它在那一刻看到<code>mission_s256</code>。<a href="#section-14.6-5" class="pilcrow">¶</a></p>
+<p id="section-14.6-6">在四方访问中，AS 提出请求，将<code>202</code>和<code>requirement=interaction</code>返回给个个人服务器的令牌请求（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS-AS 信任建立）。这与 AS 为与个个人服务器建立信任而执行的一次性绑定相同，在它已经询问该人是谁时回答第二个问题。<a href="#section-14.6-6" class="pilcrow">¶</a></p>
+<p id="section-14.6-7">因为<code>sub</code>是针对每个个人服务器的，所以通过两个个人服务器到达同一资源的人会呈现两个标识符。绑定交互将两者附加到一个帐户，跳过它的资源会看到两个人并对两个分类账进行计费。<a href="#section-14.6-7" class="pilcrow">¶</a></p>
+<p id="section-14.6-8">他们的哪个账户？绑定确定了这个人是谁。它没有说明授权是针对多个帐户中的哪一个，并且在该资源上拥有多个帐户的人必须说出来。帐户绑定（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>、帐户绑定）携带答案：授权端点请求上的可选（OPTIONAL）<code>account</code>参数，从资源自己的命名空间命名，与资源令牌的<code>account</code>声明相呼应，并复制到授权令牌中。<a href="#section-14.6-8" class="pilcrow">¶</a></p>
+<p id="section-14.6-9">这适用于两种访问模式； <code>account</code>如何到达签发方，以及各方如何处理它，都在此处详细说明，此处不再重述。在四方访问中，它到达资源令牌中的 AS，因此绑定告诉 AS 这个人是谁，并且<code>account</code>告诉它此授权将在他们的哪个帐户中进行。<a href="#section-14.6-9" class="pilcrow">¶</a></p>
+<p id="section-14.6-10">当一个人可能持有多个资源时，计量资源应该要求<code>account</code>，因为针对错误帐户执行的预算会记入错误的付款人。每人持有一个余额的资源不需要它：绑定是整个机制，并且<code>account</code>永远不会出现在其令牌中。<a href="#section-14.6-10" class="pilcrow">¶</a></p>
+<p id="section-14.6-11">这些都不是特定于预算的，本文件也没有为此定义新的机制。之所以在这里进行说明，是因为计量资源在其第一次请求时就满足了这些情况，而本文档的其余部分对这些情况没有提及。<a href="#section-14.6-11" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="concurrency">
+<section id="section-14.7">
+        <h3 id="name-concurrency">
+<a href="#section-14.7" class="section-number selfRef">14.7. </a><a href="#name-concurrency" class="section-name selfRef">并发性</a>
+        </h3>
+<p id="section-14.7-1">智能体可以在同一资源上持有多个并发授权令牌 - <code>mission_s256</code>声明意味着并发任务会产生并发令牌，每个令牌都有自己的预算，最长可达一个小时。处理这个是强制性的，而不是可选的：<a href="#section-14.7-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.7-2.1">资源必须（MUST）对每个授权令牌自动应用<a href="#overshoot" class="auto internal xref">Section 14.8</a>的保留-提交-释放不变量，以便呈现相同令牌的并发请求不能一起超出其预算。<a href="#section-14.7-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-14.7-2.2">资源必须（MUST）以原子方式将消耗发布到<code>(ps, sub, aud)</code>分类帐<a href="#aggregation" class="auto internal xref">Section 14.5</a>，以便跨不同令牌的并发请求不会丢失或对记录和计数器进行重复计数。<a href="#section-14.7-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-14.7-2.3">PS 应当（SHOULD） 大小的每个令牌预算，以便它们的总和保持在该资源的人所持有的任何常设上限内。这是唯一强制执行跨令牌总数的地方； <a href="#settlement" class="auto internal xref">Section 14.4.1</a>是签发方如何在分配到期时保持该金额准确。<a href="#section-14.7-2.3" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-14.7-3">超额发行的界限是授权令牌的生存期乘以并发令牌的数量。一个同时发行 n 个 X 令牌的 PS，无论其打算持有什么固定数字，每个 PS 都已授权最多 nX 个令牌长达一个小时。<a href="#section-14.7-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="overshoot">
+<section id="section-14.8">
+        <h3 id="name-the-budget-is-a-hard-cap">
+<a href="#section-14.8" class="section-number selfRef">14.8. </a><a href="#name-the-budget-is-a-hard-cap" class="section-name selfRef">预算是硬性上限</a>
+        </h3>
+<p id="section-14.8-1">资源不得（MUST NOT）让计量消耗超过授予的<code>amount</code>。预算是一种授权，而执行者可能超出的授权是一种暗示。<a href="#section-14.8-1" class="pilcrow">¶</a></p>
+<p id="section-14.8-2">输出在生成后进行计量，因此遵守上限意味着在提供请求之前限制请求。在提供收费请求之前，资源会根据请求声明的范围（例如最大输出长度）或记录的默认值来确定请求的最大成本，并在该最大值超过其余部分时使用 <code>reason=insufficient-budget</code> <a href="#reason-parameter" class="auto internal xref">Section 13.1</a> 拒绝该请求。没有有限成本界限的操作必须（MUST）被给予一个，当剩余的被消耗时被截断，或者被拒绝。<a href="#section-14.8-2" class="pilcrow">¶</a></p>
+<p id="section-14.8-3">实现形式是保留-提交-释放：原子地保留授予的最大金额，服务，提交实际费用，释放差额。规范性要求是不变的，而不是机制：承诺消费加上未偿保留不得（MUST NOT）在任何时刻都超过授予的<code>amount</code>，包括在并发请求<a href="#concurrency" class="auto internal xref">Section 14.7</a>下。<a href="#section-14.8-3" class="pilcrow">¶</a></p>
+<p id="section-14.8-4">不变土地的诚实成本接近耗尽：即使其实际成本合适，限制在大于剩余部分的请求也会被拒绝。缓解措施是智能体的 — 从拒绝的 <code>AAuth-Budget</code> 标头中读取 <code>remaining</code>，并以适合的界限重试 — 这就是正确的压力，因为它奖励现实的界限。<a href="#section-14.8-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="failed-calls">
+<section id="section-14.9">
+        <h3 id="name-failed-calls">
+<a href="#section-14.9" class="section-number selfRef">14.9. </a><a href="#name-failed-calls" class="section-name selfRef">呼叫失败</a>
+        </h3>
+<p id="section-14.9-1">失败的请求（消耗输入令牌后的<code>5xx</code>）是否会减少预算是资源的计量策略。无论计量多少，记录和计数器必须（MUST）都会反映出来，否则人的号码将与帐单不一致。<a href="#section-14.9-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="delegation">
+<section id="section-14.10">
+        <h3 id="name-delegation">
+<a href="#section-14.10" class="section-number selfRef">14.10. </a><a href="#name-delegation" class="section-name selfRef">代表团</a>
+        </h3>
+<p id="section-14.10-1">预算不可委托。每个授权令牌都有自己的预算，并且通过委托令牌进行的消费会单独减少该令牌的预算。两条委托路径——调用链和子智能体授权（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，智能体委托）——通过个个人服务器获取每个下游授权令牌，因此 PS 确定链中每个授权的大小，并且<a href="#concurrency" class="auto internal xref">Section 14.7</a>已经控制了它们的总和。没有定义子预算或从母公司提取资金的机制。<a href="#section-14.10-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="mission-attribution">
+<section id="section-14.11">
+        <h3 id="name-mission-attribution">
+<a href="#section-14.11" class="section-number selfRef">14.11. </a><a href="#name-mission-attribution" class="section-name selfRef">任务归因</a>
+        </h3>
+<p id="section-14.11-1">消费归因于使用授权令牌的<code>mission_s256</code>声明的任务，除了其<code>ps</code>声明之外：任务由批准它的PS与<code>mission_s256</code>一起标识（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，任务标识符）。 <code>mission_s256</code>自始至终都是 PS 断言的：个人服务器在发出用户身份令牌时验证了任务，资源将其复制到资源令牌中，个人服务器在四方访问 AS 时验证其是否与所提供的令牌匹配（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌验证）。 链条中的任何一方都不会根据智能体的话来执行任务，这使得资源的每个任务数据值得一读。<a href="#section-14.11-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="usage-counters">
+<section id="section-15">
+      <h2 id="name-usage-counters">
+<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-usage-counters" class="section-name selfRef">使用计数器</a>
+      </h2>
+<p id="section-15-1">只有当智能体带回资源令牌时，消费记录才会到达签发方。智能体是预算的参与方，也是证据的传递者：它不能伪造记录，但在重新授权之间它不会出现，并且签发方对每个令牌最多一小时处于失明状态。 <code>usage_endpoint</code><a href="#budget-units" class="auto internal xref">Section 5</a>将智能体从该循环中删除：签发方——PS，或者四方访问中的AS——直接在智能体从未打开的通道上查询资源。<a href="#section-15-1" class="pilcrow">¶</a></p>
+<p id="section-15-2">端点提供使用计数器：PS 读取、操作和显示的预设消耗总计。它不计算、转换或舍入。资源保留少量运行整数，并在计量时递增；为端点提供服务不需要每条记录的历史记录。<a href="#section-15-2" class="pilcrow">¶</a></p>
+<div id="usage-request">
+<section id="section-15.1">
+        <h3 id="name-usage-request">
+<a href="#section-15.1" class="section-number selfRef">15.1. </a><a href="#name-usage-request" class="section-name selfRef">使用请求</a>
+        </h3>
+<p id="section-15.1-1">调用者 — 个个人服务器，或四方访问中的访问服务器 — 必须（MUST） 向 <code>usage_endpoint</code> 发出签名 POST，以自己的权利签名为服务器：在<code>jwks_uri</code>方案下的 HTTP Sig，带有<code>id</code>其<code>issuer</code>和<code>dwk</code>其元数据文档（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，密钥材料），并且签名另外覆盖<code>content-type</code>和<code>content-digest</code>，就像在带有主体到 PS 的请求上一样或 AS（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，涵盖组件）。<a href="#section-15.1-1" class="pilcrow">¶</a></p>
+<p id="section-15.1-2">主体最多携带一个范围键，命名资源在授权令牌中看到的声明值：<a href="#section-15.1-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.1-3.1"><code>sub</code>：定向人物标识符。范围：此资源的人员，涵盖其所有智能体和任务。<a href="#section-15.1-3.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.1-3.2"><code>tenant</code>：租户标识符。范围：组织，跨越其人员。<a href="#section-15.1-3.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.1-3.3"><code>mission_s256</code>：任务标识符。范围：一项任务。<a href="#section-15.1-3.3" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-15.1-4">及一名可选（OPTIONAL）成员：<a href="#section-15.1-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.1-5.1"><code>jkts</code>：一组 JWK 指纹 (<span>[<a href="#RFC7638" class="cite xref">RFC7638</a>]</span>)，每个指纹命名一个资源已看到的签名密钥，并提供一个授权令牌。询问每个键消耗了什么<a href="#per-key" class="auto internal xref">Section 15.2.2</a>。<a href="#section-15.1-5.1" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-15.1-6">访问服务器命名其所询问值的个个人服务器：<a href="#section-15.1-6" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.1-7.1"><code>ps</code>：范围键所属命名空间的个个人服务器。 必需（REQUIRED）当调用者是访问服务器并且请求携带范围密钥时，因为AS发出的令牌携带来自与其联合的每个服务器的值。个个人服务器省略它；是来电者。<a href="#section-15.1-7.1" class="pilcrow">¶</a></li>
+        </ul>
+<p id="section-15.1-8">请求必须（MUST）携带范围键或<code>jkts</code>，而可以（MAY）携带两者。最多可以出现一个范围键。具有多个范围键的请求，或者既没有范围键又没有<code>jkts</code>的请求是错误的<a href="#usage-authorization" class="auto internal xref">Section 15.3</a>。<a href="#section-15.1-8" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-15.1-9">
+<pre>POST /usage HTTP/1.1
+Host: inference.example
+Content-Type: application/json
+Content-Digest: sha-256=:...:
+Signature-Input: sig=("@method" "@authority" "@path"
+    "content-type" "content-digest"
+    "signature-key");created=1754620000
+Signature: sig=:...signature bytes...:
+Signature-Key: sig=jwks_uri;id="https://ps.example";
+    dwk="aauth-person.json";kid="key-1"
+
+{
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "jkts": ["NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs",
+           "0ZcOCORZNYy-DWpqq30BbmLzO1Yw3ZQhIgnHZQKxNVE"]
+}
+
+</pre><a href="#section-15.1-9" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="usage-response">
+<section id="section-15.2">
+        <h3 id="name-usage-response">
+<a href="#section-15.2" class="section-number selfRef">15.2. </a><a href="#name-usage-response" class="section-name selfRef">使用反应</a>
+        </h3>
+<div class="lang-json sourcecode" id="section-15.2-1">
+<pre>{
+  "as_of": 1754619970,
+  "aud": "https://ps.example",
+  "unit": "USD",
+  "decimals": 6,
+  "sub": "8f14e45fceea167a5a36dedd4bea2543",
+  "usage": {
+    "day": 1243180,
+    "week": 3118400,
+    "month": 8432650,
+    "year": 39847220,
+    "all_time": 61438050
+  },
+  "jkts": {
+    "NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs": 38215600,
+    "0ZcOCORZNYy-DWpqq30BbmLzO1Yw3ZQhIgnHZQKxNVE": 23222450
+  }
+}
+
+</pre><a href="#section-15.2-1" class="pilcrow">¶</a>
+</div>
+<ul class="compact">
+<li class="compact" id="section-15.2-2.1"><code>as_of</code>（必需（REQUIRED））：数字完成的时间，自 Unix 纪元以来以秒为单位。计量聚合可以（MAY）滞后服务； <code>as_of</code>是让落后人物保持诚实的原因。<a href="#section-15.2-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.2-2.2"><code>aud</code>（必需（REQUIRED））：生成响应的调用者 — 个个人服务器，如资源令牌的<code>ps</code>声明中所标识，或访问服务器，如授权令牌的<code>iss</code>声明中所标识。这就是阻止将签名回复作为有关他们的声明提交给第三方的原因<a href="#signed-response" class="auto internal xref">Section 15.2.4</a>。<a href="#section-15.2-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.2-2.3"><code>unit</code>（必需（REQUIRED））和<code>decimals</code>（必需（REQUIRED））：答复中每个数字的计价单位及其规模，与预算对象<a href="#budget-object" class="auto internal xref">Section 4.5</a>中相同。<a href="#section-15.2-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.2-2.4">请求中的范围键，回显不变 — <code>sub</code>、<code>tenant</code> 或 <code>mission_s256</code> — 仅当请求携带 <a href="#section-15.2-2.4" class="pilcrow">¶</a> 时才出现。</li>
+          <li class="compact" id="section-15.2-2.5"><code>usage</code>（必需（REQUIRED）当请求携带范围键时）：该范围的日历计数器。<a href="#section-15.2-2.5" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-15.2-2.6"><code>jkts</code>（必需（REQUIRED）当请求携带<code>jkts</code>时）：将每个指纹映射到该密钥消耗的内容<a href="#per-key" class="auto internal xref">Section 15.2.2</a>的对象。<a href="#section-15.2-2.6" class="pilcrow">¶</a></li>
+        </ul>
+<div id="calendar-counters">
+<section id="section-15.2.1">
+          <h4 id="name-calendar-counters">
+<a href="#section-15.2.1" class="section-number selfRef">15.2.1. </a><a href="#name-calendar-counters" class="section-name selfRef">日历计数器</a>
+          </h4>
+<p id="section-15.2.1-1"><code>usage</code>的成员为<code>day</code>、<code>week</code>、<code>month</code>、<code>year</code>、<code>all_time</code>，按照Stripe Issuing<span>[<a href="#Stripe.Issuing" class="cite xref">Stripe.Issuing</a>]</span><a href="#pa-stripe" class="auto internal xref">Appendix B.4</a>的区间枚举。每个都是一个非负整数，给出当前周期内的消耗量：<a href="#section-15.2.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.2.1-2.1"><code>day</code>：自今天 00:00 UTC 起。<a href="#section-15.2.1-2.1" class="pilcrow">¶</a></li>
+            <li class="compact" id="section-15.2.1-2.2"><code>week</code>：自当前 ISO 8601 周星期一 00:00 UTC 起。<a href="#section-15.2.1-2.2" class="pilcrow">¶</a></li>
+            <li class="compact" id="section-15.2.1-2.3"><code>month</code>、<code>year</code>：自当前 UTC 日历月或年开始。<a href="#section-15.2.1-2.3" class="pilcrow">¶</a></li>
+            <li class="compact" id="section-15.2.1-2.4"><code>all_time</code>（必需（REQUIRED））：资源在此项下根据预算计量的所有内容。<a href="#section-15.2.1-2.4" class="pilcrow">¶</a></li>
+          </ul>
+<p id="section-15.2.1-3">所有周期边界均为 UTC。这是一个定义，而不是部署选择：元数据或响应中没有出现时区，并且各方计算相同的数字。代价是“今天”在奥克兰下午重置，Stripe Issuing 接受这一点的原因与本文件相同——计数器是决策上下文，而不是账单。<a href="#section-15.2.1-3" class="pilcrow">¶</a></p>
+<p id="section-15.2.1-4">除<code>all_time</code>以外的日历计数器为可选（OPTIONAL）；资源忽略了它不跟踪的时间段。对于<code>mission_s256</code>查询，<code>all_time</code>是任务总数——PS在决定是否为任务的延续提供资金时想要的数字——而资源可以（MAY）单独服务它。<a href="#section-15.2.1-4" class="pilcrow">¶</a></p>
+<p id="section-15.2.1-5">计数器受<a href="#range-limits" class="auto internal xref">Section 4.4</a>15位数字限制。累积数字将超过它的资源会忽略该计数器，而不是报告不准确的数字。<a href="#section-15.2.1-5" class="pilcrow">¶</a></p>
+<p id="section-15.2.1-6"><code>all_time</code> 追溯到资源保留的最远时期。本文档没有对范围键设置保留要求；人的账单是持久的记录。<a href="#section-15.2.1-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="per-key">
+<section id="section-15.2.2">
+          <h4 id="name-per-key-figures">
+<a href="#section-15.2.2" class="section-number selfRef">15.2.2. </a><a href="#name-per-key-figures" class="section-name selfRef">每个关键数字</a>
+          </h4>
+<p id="section-15.2.2-1"><code>jkts</code>的每个成员都是映射到单个非负整数的指纹：资源根据该密钥提供的授权令牌的预算计量的所有内容。<a href="#section-15.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-15.2.2-2">这里没有日历周期。密钥的消耗已经受到颁发给它的令牌的限制，并且授权令牌的寿命最多为一个小时；停止呈现令牌的钥匙有一个不再移动的数字。句号回答“这个月多少钱”，这是一个关于人的问题，而不是关于钥匙的问题。<a href="#section-15.2.2-2" class="pilcrow">¶</a></p>
+<p id="section-15.2.2-3">在该密钥最后一次计量请求后，资源应当（SHOULD）将密钥的数字保留至少24小时，并且保留更长时间可以（MAY）。界限是空闲时间而不是年龄，因此连续使用的密钥永远不会被修剪。在该窗口之外，PS 是积累的一方：它进行轮询，它知道哪些密钥属于轮换中的哪个智能体，并且它保存历史记录。资源保持短尾。<a href="#section-15.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-15.2.2-4">资源必须（MUST）省略<code>jkts</code>中的指纹，而不是在没有数字时报告零——因为密钥无法识别，或者因为它的数字已被修剪。缺席意味着该资源无法应答；当前的零意味着密钥没有消耗任何东西。 这与无法识别的范围密钥的处理不同<a href="#usage-authorization" class="auto internal xref">Section 15.3</a>，原因是没有什么可隐瞒的：PS 发布或转发了每个授权令牌，因此它已经知道该密钥的存在，并且表示“修剪”的零将是分配决策的错误答案，而不是保留的答案。<a href="#section-15.2.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="one-unit">
+<section id="section-15.2.3">
+          <h4 id="name-one-unit-per-response">
+<a href="#section-15.2.3" class="section-number selfRef">15.2.3. </a><a href="#name-one-unit-per-response" class="section-name selfRef">每个响应一个单元</a>
+          </h4>
+<p id="section-15.2.3-1">响应中的每个数字都在一个单元中，在顶层命名一次，并且它是资源计量的单元。没有请求参数选择它。<a href="#section-15.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-15.2.3-2">另一种方法是在每个级别建立一个按单元阵列，这会花费每个响应的部署所需的形状来计量一个单元——这几乎是所有的部署，因为计量多个数量的资源在确定预算之前会将它们折叠成一个计费单元<a href="#non-goals" class="auto internal xref">Section 1.1</a>。资源仍可以在<code>budget_units</code><a href="#budget-units" class="auto internal xref">Section 5</a>中声明多个单位，因为智能体可能会要求以这些单位计价；该端点报告的是资源实际计量的内容，响应表明是哪个单位。<a href="#section-15.2.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="signed-response">
+<section id="section-15.2.4">
+          <h4 id="name-the-signed-response">
+<a href="#section-15.2.4" class="section-number selfRef">15.2.4. </a><a href="#name-the-signed-response" class="section-name selfRef">签署的回应</a>
+          </h4>
+<p id="section-15.2.4-1">签署使用响应为建议（RECOMMENDED）。签名的资源使用 HTTP Sig 以及来自其资源元数据 <a href="#budget-units" class="auto internal xref">Section 5</a> 中的 <code>jwks_uri</code> 的密钥 — 与 PS 已获取的用于验证资源令牌的密钥材料相同。签名必须（MUST）覆盖<code>@status</code>、<code>content-type</code>、<code>content-digest</code>，以及必须（MUST）通过用参数<code>req</code>（<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>）覆盖请求的<code>@authority</code>和<code>@path</code>而绑定到请求。<a href="#section-15.2.4-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-15.2.4-2">
+<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Digest: sha-256=:...:
+Signature-Input: sig=("@status" "content-type"
+    "content-digest" "@authority";req "@path";req);
+    created=1754620001
+Signature: sig=:...signature bytes...:
+Signature-Key: sig=jwks_uri;id="https://inference.example";
+    dwk="aauth-resource.json";kid="r1"
+
+</pre><a href="#section-15.2.4-2" class="pilcrow">¶</a>
+</div>
+<p id="section-15.2.4-3">端点报告一个人的欠款，因此未签名的数字是生成该数字的一方以后可以否认的数字。签名使资源承诺其所报告的内容：它不能告诉个个人服务器一个号码而计费者另一个。它并不使计量表变得诚实——资源既是交易对手也是签名者——并且<a href="#counters-trust" class="auto internal xref">Section 19.4</a>覆盖了剩下的内容。<a href="#section-15.2.4-3" class="pilcrow">¶</a></p>
+<p id="section-15.2.4-4">它还消除了不对称性。消费记录<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>已经被资源签名，因为它位于资源令牌内。使用端点是唯一一个不面向签发方的消费渠道。<a href="#section-15.2.4-4" class="pilcrow">¶</a></p>
+<p id="section-15.2.4-5">它是建议（RECOMMENDED）而不是必需（REQUIRED），因为这些数字是决策上下文而不是授权，并且因为这将是 AAuth 系列中的第一个响应方签名 - 签名配置文件始终是请求方<a href="#header-trust" class="auto internal xref">Section 19.1</a>。接收到未签名响应的个个人服务器除了读取它之外无法执行任何操作：拒绝它会使 PS 中没有任何数据，而不是无法归属的数据，这是两者中更糟糕的一个。 签名改变的是资源以后是否可以否认其所说的内容，无论两端都实施它，这一点都是值得的。<a href="#section-15.2.4-5" class="pilcrow">¶</a></p>
+<p id="section-15.2.4-6"><code>aud</code> 是保持签名回复不可转让的原因。如果没有它，一份资源签署的消费声明可能会被交给第三方，就好像它描述了它们一样，并且这些数字没有任何其他迹象表明谁提出了要求。<a href="#section-15.2.4-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="usage-authorization">
+<section id="section-15.3">
+        <h3 id="name-authorization-and-errors">
+<a href="#section-15.3" class="section-number selfRef">15.3. </a><a href="#name-authorization-and-errors" class="section-name selfRef">授权与错误</a>
+        </h3>
+<p id="section-15.3-1"><code>Signature-Key</code>标头的<code>id</code>参数是呼叫者的服务器标识符，其<code>dwk</code>命名了表示哪个角色正在呼叫的元数据文档——对于个个人服务器是<code>aauth-person.json</code>，对于访问服务器是<code>aauth-access.json</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，密钥材料）。 That identifier is what the response carries as <code>aud</code> <a href="#usage-response" class="auto internal xref">Section 15.2</a>。呼叫者是个个人服务器或访问服务器。 资源必须（MUST）只回答它接受的认证令牌中出现的值，其<code>iss</code>或<code>ps</code>声明命名调用者：对于PS，它在三方访问中发出的令牌以及在四方访问中作为<code>ps</code>携带它的令牌； for an AS, the tokens it issued, and for a scope key only those whose <code>ps</code> is the request's <code>ps</code>。 这适用于 <code>jkts</code>中的指纹,而适用于范围密钥。 <code>sub</code>是按 PS 导向的,因此一个个人服务器甚至无法命名另一个主题; <code>tenant</code>,<code>mission_s256</code>,并且指纹是不导向的,这项检查是阻止第三方查询它们的原因。<a href="#section-15.3-1" class="pilcrow">¶</a></p>
+<p id="section-15.3-2">AS 之所以有权，是因为它根据自己的上限（<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>）确定分配大小，并受<a href="#unreported-allocations" class="auto internal xref">Section 14.4</a>的约束。该资源所运行的AS可以直接从该资源中获取相同的数字；端点是针对不是的AS。<a href="#section-15.3-2" class="pilcrow">¶</a></p>
+<p id="section-15.3-3">A query for a scope key the resource does not recognize returns <code>200</code> with <code>usage</code> omitted; “从未见过”和“没有消费过”是故意区分的，因此查询不能用于发现一个人是否拥有帐户。无法识别的指纹的处理方式有所不同，并且有明确的原因<a href="#per-key" class="auto internal xref">Section 15.2.2</a>。<a href="#section-15.3-3" class="pilcrow">¶</a></p>
+<p id="section-15.3-4"><code>invalid_request</code>,使用 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) 的错误响应格式,返回用于携带多个范围密钥的机体,既没有范围密钥也没有<code>jkts</code>,携带一个访问服务器的范围密钥没有<code>ps</code>,或者携带一个错误的值。<a href="#section-15.3-4" class="pilcrow">¶</a></p>
+<p id="section-15.3-5">资源可以（MAY）对端点进行速率限制，使用<code>RateLimit</code>字段（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>），就像在任何端点上一样。 PS应当（SHOULD）民意调查的速度不快于其决策要求。<a href="#section-15.3-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="usage-division">
+<section id="section-15.4">
+        <h3 id="name-division-of-labor">
+<a href="#section-15.4" class="section-number selfRef">15.4. </a><a href="#name-division-of-labor" class="section-name selfRef">分工</a>
+        </h3>
+<p id="section-15.4-1">两种发行商面向的频道在不同的时刻回答不同的问题。消费记录 <a href="#budget-consumed" class="auto internal xref">Section 7.1</a>服务于重新授权决定:它在带内,资源签署,没有回路成本,正当发行商决定时。使用计数器服务于其他一切:重新授权之间的监督,未报告过的分配结算 <a href="#settlement" class="auto internal xref">Section 14.4.1</a>,任务总额,租户水平的曝光,一个人的支出如何在他们的智能体之间分开 <a href="#per-key" class="auto internal xref">Section 15.2.2</a>,以及人的仪表板。 计量资源应当（SHOULD）同时实现；缩窄链<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>仅具有记录功能。智能体自己的视图都不是这些：它是<code>AAuth-Budget</code>标头<a href="#aauth-budget-header" class="auto internal xref">Section 11</a>，范围仅限于它持有的令牌和它刚刚发出的请求。<a href="#section-15.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="capability">
+<section id="section-16">
+      <h2 id="name-capability-negotiation">
+<a href="#section-16" class="section-number selfRef">16. </a><a href="#name-capability-negotiation" class="section-name selfRef">能力谈判</a>
+      </h2>
+<p id="section-16-1">本文档将<code>budget</code>添加到 AAuth 能力值注册表中。理解预算语义的智能体 — <code>budget</code>声明、<code>AAuth-Budget</code>标头和<code>reason</code>值<a href="#reason-parameter" class="auto internal xref">Section 13.1</a>-应当（SHOULD）在其<code>AAuth-Capabilities</code>请求标头中以及其用户身份令牌和授权令牌请求的<code>capabilities</code>参数中包含<code>budget</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，AAuth-Capability请求标头）。用户身份令牌请求是具有预算意识的智能体首先到达其有关资源的 PS 的地方，因此这是声明最重要的地方：<a href="#section-16-1" class="pilcrow">¶</a></p>
+<div class="lang-http sourcecode" id="section-16-2">
+<pre>AAuth-Capabilities: interaction, clarification, budget
+
+</pre><a href="#section-16-2" class="pilcrow">¶</a>
+</div>
+<p id="section-16-3">这预先告诉资源智能体是否会读取它发送的内容，而不是让它依赖于忽略未知参数行为。这与<code>requirement=interaction</code>执行的谈判<code>interaction</code>相同。接收者必须（MUST）忽略未识别的能力值。<a href="#section-16-3" class="pilcrow">¶</a></p>
+<p id="section-16-4">资源不得（MUST NOT）向未声明能力的智能体扣留<code>AAuth-Budget</code>。标题可以安全地忽略。<a href="#section-16-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="errors">
+<section id="section-17">
+      <h2 id="name-errors">
+<a href="#section-17" class="section-number selfRef">17. </a><a href="#name-errors" class="section-name selfRef">错误</a>
+      </h2>
+<p id="section-17-1">缩小范围从来都不是错误。一个资源会授予比智能体要求的问题更小的<code>budget</code>；一个PS或AS将允许更少的问题更小<code>amount</code>。两种情况都不会返回错误。<a href="#section-17-1" class="pilcrow">¶</a></p>
+<p id="section-17-2">错误保留给无法调和的陈述：<a href="#section-17-2" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-3">
+        <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">错误</th>
+            <th class="text-left" rowspan="1" colspan="1">状态</th>
+            <th class="text-left" rowspan="1" colspan="1">端点</th>
+            <th class="text-left" rowspan="1" colspan="1">含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>invalid_budget</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">400</td>
+            <td class="text-left" rowspan="1" colspan="1">授权端点</td>
+            <td class="text-left" rowspan="1" colspan="1"><code>budget</code>对象格式错误，或者命名了<code>unit</code>资源，但未在<code>budget_units</code>中声明</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>invalid_budget</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">400</td>
+            <td class="text-left" rowspan="1" colspan="1">PS 和 AS 授权令牌端点</td>
+            <td class="text-left" rowspan="1" colspan="1">资源令牌的<code>budget.decimals</code>与资源<code>budget_units</code>元数据中为该单元声明的值不一致，或者对象格式错误</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>invalid_request</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">400</td>
+            <td class="text-left" rowspan="1" colspan="1">使用端点</td>
+            <td class="text-left" rowspan="1" colspan="1">超过一个范围键，既不是范围键也不是<code>jkts</code>，或者是格式错误的值<a href="#usage-authorization" class="auto internal xref">Section 15.3</a></td>
+          </tr>
+        </tbody>
+      </table></div>
+<p id="section-17-4">错误响应使用AAuth协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的错误响应格式。<a href="#section-17-4" class="pilcrow">¶</a></p>
+<p id="section-17-5">授权端点处的<code>invalid_budget</code>与<code>invalid_scope</code>相似：智能体命名了资源无法识别的内容。<a href="#section-17-5" class="pilcrow">¶</a></p>
+<p id="section-17-6">PS 或 AS 必须（MUST）处的<code>decimals</code>不匹配是硬拒绝而不是缩小范围。不匹配意味着两个数字中的一个已经过时，猜测哪一个比失败更糟糕——错误模式是将预算解释为太大或太小千倍。<a href="#section-17-6" class="pilcrow">¶</a></p>
+<p id="section-17-7">没有资源缓存<code>budget_units</code>并且无法获取元数据可以（MAY）的PS或AS继续处理由资源签名的资源令牌<code>decimals</code>。交叉检查是针对陈旧性的防御，而不是针对资源的防御。<a href="#section-17-7" class="pilcrow">¶</a></p>
+<div id="declining">
+<section id="section-17.1">
+        <h3 id="name-declining-with-guidance">
+<a href="#section-17.1" class="section-number selfRef">17.1. </a><a href="#name-declining-with-guidance" class="section-name selfRef">在指导下拒绝</a>
+        </h3>
+<p id="section-17.1-1">授予少于所提供资源的 PS 不需要任何机制：已发布声明中的<code>amount</code>说明了这一点。以预算为由彻底拒绝令牌请求的 PS 或 AS 可以（MAY） 在其错误响应主体中包含 <code>suggested_budget</code>：预算对象 <a href="#budget-object" class="auto internal xref">Section 4.5</a>，其 <code>unit</code> 和 <code>decimals</code> 是从资源令牌复制的，其 <code>amount</code> 是签发方当前接受的。这是指导，而不是赠款——智能体的举动是该数字的新资源令牌<a href="#authorization-endpoint" class="auto internal xref">Section 6</a>和新的令牌请求，需要通常的同意和政策评估。<a href="#section-17.1-1" class="pilcrow">¶</a></p>
+<p id="section-17.1-2">在四方访问中，AS 的<code>suggested_budget</code>到达PS，而不是智能体。 PS 在问题 + json 主体中中继它，通过该主体将 AS 的错误中继给智能体（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Auth Token Delivery），<code>unit</code>和<code>decimals</code>不变，<code>amount</code>降低到 PS 本身当前为较低者接受的值。这个数字永远不会超过 PS 持有的上限<a href="#ps-decision" class="auto internal xref">Section 8.1</a>，并且 PS 将其表述为它可以接受的金额，而不是智能体不了解的上限<a href="#why-not-the-ceiling" class="auto internal xref">Appendix A.6</a>。<a href="#section-17.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="inference">
+<section id="section-18">
+      <h2 id="name-standing-authorization-for-">
+<a href="#section-18" class="section-number selfRef">18. </a><a href="#name-standing-authorization-for-" class="section-name selfRef">计量推理的长期授权</a>
+      </h2>
+<p id="section-18-1">计量推理是此扩展的初始用例，并且具有将其与大多数资源访问区分开来的属性：智能体在执行其他操作（包括决定还需要什么）之前需要它。<a href="#section-18-1" class="pilcrow">¶</a></p>
+<p id="section-18-2">推理授权是智能体范围内的且具有地位。它是在第一次 PS 接触时建立的，而不是根据任务建立的。原因是终止参数而不是偏好：每个任务的推理预算要求智能体运行推理以评估它是否需要更多推理预算，而该评估本身会消耗推理。常设分配终止；一项许可，一项不许可。<a href="#section-18-2" class="pilcrow">¶</a></p>
+<p id="section-18-3">无任务授权令牌已经合法。 <code>mission_s256</code>在用户身份令牌中是可选的，因此在从它派生的所有事物中都是可选的，并且 PS 权限和交互端点在有或没有任务的情况下工作。该模式不需要新的令牌类型。<a href="#section-18-3" class="pilcrow">¶</a></p>
+<p id="section-18-4">不要将线束建模为任务。任务<code>description</code>被定义为用 Markdown 表达的人类意图。合成一个“操作任务”或“利用任务”来保存推理预算，会将捏造的描述放入每个携带<code>mission_s256</code>的令牌所绑定的内容寻址斑点中，而任务撤销——一项工作的终止开关——也将成为智能体思考能力的终止开关。这是两个不同的控件，将它们混为一谈是错误的。<a href="#section-18-4" class="pilcrow">¶</a></p>
+<p id="section-18-5">任务前推理在无任务的授权令牌上运行，并在没有任务归属的情况下进入用户的使用状态。任务边界成为自然的授权令牌重新发行点，无需任何成本：智能体已经在与其 PS 对话来创建任务。<a href="#section-18-5" class="pilcrow">¶</a></p>
+<p id="section-18-6">AP 捆绑推理超出了范围。当智能体提供方为智能体的推理付费时，智能体令牌就是凭证，个个人服务器永远不会出现，并且本文档中的任何内容均不适用。这是当今常见的部署，否则读者会认为扩展涵盖了它。确实涉及此扩展的情况是由智能体提供方针对该人的推理账户进行支出而编写的工具——这是上限最重要的地方，因为智能体提供方的软件正在决定消耗该人的多少钱。<a href="#section-18-6" class="pilcrow">¶</a></p>
+<p id="section-18-7">TPX 提供商无需接触其仪表即可添加智能体支持。 TPX <span>[<a href="#TPX" class="cite xref">TPX</a>]</span>提供商已经对每个令牌进行定价，在每个响应的<code>usage</code>中报告成本，并强制执行个人授予的预算作为硬上限——对于持有 OAuth 授权的人类驱动的应用程序。服务智能体意味着接受除了这些授权之外还携带<code>budget</code>的 AAuth 授权令牌：一个计量核心上的两个授权信封。这样部署，这个扩展就是TPX的AAuth绑定。<a href="#section-18-7" class="pilcrow">¶</a></p>
+<p id="section-18-8">两个信封都不会取代另一个信封。驾驶应用程序的人和代表该人的智能体是不同的情况，为两者提供服务的提供商在两个前门下有一米<a href="#implementation-status" class="auto internal xref">Section 22</a>。<a href="#section-18-8" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="security-considerations">
+<section id="section-19">
+      <h2 id="name-security-considerations">
+<a href="#section-19" class="section-number selfRef">19. </a><a href="#name-security-considerations" class="section-name selfRef">安全考虑</a>
+      </h2>
+<div id="header-trust">
+<section id="section-19.1">
+        <h3 id="name-the-header-is-unsigned">
+<a href="#section-19.1" class="section-number selfRef">19.1. </a><a href="#name-the-header-is-unsigned" class="section-name selfRef">标头未签名</a>
+        </h3>
+<p id="section-19.1-1"><code>AAuth-Budget</code>没有签名，因此中间人可以谎报余额。失效模式是有限的。低估<code>remaining</code>会使智能体比需要的更早重新授权。夸大其词会让特工遭遇意外<code>401</code>。两者都不会导致超支，因为强制执行是根据授权令牌的签名<code>budget</code>声明来检查计量消耗的资源 - 标头是一个节奏信号，而不是授权。<a href="#section-19.1-1" class="pilcrow">¶</a></p>
+<p id="section-19.1-2">需要余额值得信赖而不仅仅是无害的实现可以在响应 (<span>[<a href="#RFC9421" class="cite xref">RFC9421</a>]</span>) 上使用 HTTP 消息签名来覆盖 <code>AAuth-Budget</code>，正如使用端点建议其自己的响应 <a href="#signed-response" class="auto internal xref">Section 15.2.4</a> 一样。这里不需要，区别在于每个响应的用途。使用响应是一个人欠什么的声明，由稍后可能必须持有该资源的一方读取。 请求响应的平衡是智能体立即采取行动并在下一次调用时重新读取的节奏信号，并且签署每个计量响应以保护几秒钟后被取代的数字，这对于推理量的成本来说几乎没有什么意义。<a href="#section-19.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="budget-not-scope">
+<section id="section-19.2">
+        <h3 id="name-budget-is-not-a-substitute-">
+<a href="#section-19.2" class="section-number selfRef">19.2. </a><a href="#name-budget-is-not-a-substitute-" class="section-name selfRef">预算不能代替范围</a>
+        </h3>
+<p id="section-19.2-1">预算限制了智能体可以消耗的数量，而不是它可以做什么。执行不可逆操作的资源预算较少的智能体仍然可以执行这些操作。资源必须（MUST）继续执行范围，并且不应（SHOULD NOT）将预算的存在视为该人审查了超出金额的任何内容的证据。<a href="#section-19.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-concurrency">
+<section id="section-19.3">
+        <h3 id="name-over-issuance-through-concu">
+<a href="#section-19.3" class="section-number selfRef">19.3. </a><a href="#name-over-issuance-through-concu" class="section-name selfRef">通过并发超额发行</a>
+        </h3>
+<p id="section-19.3-1">发行并发授权令牌而不跟踪其总和的 PS 已授权其总和，而不是其中任何一个<a href="#concurrency" class="auto internal xref">Section 14.7</a>。跨并发请求非原子聚合的资源可以通过并行调用超过上限。两者都是实施错误，会产生真正的超支，而且都很容易犯。<a href="#section-19.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="counters-trust">
+<section id="section-19.4">
+        <h3 id="name-consumption-reports-as-atta">
+<a href="#section-19.4" class="section-number selfRef">19.4. </a><a href="#name-consumption-reports-as-atta" class="section-name selfRef">消费报告作为攻击面</a>
+        </h3>
+<p id="section-19.4-1"><code>budget_consumed</code>记录是资源签署的,使用计数器由资源的认证端点服务,签署在资源后面的 <a href="#signed-response" class="auto internal xref">Section 15.2.4</a>;两者都是资源自己对其计量的帐户。膨胀它们的资源可以促使 PS 授权超过预期的人,或拒绝进一步授权。签发方 应当（SHOULD）将它们与资源存在的个人结算关系相结合,并 不应（SHOULD NOT）对待它们作为其下一个决定以外的任何权威。<a href="#section-19.4-1" class="pilcrow">¶</a></p>
+<p id="section-19.4-2">签署使用响应<a href="#signed-response" class="auto internal xref">Section 15.2.4</a>不会改变这一点。它使资源致力于一个数字而不是能够否认它，这就是阻止它向个个人服务器报告一个数字并向计费者报告另一个数字的原因。它不会使仪表变得诚实，因为资源会进行计量、报告和标记。人的账单是争议解决的记录，而签名的报告是资源所说内容的证据，而不是资源消耗的证据。<a href="#section-19.4-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="unit-substitution">
+<section id="section-19.5">
+        <h3 id="name-unit-substitution">
+<a href="#section-19.5" class="section-number selfRef">19.5. </a><a href="#name-unit-substitution" class="section-name selfRef">单位替换</a>
+        </h3>
+<p id="section-19.5-1">由于资源可能会在智能体请求的内容和提供的内容之间更改单位<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>，因此读取<code>budget</code>声明的 PS 必须读取<code>unit</code>和<code>decimals</code>，而不是假定智能体在<code>justification</code>中描述的面额。 <a href="#errors" class="auto internal xref">Section 17</a>中针对<code>budget_units</code>的交叉检查是针对陈旧规模的防御；对于故意错误定价的资源，没有任何防御措施，也不需要任何防御措施——该资源同样可以自由地忽略其所授予的预算。<a href="#section-19.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="privacy-considerations">
+<section id="section-20">
+      <h2 id="name-privacy-considerations">
+<a href="#section-20" class="section-number selfRef">20. </a><a href="#name-privacy-considerations" class="section-name selfRef">隐私考虑</a>
+      </h2>
+<p id="section-20-1">预算金额是有关人员的财务信息。它在资源令牌中从资源传输到 PS，然后在授权令牌中返回，并以明文形式出现在每个响应的 <code>AAuth-Budget</code> 响应标头中。<a href="#section-20-1" class="pilcrow">¶</a></p>
+<p id="section-20-2">消耗记录和使用计数器比预算本身更能说明问题：计数器描述了人员随时间推移和按任务在该资源上的支出，并且记录逐项列出了一笔拨款。所有这些都对人的 PS 是可见的——PS 代表人做出决定。<a href="#section-20-2" class="pilcrow">¶</a></p>
+<p id="section-20-3">这两个频道的不同之处在于还有谁可以阅读它们。使用计数器仅在资源和颁发者之间移动，因此租户范围和长期数据不存在于智能体可以看到的地方。消耗记录包含在资源令牌中，智能体可以中继并读取资源令牌。它仅命名智能体本身提供的令牌，并且仅作为<code>jti</code>和金额——智能体不会从中了解该人的其他令牌或其他智能体——并且认为甚至过于暴露的资源会省略<code>budget_consumed</code>并单独服务于使用端点。<a href="#section-20-3" class="pilcrow">¶</a></p>
+<p id="section-20-4">由于 <code>AAuth-Budget</code> 在 TLS 之上未签名且未加密，因此路径上的每个中介都可以看到该人在该资源上的剩余余额，以及产生响应的请求的价格。没有累积数字限制了这一点：中间人看到的是一次通话的费用以及一小时的补助的剩余金额，而不是该人在该资源上的消费历史。即使考虑到每次调用数字敏感的部署也可能会从标头中省略 可选（OPTIONAL） <code>cost</code> 成员，代价是让智能体从连续的 <code>remaining</code> 值中导出它。<a href="#section-20-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<div id="iana-considerations">
+<section id="section-21">
+      <h2 id="name-iana-considerations">
+<a href="#section-21" class="section-number selfRef">21. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 事项</a>
+      </h2>
+<div id="http-header-field-registration">
+<section id="section-21.1">
+        <h3 id="name-http-header-field-registrat">
+<a href="#section-21.1" class="section-number selfRef">21.1. </a><a href="#name-http-header-field-registrat" class="section-name selfRef">HTTP 标头字段注册</a>
+        </h3>
+<p id="section-21.1-1">本规范在<span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>建立的“HTTP（HTTP）字段名称注册表”中注册了以下HTTP标头字段：<a href="#section-21.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-21.1-2.1">标头字段名称：<code>AAuth-Budget</code><a href="#section-21.1-2.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-21.1-2.2">状态：永久<a href="#section-21.1-2.2" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-21.1-2.3">结构类型：字典<a href="#section-21.1-2.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-21.1-2.4">参考：本文件<a href="#aauth-budget-header" class="auto internal xref">Section 11</a><a href="#section-21.1-2.4" class="pilcrow">¶</a></li>
+        </ul>
+</section>
+</div>
+<div id="jwt-claims-registration">
+<section id="section-21.2">
+        <h3 id="name-jwt-claims-registration">
+<a href="#section-21.2" class="section-number selfRef">21.2. </a><a href="#name-jwt-claims-registration" class="section-name selfRef">智威汤逊声明登记</a>
+        </h3>
+<p id="section-21.2-1">本文件要求在<span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>建立的 IANA“JSON Web Token Claims”注册表中注册以下声明：<a href="#section-21.2-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-4">
+          <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">声明名称</th>
+              <th class="text-left" rowspan="1" colspan="1">声明说明</th>
+              <th class="text-left" rowspan="1" colspan="1">变更控制器</th>
+              <th class="text-left" rowspan="1" colspan="1">参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>budget</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">资源的授权支出上限</td>
+              <td class="text-left" rowspan="1" colspan="1">IETF</td>
+              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#budget-object" class="auto internal xref">Section 4.5</a></td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>budget_consumed</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">由资源报告的所提供的授权令牌消耗了什么</td>
+              <td class="text-left" rowspan="1" colspan="1">IETF</td>
+              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#budget-consumed" class="auto internal xref">Section 7.1</a></td>
+            </tr>
+          </tbody>
+        </table></div>
+</section>
+</div>
+<div id="aauth-capability-value-registry">
+<section id="section-21.3">
+        <h3 id="name-aauth-capability-value-regi">
+<a href="#section-21.3" class="section-number selfRef">21.3. </a><a href="#name-aauth-capability-value-regi" class="section-name selfRef">AAuth 能力值注册表</a>
+        </h3>
+<p id="section-21.3-1">本文档要求在 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）建立的 AAuth 能力值注册表中注册以下值。注册政策为规范要求（<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>，第 4.6 节）。<a href="#section-21.3-1" class="pilcrow">¶</a></p>
+<div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-5">
+          <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">价值</th>
+              <th class="text-left" rowspan="1" colspan="1">参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>budget</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#capability" class="auto internal xref">Section 16</a></td>
+            </tr>
+          </tbody>
+        </table></div>
+</section>
+</div>
+<div id="no-budget-unit-registry">
+<section id="section-21.4">
+        <h3 id="name-no-budget-unit-registry">
+<a href="#section-21.4" class="section-number selfRef">21.4. </a><a href="#name-no-budget-unit-registry" class="section-name selfRef">无预算单位登记</a>
+        </h3>
+<p id="section-21.4-1">本文件故意不建立单位值登记。每个资源在其元数据<code>budget_units</code>中声明单位，与<code>scope_descriptions</code>中声明的范围值完全相同。见<a href="#why-no-unit-registry" class="auto internal xref">Appendix A.10</a>。<a href="#section-21.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="implementation-status">
+<section id="section-22">
+      <h2 id="name-implementation-status">
+<a href="#section-22" class="section-number selfRef">22. </a><a href="#name-implementation-status" class="section-name selfRef">实现现状</a>
+      </h2>
+<p id="section-22-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-22-1" class="pilcrow">¶</a></p>
+<p id="section-22-2">本节记录了在发布本互联网草案时本规范定义的协议的已知实现的状态，并且基于<span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>中描述的提案。本节中对实现的描述旨在协助 IETF 制定 RFC 草案的决策过程。<a href="#section-22-2" class="pilcrow">¶</a></p>
+<div id="implementations-in-progress">
+<section id="section-22.1">
+        <h3 id="name-implementations-in-progress">
+<a href="#section-22.1" class="section-number selfRef">22.1. </a><a href="#name-implementations-in-progress" class="section-name selfRef">实施中</a>
+        </h3>
+<p id="section-22.1-1">tokenpony (Infinite Logic PBC) 计量 LLM 推理并实现 TPX <span>[<a href="#TPX" class="cite xref">TPX</a>]</span>，这是一个 OAuth 2.0 配置文件，为人类驱动的应用程序提供相同的授权。该部署是实时的，并且该扩展是在同一个计量核心上添加的，其中 AuthGravity 作为个个人服务器，Harness News 作为智能体，采用四方访问。 TPX 本身就是一个完整的部署：它不需要任何个人服务器，也不需要本文档中的任何内容，并且两种规范不共享任何有线表面 - 一个仪表，两个独立的授权信封。<a href="#section-22.1-1" class="pilcrow">¶</a></p>
+<p id="section-22.1-2">Regent 协议在 get4agent.com（市场资源和配置服务器）上投入使用：分配、拒绝<code>required</code>、流式传输成本省略模式、使用端点和子智能体委托。其开源资源/PS中间件<code>regent-httpsig</code>（Python、Apache-2.0）发布测试向量。<a href="#section-22.1-2" class="pilcrow">¶</a></p>
+<p id="section-22.1-3">编辑正在多个服务中实现此扩展。<a href="#section-22.1-3" class="pilcrow">¶</a></p>
+<p id="section-22.1-4">这些工作预计会产生实施报告和测试向量，并将记录在这里。<a href="#section-22.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="document-history">
+<section id="section-23">
+      <h2 id="name-document-history">
+<a href="#section-23" class="section-number selfRef">23. </a><a href="#name-document-history" class="section-name selfRef">文档修订历史</a>
+      </h2>
+<p id="section-23-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-23-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-23-2.1">
+          <p id="section-23-2.1.1">draft-hardt-aauth-budgets-00<a href="#section-23-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-23-2.1.2.1">初次提交，针对 Draft-hardt-oauth-aauth-protocol-11 编写。<a href="#section-23-2.1.2.1" class="pilcrow">¶</a></li>
+          </ul>
+</li>
+      </ul>
+</section>
+</div>
+
+<div id="acknowledgments">
+<section id="section-24">
+      <h2 id="name-acknowledgments">
+<a href="#section-24" class="section-number selfRef">24. </a><a href="#name-acknowledgments" class="section-name selfRef">致谢</a>
+      </h2>
+<p id="section-24-1">作者感谢 Abay Aubakirov、Alex Polvi 和 Karl McGuinness 对早期草稿的反馈。<a href="#section-24-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+
+<section id="section-25">
+      <h2 id="name-references">
+<a href="#section-25" class="section-number selfRef">25. </a><a href="#name-references" class="section-name selfRef">参考文献</a>
+      </h2>
+<section id="section-25.1">
+        <h3 id="name-normative-references">
+<a href="#section-25.1" class="section-number selfRef">25.1. </a><a href="#name-normative-references" class="section-name selfRef">规范性参考文献</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.hardt-httpbis-signature-key">[I-D.hardt-httpbis-signature-key]</dt>
+        <dd><span class="refAuthor">Hardt, D.</span>和<span class="refAuthor">T. Meunier</span>，“HTTP签名密钥”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
+        <dd><span class="refAuthor">Hardt, D.</span>、“AAuth协议”、<time datetime="2026" class="refDate">2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC7519">[RFC7519]</dt>
+        <dd><span class="refAuthor">Jones, M.</span>、<span class="refAuthor">Bradley, J.</span>和<span class="refAuthor">N. Sakimura</span>，“JSON Web 令牌（JWT）”，RFC 7519，DOI 10.17487/RFC7519，<time datetime="2015-05" class="refDate">May 2015</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC7638">[RFC7638]</dt>
+        <dd><span class="refAuthor">Jones, M.</span>和<span class="refAuthor">N. Sakimura</span>，“JSON Web 密钥（JWK）指纹”，RFC 7638，DOI 10.17487/RFC7638，<time datetime="2015-09" class="refDate">September 2015</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7638">https://www.rfc-editor.org/info/rfc7638</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC8126">[RFC8126]</dt>
+        <dd><span class="refAuthor">Cotton, M.</span>、<span class="refAuthor">Leiba, B.</span>和<span class="refAuthor">T. Narten</span>，“在 RFC 中编写 IANA 注意事项部分的指南”，BCP 26、RFC 8126、DOI 10.17487/RFC8126、<time datetime="2017-06" class="refDate">June 2017</time>、<a href="https://www.rfc-editor.org/info/rfc8126">https://www.rfc-editor.org/info/rfc8126</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9110">[RFC9110]</dt>
+        <dd><span class="refAuthor">Fielding, R., Ed.</span>、<span class="refAuthor">Nottingham, M., Ed.</span>和<span class="refAuthor">J. Reschke, Ed.</span>、“HTTP 语义”、STD 97、RFC 9110、DOI 10.17487/RFC9110、<time datetime="2022-06" class="refDate">June 2022</time>、&lt;<a href="https://www.rfc-editor.org/info/rfc9110">https://www.rfc-editor.org/info/rfc9110</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9111">[RFC9111]</dt>
+        <dd><span class="refAuthor">Fielding, R., Ed.</span>、<span class="refAuthor">Nottingham, M., Ed.</span>和<span class="refAuthor">J. Reschke, Ed.</span>、“HTTP 缓存”、STD 98、RFC 9111、DOI 10.17487/RFC9111、<time datetime="2022-06" class="refDate">June 2022</time>、&lt;<a href="https://www.rfc-editor.org/info/rfc9111">https://www.rfc-editor.org/info/rfc9111</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9421">[RFC9421]</dt>
+        <dd><span class="refAuthor">Backman, A., Ed.</span>、<span class="refAuthor">Richer, J., Ed.</span>和<span class="refAuthor">M. Sporny</span>，“HTTP 消息签名”，RFC 9421，DOI 10.17487/RFC9421，<time datetime="2024-02" class="refDate">February 2024</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9421">https://www.rfc-editor.org/info/rfc9421</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9651">[RFC9651]</dt>
+      <dd><span class="refAuthor">Nottingham, M.</span>和<span class="refAuthor">P. Kamp</span>，“HTTP 的结构化字段值”，RFC 9651，DOI 10.17487/RFC9651，<time datetime="2024-09" class="refDate">September 2024</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9651">https://www.rfc-editor.org/info/rfc9651</a>&gt;。</dd>
+<dd class="break"></dd>
+</dl>
+</section>
+<section id="section-25.2">
+        <h3 id="name-informative-references">
+<a href="#section-25.2" class="section-number selfRef">25.2. </a><a href="#name-informative-references" class="section-name selfRef">资料性参考文献</a>
+        </h3>
+<dl class="references">
+<dt id="AP2">[AP2]</dt>
+        <dd><span class="refAuthor">Google</span>、“智能体支付协议（AP2）”、<time datetime="2025" class="refDate">2025</time>、<a href="https://ap2-protocol.org/">https://ap2-protocol.org/</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="ERC20">[ERC20]</dt>
+        <dd><span class="refAuthor">Vogelsteller, F.</span>和<span class="refAuthor">V. Buterin</span>，《EIP-20：令牌标准》，<time datetime="2015" class="refDate">2015</time>，<a href="https://eips.ethereum.org/EIPS/eip-20">https://eips.ethereum.org/EIPS/eip-20</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="I-D.hardt-aauth-r3">[I-D.hardt-aauth-r3]</dt>
+        <dd><span class="refAuthor">Hardt, D.</span>，“AAuth丰富资源请求（R3）”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">https://datatracker.ietf.org/doc/draft-hardt-aauth-r3</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-httpapi-ratelimit-headers">[I-D.ietf-httpapi-ratelimit-headers]</dt>
+        <dd><span class="refAuthor">Polli, R.</span>、<span class="refAuthor">Ruiz, A. M.</span>和<span class="refAuthor">D. Miller</span>，“HTTP 的 RateLimit 标头字段”，正在进行中，Internet-Draft，draft-ietf-httpapi-ratelimit-headers-11，<time datetime="2026-05-23" class="refDate">23 May 2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-11">https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-ratelimit-headers-11</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="ISO4217">[ISO4217]</dt>
+        <dd><span class="refAuthor">International Organization for Standardization</span>，《ISO 4217:2015 货币表示代码》，<time datetime="2015" class="refDate">2015</time>，&lt;<a href="https://www.iso.org/iso-4217-currency-codes.html">https://www.iso.org/iso-4217-currency-codes.html</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="OBIE.VRP">现在,我们要做什么呢?</dt>
+        <dd><span class="refAuthor">Open Banking Implementation Entity</span>，“可变定期付款配置文件，读/写数据 API”，<time datetime="2024" class="refDate">2024</time>，&lt;<a href="https://openbankinguk.github.io/read-write-api-site3/v4.0/profiles/vrp-profile.html">https://openbankinguk.github.io/read-write-api-site3/v4.0/profiles/vrp-profile.html</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="ODRL">[ODRL]</dt>
+        <dd><span class="refAuthor">W3C</span>，《ODRL词汇与表达2.2》，<time datetime="2018" class="refDate">2018</time>，&lt;<a href="https://www.w3.org/TR/odrl-vocab/">https://www.w3.org/TR/odrl-vocab/</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC7942">[RFC7942]</dt>
+        <dd><span class="refAuthor">Sheffer, Y.</span>和<span class="refAuthor">A. Farrel</span>，“提高运行代码的意识：实施状态部分”，BCP 205，RFC 7942，DOI 10.17487/RFC7942，<time datetime="2016-07" class="refDate">July 2016</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7942">https://www.rfc-editor.org/info/rfc7942</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9396">[RFC9396]</dt>
+        <dd><span class="refAuthor">Lodderstedt, T.</span>、<span class="refAuthor">Richer, J.</span>和<span class="refAuthor">B. Campbell</span>，“OAuth 2.0 丰富授权请求”，RFC 9396，DOI 10.17487/RFC9396，<time datetime="2023-05" class="refDate">May 2023</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9396">https://www.rfc-editor.org/info/rfc9396</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="RFC9457">[RFC9457]</dt>
+        <dd><span class="refAuthor">Nottingham, M.</span>、<span class="refAuthor">Wilde, E.</span>和<span class="refAuthor">S. Dalal</span>，“HTTP API 的问题详细信息”，RFC 9457，DOI 10.17487/RFC9457，<time datetime="2023-07" class="refDate">July 2023</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9457">https://www.rfc-editor.org/info/rfc9457</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="Stripe.Issuing">[条纹。发行]</dt>
+        <dd><span class="refAuthor">Stripe</span>，《条带发行：卡消费控制》，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://docs.stripe.com/api/cards/object#card_object-spending_controls">https://docs.stripe.com/api/cards/object#card_object-spending_controls</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="TPX">[TPX]</dt>
+        <dd><span class="refAuthor">Infinite Logic PBC</span>，“TPX：Token Pony Express — 用于计量 LLM 推理资助的 OAuth 2.0 配置文件”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://tokenpony.dev/spec/">https://tokenpony.dev/spec/</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="W3C.PaymentRequest">[W3C.付款要求]</dt>
+        <dd><span class="refAuthor">W3C</span>、“支付请求API”、<time datetime="2025" class="refDate">2025</time>、&lt;<a href="https://www.w3.org/TR/payment-request/">https://www.w3.org/TR/payment-request/</a>&gt;。</dd>
+<dd class="break"></dd>
+<dt id="x402">[x402]</dt>
+      <dd><span class="refAuthor">x402 Foundation</span>，“x402：HTTP 402支付协议”，<time datetime="2025" class="refDate">2025</time>，&lt;<a href="https://docs.x402.org">https://docs.x402.org</a>&gt;。</dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</section>
+
+<div id="design-rationale">
+<section id="appendix-A">
+      <h2 id="name-design-rationale">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-design-rationale" class="section-name selfRef">设计理由</a>
+      </h2>
+<div id="why-integer">
+<section id="appendix-A.1">
+        <h3 id="name-why-an-integer-in-a-declare">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-an-integer-in-a-declare" class="section-name selfRef">为什么在声明的范围内使用整数</a>
+        </h3>
+<p id="appendix-A.1-1">为什么不是结构化字段小数。 <span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>，第 3.3.2 节将小数限制为 12 个整数位和 3 个小数位，并采用四舍五入到偶数序列化。推理按每百万令牌定价，因此单个调用的成本约为 0.000015 美元，序列化为<code>0.000</code>。当该人收到账单时，标头会报告每个请求的零消费。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">Why not a binary float. IEEE 754 无法准确表示 0.1，并且预算是一个运行总和，因此误差会累积而不是消除。 <a href="#prior-art" class="auto internal xref">Appendix B</a>调查的货币现有技术中没有使用浮子的。<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3">为什么不是十进制字符串，这是大多数货币现有技术所使用的（<span>[<a href="#W3C.PaymentRequest" class="cite xref">W3C.PaymentRequest</a>]</span>，<span>[<a href="#x402" class="cite xref">x402</a>]</span>）。声明范围内的整数是结构化字段标头值和 JWT 声明值是相同数字的唯一表示形式。标题中结构化字段小数旁边的声明中的十进制字符串在小数点后第三位上会不一致，并且每个实现都必须定义自己的舍入来协调它们。<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-explicit-scale">
+<section id="appendix-A.2">
+        <h3 id="name-why-the-scale-is-explicit">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-the-scale-is-explicit" class="section-name selfRef">为什么尺度是明确的</a>
+        </h3>
+<p id="appendix-A.2-1">x402<span>[<a href="#x402" class="cite xref">x402</a>]</span>省略了比例，因为资产合约地址是单位，比例来自合约，不可改变。 <code>USD</code>不是这样的。 ISO 4217<span>[<a href="#ISO4217" class="cite xref">ISO4217</a>]</span>将美元的小单位固定为2，小数点后2位不能表示15微美元。因此，资源选择单位标识符无法确定的比例，并且选择的比例必须随金额一起移动。<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-signed-decimals">
+<section id="appendix-A.3">
+        <h3 id="name-why-decimals-is-in-the-sign">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-why-decimals-is-in-the-sign" class="section-name selfRef">为什么<code>decimals</code>出现在已签署的权利要求中</a>
+        </h3>
+<p id="appendix-A.3-1"><code>decimals</code>在元数据<code>budget_units</code>中声明，并且也在<code>budget</code>声明中携带。这种重复是故意的，其原因主要不是攻击论点——资源是执行者，愿意重新解释规模的资源同样愿意完全忽视预算。<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-2">原因是版本控制和自我描述：<a href="#appendix-A.3-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-A.3-3.1">Versioning.授权令牌的有效期长达一小时。一种资源将其宣称的精度改变为普通产品决策（美分到微美元）将默默地重新解释每一个流通中的令牌一万倍。<a href="#appendix-A.3-3.1" class="pilcrow">¶</a></li>
+          <li class="compact" id="appendix-A.3-3.2">Self-description.该资源不是唯一的读者。 PS 账本根据该数字，该人的仪表板显示该数字，代理记录该数字，争议引用该数字。否则，每个人都必须根据在稍后某个未指定的时间获取的可变元数据来解析该数字。<a href="#appendix-A.3-3.2" class="pilcrow">¶</a></li>
+        </ul>
+</section>
+</div>
+<div id="why-one-record">
+<section id="appendix-A.4">
+        <h3 id="name-why-one-record">
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-one-record" class="section-name selfRef">为什么有一份记录</a>
+        </h3>
+<p id="appendix-A.4-1">早期的修订在资源令牌中携带了多达 20 条消费记录，每个最近的授权都有一条，因此 PS 重新决策无需往返即可看到该人最近在资源上的支出。通过签发方的分类账，所提供的令牌数字是唯一的新闻。 每个先前的令牌要么在退役时通过相同的路径返回，在这种情况下，其记录已经到达，要么在未报告的情况下过期，在这种情况下，保守规则<a href="#unreported-allocations" class="auto internal xref">Section 14.4</a>一直有效，直到使用读数解决它<a href="#settlement" class="auto internal xref">Section 14.4.1</a>——并且读数立即解决每个过期的分配，而不命名其中任何一个。先前的记录在 <code>401</code> 标头中花费了大约 1 KB，并让智能体可以读取其从未持有的令牌（包括该人的其他智能体的令牌）下的花费。 该列表唯一提供的一件事——在检查点花费的同级令牌——是使用端点处的每个键查询所回答的内容，每个智能体而不是每个令牌，在智能体不在的通道上。<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.4-2"><code>jti</code>保留。对于运行多个任务的智能体来说，并发令牌是正常情况，而为一个智能体持有多个实时分配的签发方无法仅凭数量来判断某个数字属于其中的哪一个。另一种选择是通过智能体密钥进行归因，并在模糊时回退到保守规则，这使得回退成为执行并发工作的智能体的正常情况。一个简短的声明使每个令牌的数字都具有可归属性和幂等性。<a href="#appendix-A.4-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-no-cumulative">
+<section id="appendix-A.5">
+        <h3 id="name-why-the-agent-is-not-told-i">
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-the-agent-is-not-told-i" class="section-name selfRef">为什么智能体不知道其累计消耗量</a>
+        </h3>
+<p id="appendix-A.5-1">该文档的早期修订版在标头中包含了一个<code>consumed</code>成员，给出了迄今为止针对授权令牌消耗的内容，以及智能体可以根据需要读取相同数字的<code>balance_endpoint</code>。两者都消失了。智能体被告知请求的成本和剩余费用；累计消费报告给本个人服务器，不报告给坐席。<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-2">四个原因。<a href="#appendix-A.5-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-3">该图是多余的。 <code>granted</code>位于智能体签署请求所用的授权令牌中，而<code>remaining</code>位于响应中，因此只要没有保留任何内容，累计消耗就是<code>granted - remaining</code>。携带的成员接收者已经可以在没有信息的情况下计算出重量。<a href="#appendix-A.5-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-4">这个词已经说过了。消费记录是一对<code>{jti, consumed}</code>和<a href="#budget-consumed" class="auto internal xref">Section 7.1</a>，其中<code>consumed</code>表示根据一个令牌的整个预算计量的总量。个个人服务器读取这些记录和此标头的语义。 <code>consumed</code>意味着一个地方有每个请求的数字，另一个地方有每个令牌的总数，这是一种能够通过审查并让实施者付出一天代价的冲突。<a href="#appendix-A.5-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-5">累计支出是更能说明问题的数字。它描述的是一种模式而不是交易，并且<code>AAuth-Budget</code>在路径<a href="#privacy-considerations" class="auto internal xref">Section 20</a>上未经签名地经过每个中介。智能体每次响应真正需要的是它刚刚拨打的电话的价格以及是否有能力承担另一个电话的费用。两者都是每个请求的事实，这就是该字段现在所承载的。<a href="#appendix-A.5-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-6">第四个原因适用于跨令牌而不是令牌内部。持有一系列分配的累积消耗的智能体可以观看该系列并推断其背后的上限 - PS 愿意释放多少以及多快。上限故意不公开<a href="#why-not-the-ceiling" class="auto internal xref">Appendix A.6</a>，但通过减法重建它的每个令牌数字无论如何都会公开它。<a href="#appendix-A.5-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-7"><code>balance_endpoint</code>随之而来。它是可选（OPTIONAL），存在于一种情况下——一种不明确的故障，智能体无法判断请求是否被计量——并且花费了资源和端点来实现，本文档有一个部分来指定。现在，该情况由智能体在本地应用的规则<a href="#ambiguous-failure" class="auto internal xref">Section 12.3</a>来回答：假设最大值，直到后来的<code>remaining</code>另有说明为止。每个智能体应用的保守默认值比某些资源提供的可选往返要好。<a href="#appendix-A.5-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-not-the-ceiling">
+<section id="appendix-A.6">
+        <h3 id="name-why-the-granted-budget-is-n">
+<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-the-granted-budget-is-n" class="section-name selfRef">为什么授予的预算不是个人的上限</a>
+        </h3>
+<p id="appendix-A.6-1">个个人服务器可以在一个授权令牌中授权一个人在某一资源上的全部预期支出，并让智能体将其提取出来。 TPX <span>[<a href="#TPX" class="cite xref">TPX</a>]</span> 与 OAuth 类似：预算位于持久补助金上，应用程序在不受监督的情况下支出，当补助金耗尽时，人们会听到它。本文档没有，并且差异并非缺少功能。<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-2">这个数字不知道何时需要修复。任务在工作完成之前就已获得批准，而工作决定了成本。要求批准某个数字的人正在猜测。太低，智能体会在任务中停止，无论如何都会被打断。太高了，这个数字就不是一个控制，因为智能体永远不会到达它，并且在它到达之前不会检查任何东西。根据迄今为止工作实际成本确定的分配规模并不要求猜测正确。<a href="#appendix-A.6-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-3">智能体可以读取的上限是智能体计划的上限。知道自己已获得池授权的智能体会将池视为可用。只知道当前分配的智能体会询问分配何时用完，而询问正是使 PS 重新参与决策的原因。伴随该请求的 <code>justification</code> 以及随之而来的消费记录，都是该个个人服务器的证据 — 如果智能体永远不必回来，则两者都不存在。<a href="#appendix-A.6-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-4">办理入住手续是重点，而不是费用。重新授权是指 PS 读取上次分配购买的商品<a href="#ps-inputs" class="auto internal xref">Section 8.2</a>，将其与任务进行比较，并在六个响应<a href="#ps-responses" class="auto internal xref">Section 8.3</a>中进行选择 - 包括两个根本不是数字：要求智能体说明支出，并结束工作。单笔预付款就没有这样的时刻。它有一个，在批准时，当知之甚少时。<a href="#appendix-A.6-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-5">这就是为什么天花板不会出现在电线上。没有索取权，不得与智能体共享，并且通过减法显示的累计消耗也被扣留<a href="#why-no-cumulative" class="auto internal xref">Appendix A.5</a>。资源强制执行的是其前面的令牌中的分配。人授权什么是人与PS之间的事。<a href="#appendix-A.6-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-trailer-adds">
+<section id="appendix-A.7">
+        <h3 id="name-why-a-trailer-only-adds-a-m">
+<a href="#appendix-A.7" class="section-number selfRef">A.7. </a><a href="#name-why-a-trailer-only-adds-a-m" class="section-name selfRef">为什么预告片只添加一个成员</a>
+        </h3>
+<p id="appendix-A.7-1"><code>AAuth-Budget</code>可以作为拖车发送，携带<code>cost</code>用于响应，其成本在写入标题<a href="#streaming" class="auto internal xref">Section 12</a>时未知。该文档在早期版本中拒绝了预告片，基于 RateLimit 工作的推理（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>）：中介机构丢弃它们，并且将标头值与预告片值相结合使客户端变得复杂。<a href="#appendix-A.7-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.7-2">第一个反对意见在这里意义不大。它很大程度上是一个浏览器属性——<code>fetch</code>不显示预告片——该文档管理的流量是调用资源的智能体，该资源是服务器到服务器的，通常是 HTTP/2。不管怎样，如果拖车掉落，<a href="#trailer-rules" class="auto internal xref">Section 12.2</a>规则 3 使得这种情况无害。<a href="#appendix-A.7-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.7-3">第二个反对意见是真正的反对意见，<a href="#trailer-rules" class="auto internal xref">Section 12.2</a>从结构上回答它，而不是通过强制客户的行为。接收方可以丢弃尾部字段或将它们合并到标头集中，而发送方既无法观察也无法控制。因此，在两者之间重述一个成员将产生一个值，该值取决于接收者的选择：<code>AAuth-Budget</code>是一个字典，重复的键解决最后胜利（<span>[<a href="#RFC9651" class="cite xref">RFC9651</a>]</span>，第3.2节），因此合并产生预告片的值，丢弃产生标题的值。添加头部没有携带的成员就没有这样的分叉。 合并产生完整的图像，丢弃产生保守的图像，两者都没有错。<a href="#appendix-A.7-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.7-4">这就是为什么<code>reserved</code>是关于请求的声明而不是动态余额。保留被释放的那一刻，运行的数字就会变得陈旧，而陈旧的成员在合并中幸存下来正是规则所要防止的失败。请求保留的内容在事后不会改变。<a href="#appendix-A.7-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-not-ratelimit">
+<section id="appendix-A.8">
+        <h3 id="name-why-not-ratelimit">
+<a href="#appendix-A.8" class="section-number selfRef">A.8. </a><a href="#name-why-not-ratelimit" class="section-name selfRef">为何不<code>RateLimit</code></a>
+        </h3>
+<p id="appendix-A.8-1"><code>RateLimit</code>和<code>RateLimit-Policy</code>（<span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>）已报告服务器端配额及其剩余余额。重用它们可以避免出现新的标头。有四件事阻止了它，所有这些都来自于预算是授权而不是容量提示：<a href="#appendix-A.8-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="appendix-A.8-2">
+<li id="appendix-A.8-2.1">表明非目标。 RateLimit 规范将授权排除在其范围之外。通过一个其自身规范表明不用于访问控制的字段来报告 PS 颁发的拨款的余额是审阅者会指出的滥用行为。<a href="#appendix-A.8-2.1" class="pilcrow">¶</a></li>
+          <li id="appendix-A.8-2.2">无单位承运人。 <code>q</code>、<code>r</code>、必须（MUST）为非负整数，配额单位登记范围为<code>request</code>、<code>content-bytes</code>、<code>concurrent-requests</code>。由于没有货币载体，因此在报告数字的字段中将看不到面额。<a href="#appendix-A.8-2.2" class="pilcrow">¶</a></li>
+          <li id="appendix-A.8-2.3">相反的可靠性合同。 RateLimit 表示服务器不需要在每个响应上发送字段，客户端不得假设未来的响应将携带这些字段，并且肯定的<code>r</code>并不能保证任何事情。这些对于容量提示来说是正确的属性，对于授权的其余部分来说是错误的属性，这就是为什么<a href="#header-rules" class="auto internal xref">Section 11.1</a>需要计量层回答的每个响应上的字段，而不是将其保留为可选的。<a href="#appendix-A.8-2.3" class="pilcrow">¶</a></li>
+          <li id="appendix-A.8-2.4">中介重写。中介机构可以（MAY）收紧<code>RateLimit</code>价值观。收紧预算平衡的中介正在伪造授权状态。<a href="#appendix-A.8-2.4" class="pilcrow">¶</a></li>
+        </ol>
+<p id="appendix-A.8-3">这两个字段是互补的并且可以（MAY）出现在相同的响应上。将智能体限制为每分钟 100 个请求和 5 美元支出的资源说明了两种不同的情况，并且将它们折叠起来会丢失一个。<a href="#appendix-A.8-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-not-mission-aggregate">
+<section id="appendix-A.9">
+        <h3 id="name-why-budget-is-not-a-mission">
+<a href="#appendix-A.9" class="section-number selfRef">A.9. </a><a href="#name-why-budget-is-not-a-mission" class="section-name selfRef">为什么预算不是任务总量</a>
+        </h3>
+<p id="appendix-A.9-1">任务描述很可能会说“预算约为 5,000 美元”，显然下一步是制定 PS 在任务涉及的每个资源上强制执行的协议对象。本文件没有，有两个原因。<a href="#appendix-A.9-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.9-2">任务计量表中的资源以不相加的单位表示。航空公司以美元计量，推理端点以微美元或令牌计量，存储服务以千兆字节为单位。聚合需要兑换率和共同面额，这两者协议都没有，而且两者都会改变。<a href="#appendix-A.9-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.9-3">更根本的是，执行点是错误的。可以强制执行每个资源上限的一方是资源，因为它进行计量。没有任何一方衡量使命。任务级别的总额是 PS 策略输入——PS 决定在每个资源上授权个人 5,000 美元中的多少——这正是<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>中的缩小链所赋予的。任务描述已经带有人的意图，PS已经读取了。<a href="#appendix-A.9-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="why-no-unit-registry">
+<section id="appendix-A.10">
+        <h3 id="name-why-units-are-not-registere">
+<a href="#appendix-A.10" class="section-number selfRef">A.10. </a><a href="#name-why-units-are-not-registere" class="section-name selfRef">为什么单位没有注册</a>
+        </h3>
+<p id="appendix-A.10-1">RateLimit 建立了配额单位的 IANA 注册表，因为其单位 — <code>request</code>、<code>content-bytes</code>、<code>concurrent-requests</code> — 是协议通用的，并且每个服务器对它们的含义相同。<a href="#appendix-A.10-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.10-2">预算单位不是通用的。单位只有针对资源自身的定价才有意义，需要解释它的各方是声明它的资源和获取资源元数据的 PS。这与范围值的情况相同，基本协议将范围值留给每个资源的<code>scope_descriptions</code>而不是注册。注册<code>USD</code>不会添加 ISO 4217 尚未提供的任何内容，注册<code>tokens</code>会暗示不存在的可互操作含义。<a href="#appendix-A.10-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.10-3">没有注册表并不意味着没有约束。货币单位应当（SHOULD）是 ISO 4217 字母代码<a href="#budget-object" class="auto internal xref">Section 4.5</a>，它使同意屏幕能够呈现“$5.00”，而不是人们必须解释的资源发明的字符串。未登记的是非货币案件，没有外部登记册可指向。<a href="#appendix-A.10-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="prior-art">
+<section id="appendix-B">
+      <h2 id="name-prior-art">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-prior-art" class="section-name selfRef">现有技术</a>
+      </h2>
+<p id="appendix-B-1">本节是非规范性的。它记录了本文档中的字段形状和值编码从何而来，以及还存在哪些差距。<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<div id="pa-rar">
+<section id="appendix-B.1">
+        <h3 id="name-rfc-9396-rich-authorization">
+<a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-rfc-9396-rich-authorization" class="section-name selfRef">RFC 9396，丰富的授权请求</a>
+        </h3>
+<p id="appendix-B.1-1"><span>[<a href="#RFC9396" class="cite xref">RFC9396</a>]</span>（OAuth WG，2023 年 5 月），第 2.2 节定义了授权详细信息的完整公共数据字段集：<code>type</code>、<code>locations</code>、<code>actions</code>、<code>datatypes</code>、<code>identifier</code>、<code>privileges</code>。其中没有金额或数量字段。 <code>instructedAmount</code>仅出现在文档的示例中，属于<code>payment_initiation</code>授权详细信息类型，来自Berlin Group NextGenPSD2，携带ISO 20022<code>ActiveCurrencyAndAmount</code>语义； RFC 9396 没有定义它。<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-2">第 10 节规定，向 AS 注册授权详细信息类型超出了规范的范围，第 14 节注册了请求参数、声明、元数据字段和<code>invalid_authorization_details</code>错误，但没有建立类型注册。<a href="#appendix-B.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-3">6.1 节是重要的引用：没有标准化的机制来比较两个任意的授权细节请求，并且 AS 不应该依赖于简单的对象比较。 AAuth 预算缩小了这一狭窄案例的差距。由于单位是资源声明的，且数值是声明范围内的整数，因此“本次拨款是否少于上一次”是一种数字比较，而不是结构性比较。<a href="#appendix-B.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-4">R3 (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>) 解释了为什么 AAuth 一般不分析 RAR。<a href="#appendix-B.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-tpx">
+<section id="appendix-B.2">
+        <h3 id="name-tpx">
+<a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-tpx" class="section-name selfRef">TPX</a>
+        </h3>
+<p id="appendix-B.2-1">TPX <span>[<a href="#TPX" class="cite xref">TPX</a>]</span> 是一个用于计量 LLM 推理资助的 OAuth 2.0 配置文件：应用程序在没有提供商密钥的情况下交付，并且用户从该人选择并支付的提供商处向每个应用程序授予计量预算。预算按照RFC 9396<code>authorization_details</code>作为<code>{type: "llm-inference", budget, models}</code>；用户或提供者可以（MAY）授予的金额少于请求的金额，客户端必须（MUST）从令牌响应中读取授予的数字——缩小链的请求/授予的分割<a href="#narrowing-chain" class="auto internal xref">Section 4.2</a>，以OAuth形式。<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-2">它的三个机制在这里有直接的对应物。其<code>GET /credits</code>支出摘要和<code>budget_used</code>内省成员报告补助金的累计支出，该文档报告给个个人服务器<a href="#usage-counters" class="auto internal xref">Section 15</a>而不是智能体<a href="#why-no-cumulative" class="auto internal xref">Appendix A.5</a>。 <code>budget_exhausted</code>与<code>balance_exhausted</code>的分离与重新授权和付款之间的界限<a href="#exhaustion-boundaries" class="auto internal xref">Section 13.4</a>相同。 它的预算是“损害上限，而不是付款”——硬上限财产<a href="#overshoot" class="auto internal xref">Section 14.8</a>指出，TPX 声称这是赠款的财产，并且本文件另外有保留地实现，因为智能体的操作在生成之前是不受限制的。<a href="#appendix-B.2-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-3">TPX 以美元计价，为最多六位小数位的十进制 JSON 数字，其中本文档使用声明范围内的整数<a href="#why-integer" class="auto internal xref">Appendix A.1</a>。 TPX 通过 OAuth 为人类驱动的应用程序提供服务； <a href="#inference" class="auto internal xref">Section 18</a>描述了一个提供商的电表为两个信封提供服务的部署。<a href="#appendix-B.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-vrp">
+<section id="appendix-B.3">
+        <h3 id="name-uk-open-banking-variable-re">
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-uk-open-banking-variable-re" class="section-name selfRef">英国开放银行可变定期付款</a>
+        </h3>
+<p id="appendix-B.3-1"><span>[<a href="#OBIE.VRP" class="cite xref">OBIE.VRP</a>]</span><code>ControlParameters</code>是生产中最完整的常备预算型号：<code>MaximumIndividualAmount</code>、<code>MaximumCumulativeAmount</code>、<code>MaximumCumulativeNumberOfPayments</code>和<code>PeriodicLimits[]</code>携带<code>PeriodType</code>和<code>PeriodAlignment</code>。 <code>PeriodAlignment</code> — <code>Consent</code> 与<code>Calendar</code> — 命名使用计数器<a href="#usage-counters" class="auto internal xref">Section 15</a>所做的选择：日历对齐，通过固定 UTC 来回答时区问题。<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-stripe">
+<section id="appendix-B.4">
+        <h3 id="name-stripe-issuing-spending-con">
+<a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-stripe-issuing-spending-con" class="section-name selfRef">Stripe 发行支出控制</a>
+        </h3>
+<p id="appendix-B.4-1"><span>[<a href="#Stripe.Issuing" class="cite xref">Stripe.Issuing</a>]</span><code>spending_controls.spending_limits[]</code>是<code>{amount, interval, categories}</code>，<code>amount</code>是货币最小单位的整数。 <code>interval</code>跨越<code>per_authorization</code>到<code>all_time</code>，这是在单个枚举而不是两个字段中表达单笔交易上限和周期上限的先例；使用计数器<a href="#usage-counters" class="auto internal xref">Section 15</a>直接采用该枚举的基于日期的部分。 Stripe 计算从午夜 UTC 开始的所有基于日期的间隔（根据定义固定 UTC 的先例），并记录支出聚合为最大努力，最多有 30 秒的延迟，这是 <code>as_of</code> 的先例。<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-w3c">
+<section id="appendix-B.5">
+        <h3 id="name-w3c-payment-request-api">
+<a href="#appendix-B.5" class="section-number selfRef">B.5. </a><a href="#name-w3c-payment-request-api" class="section-name selfRef">W3C 支付请求 API</a>
+        </h3>
+<p id="appendix-B.5-1"><span>[<a href="#W3C.PaymentRequest" class="cite xref">W3C.PaymentRequest</a>]</span><code>PaymentCurrencyAmount</code>是<code>{currency, value}</code>加<code>value</code>十进制字符串。它在<code>CartMandate</code>中被谷歌的智能体支付协议<span>[<a href="#AP2" class="cite xref">AP2</a>]</span>重用。 AP2的<code>IntentMandate</code>带有最高价格、到期日和商家许可名单作为用户签名的约束，这是最接近用户授权智能体上限的现有技术。<a href="#appendix-B.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-x402">
+<section id="appendix-B.6">
+        <h3 id="name-x402">
+<a href="#appendix-B.6" class="section-number selfRef">B.6. </a><a href="#name-x402" class="section-name selfRef">x402</a>
+        </h3>
+<p id="appendix-B.6-1"><span>[<a href="#x402" class="cite xref">x402</a>]</span>将<code>maxAmountRequired</code>作为资产原子单元中的字符串，与<code>asset</code>（合约地址）和<code>network</code>并排； v2 将字段重命名为<code>amount</code>，并将<code>network</code>移至 CAIP-2 形式。没有货币字段：资产标识符是单位，指数来自合约。这是使用单位标识符而不是货币字段以及将<code>decimals</code>作为刻度名称的先例。<a href="#appendix-B.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-odrl">
+<section id="appendix-B.7">
+        <h3 id="name-odrl">
+<a href="#appendix-B.7" class="section-number selfRef">B.7. </a><a href="#name-odrl" class="section-name selfRef">ODRL</a>
+        </h3>
+<p id="appendix-B.7-1"><span>[<a href="#ODRL" class="cite xref">ODRL</a>]</span><code>payAmount</code>与<code>unit</code>是字面名为<code>unit</code>的字段持有货币代码的先例。<a href="#appendix-B.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="pa-ratelimit">
+<section id="appendix-B.8">
+        <h3 id="name-ratelimit-header-fields">
+<a href="#appendix-B.8" class="section-number selfRef">B.8. </a><a href="#name-ratelimit-header-fields" class="section-name selfRef">RateLimit 标头字段</a>
+        </h3>
+<p id="appendix-B.8-1"><span>[<a href="#I-D.ietf-httpapi-ratelimit-headers" class="cite xref">I-D.ietf-httpapi-ratelimit-headers</a>]</span>（HTTPAPI WG，标准跟踪，尚未成为 RFC）将<code>RateLimit-Policy</code>定义为<code>q</code>、<code>qu</code>、<code>w</code>和<code>pk</code>，将<code>RateLimit</code>定义为<code>r</code>、<code>t</code>和<code>pk</code>，两者都是 RFC 9651 列表。它建立了一个 IANA RateLimit 配额单位注册表（需要规范），初始条目为<code>request</code>、<code>content-bytes</code>和<code>concurrent-requests</code>，以及三个 RFC 9457 问题类型：<code>quota-exceeded</code>（429）、<code>temporary-reduced-capacity</code>（503）和<code>abnormal-usage-detected</code>（429）。<a href="#appendix-B.8-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.8-2">这里引用了为什么<code>AAuth-Budget</code>单独存在<a href="#why-not-ratelimit" class="auto internal xref">Appendix A.8</a>、预告片规则<a href="#trailer-rules" class="auto internal xref">Section 12.2</a>以及<code>pk</code>作为记录的、客户端可预测的分区键的先例。<a href="#appendix-B.8-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+
+<div id="authors-addresses">
+<section id="appendix-C">
+      <h2 id="name-authors-address">
+<a href="#name-authors-address" class="section-name selfRef">作者联系方式</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
+<div dir="auto" class="left"><span class="org">Hellō</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:dick.hardt@gmail.com" class="email">dick.hardt@gmail.com</a>
+</div>
+</address>
+</section>
+</div>
+
+
+</main>
+<footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <a class="footer-lockup" href="/zh/" aria-label="Speedle Engine 首页"><img src="/img/speedle/Speedle_logo_home_bold.svg?v=4" width="304" height="104" alt="Speedle"><span class="footer-divider" aria-hidden="true"></span><span class="footer-product">Engine</span></a>
+        <p class="footer-tagline">开源授权引擎</p>
+        <nav class="social" aria-label="社区链接">
+          <a href="mailto:contact@speedle.io" aria-label="发送邮件至 contact@speedle.io" title="contact@speedle.io"><img src="/img/speedle/28.%20Mail.svg" width="40" height="40" alt=""></a>
+          <a href="https://groups.google.com/forum/#!forum/speedle-users" aria-label="Google Groups 讨论组" title="Google Groups — speedle-users"><img src="/img/speedle/Google-Groups.svg" width="24" height="24" alt=""></a>
+          <a href="https://github.com/teramoby/speedle-plus" aria-label="GitHub"><img src="/img/speedle/18.%20Github.svg" width="40" height="40" alt=""></a>
+          <a href="https://discord.gg/uaY2xVsbbT" aria-label="Discord"><img src="/img/speedle/Discord.svg" width="64" height="48" alt=""></a>
+        </nav>
+      </div>
+      <nav class="footer-family" aria-label="Speedle 产品"><svg class="sphere-sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-speedle-sphere" viewBox="22 22 114 114"><!-- Source: img/speedle/Speedle_logo_home_bold.svg, sphere group only. Colours changed only (stroke currentColor). No path edits. --><g fill="none" stroke="currentColor" stroke-linejoin="miter" stroke-miterlimit="3" stroke-linecap="butt"><polygon stroke-width="3.6" points="41.83 47.82 30.67 80.15 42.9 112.09 72.8 128.69 106.38 122.19 127.93 95.63 127.36 61.43 104.94 35.6 71.16 30.23"/><g stroke-width="2.4"><polygon points="81.97 43.92 52.19 57.23 44.03 88.8 63.62 114.87 96.22 115.81 117.28 90.9 110.94 58.91"/><polygon points="68.57 60.42 57.6 86.19 78.73 104.59 102.75 90.18 96.47 62.88"/><path d="M41.83 47.82L52.19 57.23 68.57 60.42 81.97 43.92 71.16 30.23 M30.67 80.15L44.03 88.8 42.9 112.09 M52.19 57.23L57.6 86.19 44.03 88.8 78.73 104.59 63.62 114.87 72.8 128.69 M78.73 104.59L96.22 115.81 106.38 122.19 M96.22 115.81L102.75 90.18 117.28 90.9 127.93 95.63 M117.28 90.9L127.36 61.43 110.94 58.91 104.94 35.6 81.97 43.92 M110.94 58.91L96.47 62.88 117.28 90.9"/></g></g></symbol></svg>
+        <ul>
+          <li><a class="footer-card" href="https://engine.speedle.io/zh/" aria-current="page"><svg class="product-sphere product-engine" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle Engine</span><span class="footer-card-description">开源授权引擎</span><svg class="footer-card-check" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="footer-card" href="https://cloud.speedle.io/zh-CN/"><svg class="product-sphere product-cloud" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle Cloud<span class="product-badge">测试版</span></span><span class="footer-card-description">面向开发者的托管授权服务</span></a></li>
+          <li><a class="footer-card" href="https://ai.speedle.io/zh/"><svg class="product-sphere product-ai" aria-hidden="true" focusable="false"><use href="#i-speedle-sphere"/></svg><span class="footer-card-name">Speedle AI</span><span class="footer-card-description">用 AI 做权限，为 AI 管权限</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-bar">
+      <p class="footer-legal"><span>基于 Universal Permissive License v1.0 授权。</span><span class="footer-legal-sep"> · </span><span>版权所有 &copy; 2019–2026 The Speedle Authors。</span></p>
+    </div>
+  </footer>
+</body>
+</html>
