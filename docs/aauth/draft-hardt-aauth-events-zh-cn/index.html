@@ -32,22 +32,22 @@
 <main class="draft-document" id="draft-content">
 <h1 id="title">AAuth 事件</h1>
 
-<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>机器翻译，已抽查技术术语。代码、请求示例和协议字段保留原文。原文的版权和许可见本文版权声明。遇到理解差异时请以 <a href="https://www.ietf.org/archive/id/draft-hardt-aauth-events-00.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">draft-hardt-aauth-events-00</p></aside>
+<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>根据所列英文草案翻译。协议字段、报文和代码示例保留原文。如有疑义，请以 <a href="https://www.ietf.org/archive/id/draft-hardt-aauth-events-00.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">draft-hardt-aauth-events-00</p></aside>
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
-<dt class="label-workgroup">工作组</dt>
+<dt class="label-workgroup">工作组：</dt>
 <dd class="workgroup">TBD</dd>
-<dt class="label-internet-draft">互联网草案</dt>
+<dt class="label-internet-draft">Internet-Draft：</dt>
 <dd class="internet-draft">draft-hardt-aauth-events-00</dd>
-<dt class="label-published">发布日期</dt>
+<dt class="label-published">发布日期：</dt>
 <dd class="published">
 <time datetime="2026-09-28" class="published">2026 年 9 月 28 日</time>
     </dd>
-<dt class="label-intended-status">拟定状态</dt>
-<dd class="intended-status">标准轨</dd>
-<dt class="label-expires">到期日期</dt>
+<dt class="label-intended-status">预期状态：</dt>
+<dd class="intended-status">标准跟踪</dd>
+<dt class="label-expires">过期时间：</dt>
 <dd class="expires"><time datetime="2027-04-01">2027 年 4 月 1 日</time></dd>
-<dt class="label-authors">作者</dt>
+<dt class="label-authors">作者：</dt>
 <dd class="authors">
 <div class="author">
       <div class="author-name">D. Hardt</div>
@@ -59,26 +59,26 @@
 
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">摘要</a></h2>
-<p id="section-abstract-1">本文件定义 AAuth 事件，即基于 AAuth 协议（[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]）运行的智能体订阅和接收事件的机制。本文规定智能体向资源注册回调时使用的订阅令牌、事件触发时由资源投递的事件令牌，以及经智能体提供方（AP）中转的投递路径。借助 AAuth 协议建立的密码学身份，智能体无需开放公共端点即可接收异步通知。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">本文定义 AAuth 事件，这是在 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）下运行的智能体用于订阅和接收事件的机制。本文规定智能体向资源端登记回调所用的订阅令牌、资源端在事件触发时投递的事件令牌，以及由智能体提供方（AP）中转的投递路径。凭借 AAuth 协议建立的密码学身份，智能体无需提供公网端点，也能接收异步通知。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 
 <section class="note" id="section-note.1">
       <h2 id="name-discussion-venues">
-<a href="#name-discussion-venues" class="section-name selfRef">讨论渠道</a>
+<a href="#name-discussion-venues" class="section-name selfRef">讨论场所</a>
       </h2>
-<p id="section-note.1-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-note.1-1" class="pilcrow">¶</a></p>
-<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。该草案的来源和问题跟踪器可以在<a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a>找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-1"><em>注意：本节在作为 RFC 发布之前必须删除。</em><a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。本草案的源代码和问题跟踪器可在 <a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a> 找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 </section>
 
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
         <h2 id="name-status-of-this-memo">
-<a href="#name-status-of-this-memo" class="section-name selfRef">本文状态</a>
+<a href="#name-status-of-this-memo" class="section-name selfRef">本备忘录的状态</a>
         </h2>
-<p id="section-boilerplate.1-1">本互联网草案按 BCP 78 和 BCP 79 的规定提交。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-2">互联网草案是互联网工程任务组（IETF）的工作文件。其他组织也可以互联网草案的形式分发工作文件。现行互联网草案列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-3">互联网草案的最长有效期为六个月，随时可能被更新、替代或废止。互联网草案不宜作为参考资料，引用时应标明它是「进行中的工作」。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-4">本网络草案将于2027年4月1日到期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-1">本 Internet-Draft 依照 BCP 78 和 BCP 79 的规定提交，并完全符合其要求。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">Internet-Drafts 是互联网工程任务组（IETF）的工作文档。请注意，其他组织也可能将工作文档作为 Internet-Drafts 发布。当前 Internet-Drafts 的列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">Internet-Drafts 是有效期最长为六个月的草案文档，并且可以随时被其他文档更新、替换或废止。将 Internet-Drafts 用作参考材料，或除作为“work in progress”之外引用它们，都是不合适的。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">本文 Internet-Draft 将于 2027 年 4 月 1 日过期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -90,7 +90,7 @@
 <p id="section-boilerplate.2-1">
             Copyright (c) 2026 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.2-2">本文件受 BCP 78 和本文件发布之日有效的 <a href="https://trustee.ietf.org/license-info">IETF Trust《IETF 文件相关法律条款》</a>约束。请仔细阅读这些文件，它们说明了您对本文件享有的权利及所受的限制。从本文件中提取的代码组件必须包含《法律条款》第 4.e 节所述的修订版 BSD 许可文本，并依修订版 BSD 许可的规定按无担保方式提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">本文档受 BCP 78 以及 IETF Trust 关于 IETF 文档的法律条款（<a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a>）约束，以本文件发布之日生效的版本为准。请仔细审阅这些文档，因为它们说明了你对本文档的权利和限制。从本文档提取的代码组件必须包含修订版 BSD 许可证文本，如 Trust 法律条款第 4.e 节所述，并按修订版 BSD 许可证中的说明在无担保的情况下提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -104,13 +104,13 @@
             <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">引言</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
-                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-agents-cannot-receive-webho" class="internal xref">智能体无法接收 Webhook</a></p>
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-agents-cannot-receive-webho" class="internal xref">智能体不能接收 Webhook</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
                 <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-the-agent-provider-as-inbox" class="internal xref">智能体提供方作为收件箱</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
-                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-an-open-event-network" class="internal xref">开放的活动网络</a></p>
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-an-open-event-network" class="internal xref">开放事件网络</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.4">
                 <p id="section-toc.1-1.1.2.4.1"><a href="#section-1.4" class="auto internal xref">1.4</a>.  <a href="#name-what-aauth-events-provides" class="internal xref">AAuth 事件提供什么</a></p>
@@ -127,10 +127,10 @@
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology" class="internal xref">术语</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-protocol-overview" class="internal xref">协议概览</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-protocol-overview" class="internal xref">协议概述</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-ap-metadata" class="internal xref">美联社元数据</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-ap-metadata" class="internal xref">智能体提供方（AP）元数据</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
             <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-subscribe-token" class="internal xref">订阅令牌</a></p>
@@ -139,7 +139,7 @@
                 <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-structure" class="internal xref">结构</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-presentation" class="internal xref">介绍</a></p>
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-presentation" class="internal xref">出示</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
                 <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-verification" class="internal xref">验证</a></p>
@@ -150,7 +150,7 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-subscription-registration" class="internal xref">订阅注册</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-subscription-registration" class="internal xref">订阅登记</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
                 <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-public-subscriptions" class="internal xref">公开订阅</a></p>
@@ -161,7 +161,7 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-event-token" class="internal xref">活动令牌</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-event-token" class="internal xref">事件令牌</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
                 <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-structure-2" class="internal xref">结构</a></p>
@@ -169,18 +169,18 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-event-delivery-resource-to-" class="internal xref">事件传递：资源到 AP</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-event-delivery-resource-to-" class="internal xref">事件投递：资源到 AP</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
                 <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-request" class="internal xref">请求</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-ap-validation" class="internal xref">智能体提供方验证</a></p>
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-ap-validation" class="internal xref">AP 验证</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-event-delivery-ap-to-agent" class="internal xref">事件传递：AP 到智能体</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-event-delivery-ap-to-agent" class="internal xref">事件投递：AP 到智能体</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
                 <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-agent-verification" class="internal xref">智能体验证</a></p>
@@ -191,13 +191,13 @@
             <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-event-discovery" class="internal xref">事件发现</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
-                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-r3-vocabulary-identifier" class="internal xref">R3 词汇标识符</a></p>
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-r3-vocabulary-identifier" class="internal xref">R3 词汇表标识符</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
-                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-asyncapi-document" class="internal xref">异步API文档</a></p>
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-asyncapi-document" class="internal xref">AsyncAPI 文档</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
-                <p id="section-toc.1-1.11.2.3.1"><a href="#section-11.3" class="auto internal xref">11.3</a>.  <a href="#name-security-scheme" class="internal xref">安全保障方案</a></p>
+                <p id="section-toc.1-1.11.2.3.1"><a href="#section-11.3" class="auto internal xref">11.3</a>.  <a href="#name-security-scheme" class="internal xref">安全方案</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
                 <p id="section-toc.1-1.11.2.4.1"><a href="#section-11.4" class="auto internal xref">11.4</a>.  <a href="#name-example-asyncapi-document" class="internal xref">AsyncAPI 文档示例</a></p>
@@ -205,28 +205,28 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-security-considerations" class="internal xref">安全考虑</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-security-considerations" class="internal xref">安全注意事项</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
-                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-subscribe-token-scope" class="internal xref">订阅令牌范围</a></p>
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-subscribe-token-scope" class="internal xref">订阅令牌的权限范围</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
                 <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-event-token-forgery" class="internal xref">事件令牌伪造</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
-                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-replay-prevention" class="internal xref">预防重播</a></p>
+                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-replay-prevention" class="internal xref">防止重放</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.4">
-                <p id="section-toc.1-1.12.2.4.1"><a href="#section-12.4" class="auto internal xref">12.4</a>.  <a href="#name-subscribe-token-replay-at-r" class="internal xref">注册时订阅令牌重播</a></p>
+                <p id="section-toc.1-1.12.2.4.1"><a href="#section-12.4" class="auto internal xref">12.4</a>.  <a href="#name-subscribe-token-replay-at-r" class="internal xref">登记时的订阅令牌重放</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.5">
-                <p id="section-toc.1-1.12.2.5.1"><a href="#section-12.5" class="auto internal xref">12.5</a>.  <a href="#name-pre-authorized-subscription" class="internal xref">预授权订阅 URL 安全</a></p>
+                <p id="section-toc.1-1.12.2.5.1"><a href="#section-12.5" class="auto internal xref">12.5</a>.  <a href="#name-pre-authorized-subscription" class="internal xref">预授权订阅 URL 的安全性</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.6">
-                <p id="section-toc.1-1.12.2.6.1"><a href="#section-12.6" class="auto internal xref">12.6</a>.  <a href="#name-ap-as-delivery-intermediary" class="internal xref">AP作为交付中介</a></p>
+                <p id="section-toc.1-1.12.2.6.1"><a href="#section-12.6" class="auto internal xref">12.6</a>.  <a href="#name-ap-as-delivery-intermediary" class="internal xref">作为投递中介的 AP</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.7">
-                <p id="section-toc.1-1.12.2.7.1"><a href="#section-12.7" class="auto internal xref">12.7</a>.  <a href="#name-event-endpoint-egress" class="internal xref">事件端点出口</a></p>
+                <p id="section-toc.1-1.12.2.7.1"><a href="#section-12.7" class="auto internal xref">12.7</a>.  <a href="#name-event-endpoint-egress" class="internal xref">事件端点的出站访问</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.8">
                 <p id="section-toc.1-1.12.2.8.1"><a href="#section-12.8" class="auto internal xref">12.8</a>.  <a href="#name-resource-enumeration" class="internal xref">资源枚举</a></p>
@@ -234,43 +234,43 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-privacy-considerations" class="internal xref">隐私考虑</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-privacy-considerations" class="internal xref">隐私注意事项</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.1">
                 <p id="section-toc.1-1.13.2.1.1"><a href="#section-13.1" class="auto internal xref">13.1</a>.  <a href="#name-agent-identifier-stability" class="internal xref">智能体标识符稳定性</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.2">
-                <p id="section-toc.1-1.13.2.2.1"><a href="#section-13.2" class="auto internal xref">13.2</a>.  <a href="#name-ap-visibility" class="internal xref">美联社能见度</a></p>
+                <p id="section-toc.1-1.13.2.2.1"><a href="#section-13.2" class="auto internal xref">13.2</a>.  <a href="#name-ap-visibility" class="internal xref">AP 可见性</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13.2.3">
-                <p id="section-toc.1-1.13.2.3.1"><a href="#section-13.3" class="auto internal xref">13.3</a>.  <a href="#name-event-content" class="internal xref">活动内容</a></p>
+                <p id="section-toc.1-1.13.2.3.1"><a href="#section-13.3" class="auto internal xref">13.3</a>.  <a href="#name-event-content" class="internal xref">事件内容</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-iana-considerations" class="internal xref">IANA 事项</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-iana-considerations" class="internal xref">IANA 考虑事项</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1">
                 <p id="section-toc.1-1.14.2.1.1"><a href="#section-14.1" class="auto internal xref">14.1</a>.  <a href="#name-media-type-registrations" class="internal xref">媒体类型注册</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1.2.1">
-                    <p id="section-toc.1-1.14.2.1.2.1.1"><a href="#section-14.1.1" class="auto internal xref">14.1.1</a>.  <a href="#name-application-aa-subscribejwt" class="internal xref">应用程序/aa-订阅+jwt</a></p>
+                    <p id="section-toc.1-1.14.2.1.2.1.1"><a href="#section-14.1.1" class="auto internal xref">14.1.1</a>.  <a href="#name-application-aa-subscribejwt" class="internal xref">application/aa-subscribe+jwt</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.1.2.2">
-                    <p id="section-toc.1-1.14.2.1.2.2.1"><a href="#section-14.1.2" class="auto internal xref">14.1.2</a>.  <a href="#name-application-aa-eventjwt" class="internal xref">应用程序/aa-事件+jwt</a></p>
+                    <p id="section-toc.1-1.14.2.1.2.2.1"><a href="#section-14.1.2" class="auto internal xref">14.1.2</a>.  <a href="#name-application-aa-eventjwt" class="internal xref">application/aa-event+jwt</a></p>
 </li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14.2.2">
-                <p id="section-toc.1-1.14.2.2.1"><a href="#section-14.2" class="auto internal xref">14.2</a>.  <a href="#name-jwt-claims-registrations" class="internal xref">智威汤逊声明登记</a></p>
+                <p id="section-toc.1-1.14.2.2.1"><a href="#section-14.2" class="auto internal xref">14.2</a>.  <a href="#name-jwt-claims-registrations" class="internal xref">JWT 声明注册</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-implementation-status" class="internal xref">实现现状</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-implementation-status" class="internal xref">实现状态</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#section-16" class="auto internal xref">16</a>. <a href="#name-document-history" class="internal xref">文档修订历史</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#section-16" class="auto internal xref">16</a>. <a href="#name-document-history" class="internal xref">文档历史</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
             <p id="section-toc.1-1.17.1"><a href="#section-17" class="auto internal xref">17</a>. <a href="#name-acknowledgments" class="internal xref">致谢</a></p>
@@ -290,34 +290,34 @@
             <p id="section-toc.1-1.19.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">设计理由</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.1">
-                <p id="section-toc.1-1.19.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-the-ap-is-the-delivery-" class="internal xref">为什么AP是交付中介</a></p>
+                <p id="section-toc.1-1.19.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-the-ap-is-the-delivery-" class="internal xref">为什么 AP 是投递中介</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.2">
-                <p id="section-toc.1-1.19.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-the-subscribe-token-is-" class="internal xref">为什么订阅令牌是签名密钥 JWT</a></p>
+                <p id="section-toc.1-1.19.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-why-the-subscribe-token-is-" class="internal xref">为什么 订阅令牌 是 Signature-Key JWT</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.3">
-                <p id="section-toc.1-1.19.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-aud-in-the-subscribe-to" class="internal xref">为什么订阅令牌中的<code>aud</code>是资源</a></p>
+                <p id="section-toc.1-1.19.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-why-aud-in-the-subscribe-to" class="internal xref">订阅令牌中的 <code>aud</code> 为什么是资源</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.4">
-                <p id="section-toc.1-1.19.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-exp-is-the-jwt-validity" class="internal xref">为什么<code>exp</code>是JWT有效期，而不是订阅生命周期</a></p>
+                <p id="section-toc.1-1.19.2.4.1"><a href="#appendix-A.4" class="auto internal xref">A.4</a>.  <a href="#name-why-exp-is-the-jwt-validity" class="internal xref"><code>exp</code> 为什么是 JWT 有效期，而不是订阅生命周期</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.5">
-                <p id="section-toc.1-1.19.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-max_uses-is-in-the-subs" class="internal xref">为什么订阅令牌中有<code>max_uses</code></a></p>
+                <p id="section-toc.1-1.19.2.5.1"><a href="#appendix-A.5" class="auto internal xref">A.5</a>.  <a href="#name-why-max_uses-is-in-the-subs" class="internal xref"><code>max_uses</code> 为什么在订阅令牌中</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.6">
-                <p id="section-toc.1-1.19.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-the-event-token-is-the-" class="internal xref">为什么事件令牌是传输层而不是数据层</a></p>
+                <p id="section-toc.1-1.19.2.6.1"><a href="#appendix-A.6" class="auto internal xref">A.6</a>.  <a href="#name-why-the-event-token-is-the-" class="internal xref">事件令牌为什么是传输层，而不是数据层</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.7">
-                <p id="section-toc.1-1.19.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-the-event-token-uses-th" class="internal xref">为什么事件令牌使用 self-jwt 方案</a></p>
+                <p id="section-toc.1-1.19.2.7.1"><a href="#appendix-A.7" class="auto internal xref">A.7</a>.  <a href="#name-why-the-event-token-uses-th" class="internal xref">事件令牌为什么使用 self-jwt 方案</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.8">
-                <p id="section-toc.1-1.19.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-exp-in-the-event-token-" class="internal xref">为什么Event Token中的<code>exp</code>是响应窗口</a></p>
+                <p id="section-toc.1-1.19.2.8.1"><a href="#appendix-A.8" class="auto internal xref">A.8</a>.  <a href="#name-why-exp-in-the-event-token-" class="internal xref">事件令牌中的 <code>exp</code> 为什么是响应窗口</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.9">
-                <p id="section-toc.1-1.19.2.9.1"><a href="#appendix-A.9" class="auto internal xref">A.9</a>.  <a href="#name-why-protected-subscriptions" class="internal xref">为什么受保护的订阅使用预授权 URL</a></p>
+                <p id="section-toc.1-1.19.2.9.1"><a href="#appendix-A.9" class="auto internal xref">A.9</a>.  <a href="#name-why-protected-subscriptions" class="internal xref">受保护的订阅为什么使用预授权 URL</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.10">
-                <p id="section-toc.1-1.19.2.10.1"><a href="#appendix-A.10" class="auto internal xref">A.10</a>. <a href="#name-why-asyncapi-is-the-discove" class="internal xref">为什么 AsyncAPI 是发现词汇</a></p>
+                <p id="section-toc.1-1.19.2.10.1"><a href="#appendix-A.10" class="auto internal xref">A.10</a>. <a href="#name-why-asyncapi-is-the-discove" class="internal xref">为什么 AsyncAPI 是发现词汇表</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19.2.11">
                 <p id="section-toc.1-1.19.2.11.1"><a href="#appendix-A.11" class="auto internal xref">A.11</a>. <a href="#name-comparison-to-existing-patt" class="internal xref">与现有模式的比较</a></p>
@@ -325,7 +325,7 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
-            <p id="section-toc.1-1.20.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-non-normative-ap-to-agent-d" class="internal xref">非规范 AP 到智能体传送示例</a></p>
+            <p id="section-toc.1-1.20.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-non-normative-ap-to-agent-d" class="internal xref">AP 向智能体投递的非规范性示例</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.1">
                 <p id="section-toc.1-1.20.2.1.1"><a href="#appendix-B.1" class="auto internal xref">B.1</a>.  <a href="#name-workload-agents" class="internal xref">工作负载智能体</a></p>
@@ -334,7 +334,7 @@
                 <p id="section-toc.1-1.20.2.2.1"><a href="#appendix-B.2" class="auto internal xref">B.2</a>.  <a href="#name-mobile-agents" class="internal xref">移动智能体</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.3">
-                <p id="section-toc.1-1.20.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-web-agents" class="internal xref">网络智能体</a></p>
+                <p id="section-toc.1-1.20.2.3.1"><a href="#appendix-B.3" class="auto internal xref">B.3</a>.  <a href="#name-web-agents" class="internal xref">Web 智能体</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20.2.4">
                 <p id="section-toc.1-1.20.2.4.1"><a href="#appendix-B.4" class="auto internal xref">B.4</a>.  <a href="#name-self-hosted-agents" class="internal xref">自托管智能体</a></p>
@@ -342,7 +342,7 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.21">
-            <p id="section-toc.1-1.21.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者联系方式</a></p>
+            <p id="section-toc.1-1.21.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者地址</a></p>
 </li>
         </ul>
 </nav>
@@ -357,16 +357,20 @@
 <div id="agents-cannot-receive-webhooks">
 <section id="section-1.1">
         <h3 id="name-agents-cannot-receive-webho">
-<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-agents-cannot-receive-webho" class="section-name selfRef">智能体无法接收 Webhook</a>
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-agents-cannot-receive-webho" class="section-name selfRef">智能体不能接收 Webhook</a>
         </h3>
-<p id="section-1.1-1">智能体通常不是具有可路由端点的服务器。无论是作为工作负载、移动应用程序还是单页应用程序运行，智能体通常都无法接收入站 HTTP 连接。现有的事件传递机制——webhooks、WebSub、回调 URL——都假设接收器始终在线且可访问。对于间歇性运行、在 NAT 后执行或位于不公开入站 HTTP 的平台内的智能体，此假设失败。<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">同时，智能体发起的许多交互本质上是异步的。智能体预订医疗预约并需要知道是否有更早的空位。智能体监控库存并需要了解产品何时可用。智能体提交订单并在发货时需要确认。在每种情况下，智能体都会发起同步请求，资源接受该请求，然后当发生变化时，资源需要返回智能体——可能是几小时或几天后。<a href="#section-1.1-2" class="pilcrow">¶</a></p>
-<p id="section-1.1-3">现有方法均存在不足：<a href="#section-1.1-3" class="pilcrow">¶</a></p>
+<p id="section-1.1-1">智能体通常并不是带有可路由端点的服务器。无论是作为工作负载、移动应用还是单页应用运行，智能体通常都无法接收入站 HTTP 连接。现有的事件投递机制——webhook、WebSub、回调 URL——都假定接收方始终在线且可达。对于间歇运行、位于 NAT 之后，或运行在不暴露入站 HTTP 的平台中的智能体而言，这一假设并不成立。<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">与此同时，智能体发起的许多交互本质上是异步的。智能体预订医疗预约，并需要知道是否有更早的时段空出。智能体监控库存，并需要知道某个产品何时可用。智能体提交订单，并需要在它发货时收到确认。在每种情况下，智能体先发起同步请求，资源接受该请求，然后资源需要在情况变化时——可能是数小时或数天之后——再回头联系智能体。<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-3">现有方法各有不足：<a href="#section-1.1-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-1.1-4.1">Webhook 要求智能体具有公共 URL。智能体没有。<a href="#section-1.1-4.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.1-4.2">民意调查既浪费又不精确。对于像候补名单这样的时间敏感事件，轮询太慢而且成本太高。<a href="#section-1.1-4.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.1-4.3">服务器发送事件/WebSocket 需要持久的出站连接，这与间歇性智能体工作负载冲突。<a href="#section-1.1-4.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.1-4.4">消息队列（SQS、Kafka、RabbitMQ）需要共享基础设施，不是网络标准，并且没有跨信任域的标准化订阅协议。<a href="#section-1.1-4.4" class="pilcrow">¶</a></li>
+<li class="compact" id="section-1.1-4.1"><strong>Webhooks</strong> 要求智能体拥有一个公共 URL。智能体并不具备。<a href="#section-1.1-4.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-4.2"><strong>轮询</strong> 既浪费又不精确。对于候补名单时段这类对时间敏感的事件，轮询太慢，而且成本太高。<a href="#section-1.1-4.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-4.3"><strong>Server-Sent Events / WebSocket</strong> 要求保持一条持久的出站连接，这与间歇性的智能体工作负载相冲突。<a href="#section-1.1-4.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-4.4"><strong>消息队列</strong>（SQS、Kafka、RabbitMQ）要求共享基础设施，不是 Web 标准，也没有跨信任域的标准化订阅协议。<a href="#section-1.1-4.4" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
@@ -375,16 +379,16 @@
         <h3 id="name-the-agent-provider-as-inbox">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-the-agent-provider-as-inbox" class="section-name selfRef">智能体提供方作为收件箱</a>
         </h3>
-<p id="section-1.2-1">AAuth 协议规定每个智能体都有一个智能体提供程序 (AP) — 一个稳定、始终在线的服务器，向智能体颁发智能体令牌。 AP已经是AAuth生态系统中的一流主体：它拥有自己的加密身份，在众所周知的URL上发布元数据，并受到与智能体交互的所有各方的信任。<a href="#section-1.2-1" class="pilcrow">¶</a></p>
-<p id="section-1.2-2">AAuth Events 使用 AP 作为智能体的永久事件收件箱。需要通知智能体的资源不需要直接联系智能体 — 它将事件发布到 AP 的事件端点。 AP 通过 AP 和智能体建立的任何机制将事件传递给智能体。智能体不需要公共 URL。 AP是公共URL。<a href="#section-1.2-2" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">AAuth 协议规定，每个智能体都有一个智能体提供方（AP）——一个稳定、始终在线的服务器，用于向该智能体签发其智能体令牌。AP 在 AAuth 生态中已经是一个一等主体：它拥有自己的加密身份，在一个 well-known URL 上发布元数据，并且受到所有与该智能体交互的各方信任。<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-2">AAuth 事件将 AP 用作智能体的永久事件收件箱。需要通知智能体的资源不必直接联系智能体——它把事件发布到 AP 的事件端点。AP 通过 AP 与智能体已建立的任何机制把事件投递给智能体。智能体不需要公共 URL。AP 就是公共 URL。<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="an-open-event-network">
 <section id="section-1.3">
         <h3 id="name-an-open-event-network">
-<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-an-open-event-network" class="section-name selfRef">开放的活动网络</a>
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-an-open-event-network" class="section-name selfRef">开放事件网络</a>
         </h3>
-<p id="section-1.3-1">AP收件箱和AAuth身份一起形成了一个去中心化的事件网络：没有中央经纪人，各方之间没有预先注册。以前从未见过 AP 的资源可以通过从其众所周知的元数据解析 AP 的事件端点并使用其自己的可发现密钥对交付进行签名来向其交付。这是电子邮件的联合可达性，而不会导致传递失败。 每次交付都以加密方式归属于已识别的资源，AP 仅接受其智能体建立的订阅的事件，并且受保护的通道可以在创建订阅之前要求人员的身份。没有进入门槛：智能体操作员可以运行自己的AP或使用托管的AP，协议没有区别，并且任何具有域和JWKS的资源都可以传递事件。<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<p id="section-1.3-1">AP 收件箱与 AAuth 身份共同构成一个去中心化的事件网络：没有中心代理，也不需要各方之间预先登记。此前从未见过某个 AP 的资源，可以通过从其 well-known 元数据中解析该 AP 的事件端点，并使用其自身可发现的密钥对投递进行签名，从而向该 AP 投递。这相当于电子邮件的联合可达性，但没有其投递失败问题。每次投递在密码学上都可归因于一个已识别的资源，AP 只接受其智能体已建立的订阅对应的事件，而受保护的频道可以在创建订阅之前要求提供个人身份。准入没有门槛：智能体操作员可以运行自己的 AP，也可以使用托管 AP，而协议上没有差异；任何拥有域和 JWKS 的资源都可以投递事件。<a href="#section-1.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="what-aauth-events-provides">
@@ -393,13 +397,20 @@
 <a href="#section-1.4" class="section-number selfRef">1.4. </a><a href="#name-what-aauth-events-provides" class="section-name selfRef">AAuth 事件提供什么</a>
         </h3>
 <ul class="compact">
-<li class="compact" id="section-1.4-1.1">不需要公共端点：AP 代表智能体接收事件。 AP 到智能体的交付取决于平台，超出了本规范的范围。<a href="#section-1.4-1.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.2">加密授权：订阅令牌是 AP 签名的，并将事件传递限制到特定资源。没有共同的秘密。<a href="#section-1.4-1.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.3">通过身份进行交付：每次交付均由已识别的资源签名，并且仅针对有效订阅才被接受。没有欺骗事件，没有共享的 webhook 秘密，没有垃圾邮件。<a href="#section-1.4-1.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.4">去中心化：没有中央经纪人，也没有带外注册。资源通过众所周知的元数据发现AP事件端点，AP可以自托管或可互换外包。<a href="#section-1.4-1.4" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.5">订阅时的智能体身份：资源通过订阅令牌中的 <code>sub</code> 声明，以加密方式知道哪个智能体订阅了。<a href="#section-1.4-1.5" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.6">受保护的公共订阅：公共事件通道仅需要订阅令牌。受保护的通道使用资源在先前的身份验证交互期间发出的预授权订阅 URL。<a href="#section-1.4-1.6" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-1.4-1.7">通过 AsyncAPI 发现事件：资源使用 AsyncAPI (<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>) 作为 AAuth R3 词汇表 (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>) 来描述其事件通道。<a href="#section-1.4-1.7" class="pilcrow">¶</a></li>
+<li class="compact" id="section-1.4-1.1"><strong>不需要公共端点</strong>：AP 代表智能体接收事件。AP 到智能体的投递依赖平台，超出本规范范围。<a href="#section-1.4-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.2"><strong>加密授权</strong>：订阅令牌由 AP 签名，并将事件投递限制为仅允许特定资源进行。无需共享密钥。<a href="#section-1.4-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.3"><strong>通过身份实现可投递性</strong>：每次投递都由一个已识别的资源签名，并且只会针对有效订阅被接受。没有伪造事件，没有共享的 webhook 密钥，也没有垃圾信息。<a href="#section-1.4-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.4"><strong>去中心化</strong>：没有中心中介，也没有带外登记。资源通过 well-known 元数据发现 AP 的事件端点，而 AP 可以自托管，也可以外包，二者可以互换。<a href="#section-1.4-1.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.5"><strong>在订阅时刻识别智能体身份</strong>：资源通过订阅令牌中的 <code>sub</code> 声明，知道到底是哪一个智能体进行了订阅。<a href="#section-1.4-1.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.6"><strong>受保护订阅和公开订阅</strong>：公开事件频道只需要一个订阅令牌。受保护频道使用资源在先前一次经过认证的交互中签发的预授权订阅 URL。<a href="#section-1.4-1.6" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.4-1.7"><strong>通过 AsyncAPI 进行事件发现</strong>：资源使用 AsyncAPI（<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>）作为 AAuth R3 词汇表（<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>）来描述其事件频道。<a href="#section-1.4-1.7" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
@@ -408,7 +419,7 @@
         <h3 id="name-relationship-to-existing-st">
 <a href="#section-1.5" class="section-number selfRef">1.5. </a><a href="#name-relationship-to-existing-st" class="section-name selfRef">与现有标准的关系</a>
         </h3>
-<p id="section-1.5-1">AAuth 事件建立在 AAuth 协议 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) 和 HTTP 签名密钥 (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>) 之上。它提供了 AsyncAPI (<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>) 描述的传输和订阅机制：资源使用 AsyncAPI 来记录其事件通道和有效负载模式，而 AAuth Events 定义智能体如何订阅以及如何传递事件。<a href="#section-1.5-1" class="pilcrow">¶</a></p>
+<p id="section-1.5-1">AAuth 事件建立在 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）和 HTTP 签名密钥（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）之上。它提供 AsyncAPI（<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>）所描述的传输和订阅机制：资源使用 AsyncAPI 来记录其事件频道和载荷模式，而 AAuth 事件定义智能体如何订阅以及事件如何投递。<a href="#section-1.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -428,14 +439,19 @@
       <h2 id="name-terminology">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">术语</a>
       </h2>
-<p id="section-3-1"><span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>中定义的术语在此具有相同的含义。特别是：智能体、智能体提供方（AP）、智能体令牌、用户身份令牌、资源、资源令牌、授权令牌、个人服务器（PS）、访问服务器（AS）和HTTP Sig。<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">本文件另外使用：<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-1">本文沿用 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 对各术语的定义，包括智能体、智能体提供方（AP）、智能体令牌、用户身份令牌、资源端、资源令牌、授权令牌、个人服务器（PS）、访问服务器（AS）以及 HTTP 消息签名（HTTP Sig）。<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">本文件还使用以下术语：<a href="#section-3-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-3-3.1">订阅令牌：AP 向智能体颁发的 JWT，授权特定资源代表智能体将事件传递到 AP。包含事件ID和智能体当前的签名密钥。<a href="#section-3-3.1" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-3.2">事件 ID (eid)：AP 生成的不透明标识符，用于唯一标识 AP 上的订阅。智能体将<code>eid</code>映射到它自己的上下文。 <code>eid</code>是订阅token、AP订阅记录、事件token之间的关联键。<a href="#section-3-3.2" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-3.3">事件令牌：事件触发时由资源发布和签名的 JWT，发送给智能体（<code>aud</code> = 智能体标识符），由其<code>jti</code>标识，并使用<code>self-jwt</code>签名密钥方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）传递到 AP 的事件端点。<a href="#section-3-3.3" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-3.4">事件端点：AP 在其元数据中发布的端点，资源在该端点上传递事件令牌。<a href="#section-3-3.4" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-3.5">订阅票证：资源返回的不透明、短暂的值，以响应经过身份验证的交互，预先授权后续的订阅注册调用。当订阅受保护的频道需要事先经过身份验证的上下文时使用。<a href="#section-3-3.5" class="pilcrow">¶</a></li>
+<li class="compact" id="section-3-3.1"><strong>订阅令牌</strong>：AP 签发给智能体的 JWT，授权特定资源代表智能体向 AP 投递事件。它包含 Event ID 以及智能体当前的签名密钥。<a href="#section-3-3.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-3.2"><strong>事件 ID（eid）</strong>：由 AP 生成的不透明标识符，在 AP 侧唯一标识一个订阅。智能体将 <code>eid</code> 映射到自己的上下文。<code>eid</code> 是订阅令牌、AP 的订阅记录与事件令牌之间的关联键。<a href="#section-3-3.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-3.3"><strong>事件令牌</strong>：事件触发时由资源端签发并签名的 JWT。其受众是智能体（<code>aud</code> 为智能体标识符），令牌以 <code>jti</code> 标识，通过 <code>self-jwt</code> 这一 Signature-Key 方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）投递到 AP 的事件端点。<a href="#section-3-3.3" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-3.4"><strong>事件端点</strong>：AP 在其元数据中公布的端点，资源在此向其投递事件令牌。<a href="#section-3-3.4" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-3.5"><strong>订阅票据</strong>：资源针对一次已通过身份验证的交互返回的不透明、短期有效值，用于预先授权后续的订阅登记调用。当订阅受保护频道需要先前已通过身份验证的上下文时使用。<a href="#section-3-3.5" class="pilcrow">¶</a>
+</li>
       </ul>
 </section>
 </div>
@@ -443,9 +459,9 @@
 <div id="protocol-overview">
 <section id="section-4">
       <h2 id="name-protocol-overview">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-protocol-overview" class="section-name selfRef">协议概览</a>
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-protocol-overview" class="section-name selfRef">协议概述</a>
       </h2>
-<p id="section-4-1">AAuth事件涉及四个阶段：设置、订阅注册、从资源到AP的事件传递、从AP到智能体的事件传递。<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-1">AAuth 事件包含四个阶段：设置、订阅登记、从资源到 AP 的事件投递，以及从 AP 到智能体的事件投递。<a href="#section-4-1" class="pilcrow">¶</a></p>
 <span id="name-aauth-events-protocol-overv"></span><div id="fig-overview">
 <figure id="figure-1">
         <div class="lang-ascii-art sourcecode" id="section-4-2.1">
@@ -483,20 +499,22 @@
 
 </pre>
 </div>
-<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>: <a href="#name-aauth-events-protocol-overv" class="selfRef">AAuth Events Protocol Overview</a></figcaption></figure>
+<figcaption><a href="#figure-1" class="selfRef">Figure 1</a>:
+<a href="#name-aauth-events-protocol-overv" class="selfRef">AAuth Events Protocol Overview</a>
+        </figcaption></figure>
 </div>
 <ol start="1" type="1" class="normal type-1" id="section-4-3">
 <li id="section-4-3.1">
-          <p id="section-4-3.1.1">订阅令牌获取（非规范）：智能体从其 AP 请求订阅令牌。 AP生成<code>eid</code>，创建订阅记录，并发行订阅token。这种交互是 AP 内部的，超出了本规范的范围。示例见<a href="#non-normative-ap-agent" class="auto internal xref">Appendix B</a>。<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.1.1"><strong>订阅令牌获取（非规范性）</strong>：智能体向其 AP 请求一个订阅令牌。AP 生成一个 <code>eid</code>，创建一条订阅记录，并签发订阅令牌。此交互属于 AP 内部交互，不在本规范范围内。示例见 <a href="#non-normative-ap-agent" class="auto internal xref">附录 B</a>。<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-4-3.2">
-          <p id="section-4-3.2.1">订阅注册：智能体在向资源的订阅端点发送签名的 HTTP 请求时，将订阅令牌作为 <code>Signature-Key</code> JWT 提供给资源。资源验证订阅令牌，存储<code>eid</code>和AP的签发方，在交付时从中解析AP的<code>event_endpoint</code>，并注册订阅。<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.2.1"><strong>订阅登记</strong>：智能体将订阅令牌作为对资源的已签名 HTTP 请求中的 <code>Signature-Key</code> JWT 出示给资源的订阅端点。资源验证订阅令牌，存储 <code>eid</code> 以及 AP 的签发方，并在投递时据此解析 AP 的 <code>event_endpoint</code>，然后登记该订阅。<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-4-3.3">
-          <p id="section-4-3.3.1">事件传递——资源到AP：当事件触发时，资源发出事件令牌（由资源签名的JWT）并将其POST到AP的<code>event_endpoint</code>，使用<code>self-jwt</code>方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）将事件令牌呈现为<code>Signature-Key</code>JWT。可选的请求正文携带 AsyncAPI 定义的事件类型有效负载，事件令牌携带其摘要。<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.3.1"><strong>事件投递——资源到 AP</strong>：当事件触发时，资源签发一个事件令牌（由资源签名的 JWT），并将其 POST 到 AP 的 <code>event_endpoint</code>，使用 <code>Signature-Key</code> JWT 以 <code>self-jwt</code> 方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）出示事件令牌。可选的请求正文携带 AsyncAPI 为该事件类型定义的载荷，而事件令牌携带其摘要。<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-4-3.4">
-          <p id="section-4-3.4.1">事件传递 — AP 到智能体（非规范）：AP 验证事件，通过<code>eid</code>查找订阅，并将事件令牌和任何有效负载传递给智能体。此步骤依赖于平台，超出了本规范的范围。示例见<a href="#non-normative-ap-agent" class="auto internal xref">Appendix B</a>。<a href="#section-4-3.4.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.4.1"><strong>事件投递——AP 到智能体（非规范性）</strong>：AP 验证事件，按 <code>eid</code> 查找订阅，并将事件令牌以及任何载荷投递给智能体。此步骤依赖平台，且不在本规范范围内。示例见 <a href="#non-normative-ap-agent" class="auto internal xref">附录 B</a>。<a href="#section-4-3.4.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 </section>
@@ -505,9 +523,9 @@
 <div id="ap-metadata">
 <section id="section-5">
       <h2 id="name-ap-metadata">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-ap-metadata" class="section-name selfRef">美联社元数据</a>
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-ap-metadata" class="section-name selfRef">智能体提供方（AP）元数据</a>
       </h2>
-<p id="section-5-1">如果 AP 必须（MUST）支持 AAuth 事件，则它会在<code>/.well-known/aauth-agent.json</code>其元数据中发布<code>event_endpoint</code>字段。 <code>event_endpoint</code>是 AP 从资源接收事件令牌的 HTTPS URL。<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-1">如果 AP 支持 AAuth 事件，则必须在其位于 <code>/.well-known/aauth-agent.json</code> 的元数据中公布一个 <code>event_endpoint</code> 字段。该 <code>event_endpoint</code> 是 AP 接收来自资源的事件令牌的 HTTPS URL。<a href="#section-5-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5-2">
 <pre>{
   "issuer": "https://ap.example",
@@ -517,7 +535,7 @@
 
 </pre><a href="#section-5-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5-3">AP可以（MAY）随时更新<code>event_endpoint</code>URL。资源从 AP 的元数据解析 AP 的<code>event_endpoint</code>（使用订阅令牌中的<code>iss</code>声明来定位 AP 的知名文档），而不是从订阅令牌缓存它。资源在使用其<code>event_endpoint</code>之前根据（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，元数据文档）验证该文档。在获取 AP 的元数据或发布到其<code>event_endpoint</code>之前，资源会应用出口准入（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>，特定于方案的风险）。<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-3">AP 可以随时更新 <code>event_endpoint</code> URL。资源应当从 AP 的元数据中解析 AP 的 <code>event_endpoint</code>（使用订阅令牌中的 <code>iss</code> 声明来定位 AP 的 `.well-known` 文档），而不是缓存订阅令牌中的该值。资源在使用其 <code>event_endpoint</code> 之前，必须按照（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，元数据文档）验证该文档。资源在获取 AP 的元数据或向其 <code>event_endpoint</code> 发起 POST 之前，必须应用出站访问管控（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>，各方案特有的风险）。<a href="#section-5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -531,32 +549,44 @@
         <h3 id="name-structure">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-structure" class="section-name selfRef">结构</a>
         </h3>
-<p id="section-6.1-1">订阅令牌是具有<code>typ: aa-subscribe+jwt</code>的 JWT，由 AP 发行并签名，具有以下声明：<a href="#section-6.1-1" class="pilcrow">¶</a></p>
-<p id="section-6.1-2">标题：<a href="#section-6.1-2" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">订阅令牌是一个带有 <code>typ: aa-subscribe+jwt</code> 的 JWT，由 AP 签发并签名，包含以下声明：<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-2">报头：<a href="#section-6.1-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1-3.1"><code>alg</code>：根据（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，签名算法）<a href="#section-6.1-3.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-6.1-3.1"><code>alg</code>：按（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，签名算法）确定。<a href="#section-6.1-3.1" class="pilcrow">¶</a>
+</li>
           <li class="compact" id="section-6.1-3.2">
             <code>typ</code>: <code>aa-subscribe+jwt</code><a href="#section-6.1-3.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-6.1-3.3"><code>kid</code>：密钥标识符（AP的签名密钥）<a href="#section-6.1-3.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-6.1-3.3"><code>kid</code>：密钥标识符（AP 的签名密钥）。<a href="#section-6.1-3.3" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-6.1-4">所需有效负载声明：<a href="#section-6.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-4">必需的载荷声明：<a href="#section-6.1-4" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1-5.1"><code>iss</code>：智能体提供方 URL。由资源用来定位AP的元数据和<code>event_endpoint</code>。<a href="#section-6.1-5.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.2"><code>dwk</code>：<code>aauth-agent.json</code> — 关键发现的众所周知的元数据文档名称（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）。<a href="#section-6.1-5.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.3"><code>sub</code>：智能体标识符。订阅智能体的 AAuth 智能体标识符（<code>aauth:local@domain</code>）。<a href="#section-6.1-5.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.4"><code>aud</code>：资源URL。被授权为此订阅传送事件的资源。资源必须（MUST）验证其自身的URL是否与此声明匹配。<a href="#section-6.1-5.4" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.5"><code>cnf</code>：确认声明（<span>[<a href="#RFC7800" class="cite xref">RFC7800</a>]</span>），其中<code>jwk</code>包含智能体的当前公共签名密钥。资源使用此密钥来验证订阅注册请求上的 HTTP 签名。<a href="#section-6.1-5.5" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.6"><code>eid</code>：事件ID。由AP生成的不透明字符串，为AP所独有。智能体将<code>eid</code>映射到它自己的上下文（参见<a href="#agent-context-mapping" class="auto internal xref">Section 6.4</a>）。该资源在为此订阅发行的每个事件令牌中包含<code>eid</code>。<a href="#section-6.1-5.6" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.7"><code>jti</code>：唯一令牌标识符（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，通用 JWT 声明）。<a href="#section-6.1-5.7" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.8"><code>iat</code>：发布时间。<a href="#section-6.1-5.8" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-5.9"><code>exp</code>：过期时间戳。资源必须（MUST）拒绝过去订阅<code>exp</code>的令牌。<a href="#section-6.1-5.9" class="pilcrow">¶</a></li>
+<li class="compact" id="section-6.1-5.1"><code>iss</code>：智能体提供方 URL。资源用它来定位 AP 的元数据和 <code>event_endpoint</code>。<a href="#section-6.1-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.2"><code>dwk</code>：<code>aauth-agent.json</code>——用于密钥发现的 `.well-known` 元数据文档名称（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）。<a href="#section-6.1-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.3"><code>sub</code>：智能体标识符。订阅智能体的 AAuth 智能体标识符（<code>aauth:local@domain</code>）。<a href="#section-6.1-5.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.4"><code>aud</code>：资源 URL。获授权为此订阅投递事件的资源。资源必须验证其自身 URL 与该声明匹配。<a href="#section-6.1-5.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.5"><code>cnf</code>：确认声明（<span>[<a href="#RFC7800" class="cite xref">RFC7800</a>]</span>），其中的 <code>jwk</code> 包含智能体当前的公钥签名密钥。资源使用该密钥验证订阅登记请求上的 HTTP 消息签名。<a href="#section-6.1-5.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.6"><code>eid</code>：事件 ID。由 AP 生成的不透明字符串，在 AP 侧唯一。智能体将 <code>eid</code> 映射到自己的上下文（见 <a href="#agent-context-mapping" class="auto internal xref">第 6.4 节</a>）。资源在其为此订阅签发的每个事件令牌中都包含 <code>eid</code>。<a href="#section-6.1-5.6" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.7"><code>jti</code>：唯一令牌标识符（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，通用 JWT 声明）。<a href="#section-6.1-5.7" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.8"><code>iat</code>：签发时间戳。<a href="#section-6.1-5.8" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-5.9"><code>exp</code>：过期时间戳。资源必须拒绝其中 <code>exp</code> 早于当前时间的订阅令牌。<a href="#section-6.1-5.9" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-6.1-6">可选有效负载声明：<a href="#section-6.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.1-6">可选的载荷声明：<a href="#section-6.1-6" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1-7.1"><code>max_uses</code>：正整数。如果存在，则 AP 不得（MUST NOT）为此<code>eid</code>接受多于此数量的事件令牌。如果缺席，则订阅不受限制。 AP 负责执行； AP 在其<code>202 Accepted</code>响应中告知资源剩余用途（参见<a href="#event-delivery" class="auto internal xref">Section 9</a>）。资源应当（SHOULD）跟踪<code>remaining_uses</code>来管理订阅状态——例如，当订阅耗尽时提示智能体重新订阅。<a href="#section-6.1-7.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-6.1-7.1"><code>max_uses</code>：一个正整数。如果存在，AP 对此 <code>eid</code> 接受的事件令牌数量不得超过此数。如果不存在，则订阅不设上限。强制执行由 AP 负责；AP 在其 <code>202 Accepted</code> 响应中向资源告知剩余可用次数（见 <a href="#event-delivery" class="auto internal xref">第 9 节</a>）。资源应当跟踪 <code>remaining_uses</code> 以管理订阅状态——例如，在订阅用尽时提示智能体重新订阅。<a href="#section-6.1-7.1" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-6.1-8">订阅令牌有效负载示例：<a href="#section-6.1-8" class="pilcrow">¶</a></p>
+<p id="section-6.1-8">示例 订阅令牌 载荷：<a href="#section-6.1-8" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-6.1-9">
 <pre>{
   "iss": "https://ap.example",
@@ -579,9 +609,9 @@
 <div id="presentation">
 <section id="section-6.2">
         <h3 id="name-presentation">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-presentation" class="section-name selfRef">介绍</a>
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-presentation" class="section-name selfRef">出示</a>
         </h3>
-<p id="section-6.2-1">智能体在订阅注册请求中将订阅令牌作为<code>Signature-Key</code>JWT，根据<code>jwt</code>方案：<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2-1">智能体在订阅登记请求中，在 <code>jwt</code> 方案下将订阅令牌作为 <code>Signature-Key</code> JWT 出示：<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-6.2-2">
 <pre>POST /appointments/waitlist HTTP/1.1
 Host: resource.example
@@ -598,7 +628,7 @@ Signature-Key: sig=jwt;
 
 </pre><a href="#section-6.2-2" class="pilcrow">¶</a>
 </div>
-<p id="section-6.2-3">在订阅注册请求中，订阅令牌是 <code>Signature-Key</code> JWT，代替智能体在对资源的其他请求中提供的智能体令牌、用户身份令牌或授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，密钥材料）。订阅令牌中的<code>cnf.jwk</code>提供了资源用于验证 HTTP 签名的密钥。订阅令牌在结构上类似于智能体令牌 - 两者都是带有 <code>cnf.jwk</code> 的 AP 签名 JWT - 以 <code>typ</code> 区分。 <a href="#section-6.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2-3">在订阅登记请求中，订阅令牌 是 <code>Signature-Key</code> JWT，用来替代智能体在其向资源发起的其他请求中出示的 智能体令牌、用户身份令牌 或 授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Keying Material）。订阅令牌 中的 <code>cnf.jwk</code> 提供了资源用来验证 HTTP 签名的密钥。订阅令牌 在结构上与 智能体令牌 类似——二者都是携带 <code>cnf.jwk</code> 的 AP 签名 JWT——其区别在于 <code>typ</code>。<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="verification">
@@ -606,15 +636,19 @@ Signature-Key: sig=jwt;
         <h3 id="name-verification">
 <a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-verification" class="section-name selfRef">验证</a>
         </h3>
-<p id="section-6.3-1">资源必须（MUST）验证订阅令牌如下：<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-1">资源必须按以下方式验证 订阅令牌：<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-6.3-2">
-<li id="section-6.3-2.1">使用<code>typ</code><code>aa-subscribe+jwt</code>和<code>dwk</code><code>aauth-agent.json</code>验证每个令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，通用 JWT 验证）。 <code>exp</code>由验证者自身时钟判断； <code>iat</code>不是有效性检查。<a href="#section-6.3-2.1" class="pilcrow">¶</a></li>
-          <li id="section-6.3-2.2">验证<code>aud</code>与资源自己的URL匹配。<a href="#section-6.3-2.2" class="pilcrow">¶</a></li>
-          <li id="section-6.3-2.3">验证<code>cnf.jwk</code>与用于签署HTTP请求的密钥是否匹配。<a href="#section-6.3-2.3" class="pilcrow">¶</a></li>
-          <li id="section-6.3-2.4">验证<code>eid</code>存在且非空。<a href="#section-6.3-2.4" class="pilcrow">¶</a></li>
+<li id="section-6.3-2.1">按照（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Common JWT Verification）验证该令牌，并检查 <code>typ</code> 为 <code>aa-subscribe+jwt</code>，且 <code>dwk</code> 为 <code>aauth-agent.json</code>。<code>exp</code> 由验证方自己的时钟判断；<code>iat</code> 不是有效性检查。<a href="#section-6.3-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-6.3-2.2">验证 <code>aud</code> 与资源自身的 URL 匹配。<a href="#section-6.3-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-6.3-2.3">验证 <code>cnf.jwk</code> 与用于签署 HTTP 请求的密钥匹配。<a href="#section-6.3-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-6.3-2.4">验证 <code>eid</code> 存在且非空。<a href="#section-6.3-2.4" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-6.3-3">订阅令牌携带在<code>Signature-Key</code>标头中，因此任何这些步骤失败的订阅令牌都是签名失败，用<code>401</code>和<code>Signature-Error</code>回答（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，验证（服务器））。<a href="#section-6.3-3" class="pilcrow">¶</a></p>
-<p id="section-6.3-4">验证后，资源将存储具有足够信息的订阅记录以传送事件 — 至少为<code>{eid, iss}</code>（事件 ID 和 AP 的颁发者 URL）。当事件触发时，资源在交付时使用标准 HTTP 缓存从 <code>{iss}/.well-known/aauth-agent.json</code> 解析 AP 的 <code>event_endpoint</code>。<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-3">订阅令牌 通过 <code>Signature-Key</code> 首部携带，因此，凡在这些步骤中任一步失败的 订阅令牌，都属于签名失败，应以 <code>401</code> 和 <code>Signature-Error</code> 响应（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Verification (Server)）。<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.3-4">验证完成后，资源存储订阅记录时必须包含足以投递事件的信息——至少包括 <code>{eid, iss}</code>（Event ID 和 AP 的签发方 URL）。当事件触发时，资源在投递时解析 AP 的 <code>event_endpoint</code>，其来源是 <code>{iss}/.well-known/aauth-agent.json</code>，并对该位于 `.well-known` 路径的文档使用标准 HTTP 缓存。<a href="#section-6.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="agent-context-mapping">
@@ -622,7 +656,7 @@ Signature-Key: sig=jwt;
         <h3 id="name-agent-context-mapping">
 <a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-agent-context-mapping" class="section-name selfRef">智能体上下文映射</a>
         </h3>
-<p id="section-6.4-1"><code>eid</code>是智能体的关联键。智能体维护着<code>eid</code>值到内部上下文的本地映射——例如，“eid<code>evt_8f3k2n9p</code>对应于史密斯博士的预约候补名单，在智能体的当前任务下打开”。这个映射是智能体自己关心的，本规范没有定义。<a href="#section-6.4-1" class="pilcrow">¶</a></p>
+<p id="section-6.4-1"><code>eid</code> 是智能体的关联键。智能体维护一个将 <code>eid</code> 值映射到内部上下文的本地映射——例如，“eid <code>evt_8f3k2n9p</code> 对应 Smith 医生的预约候补名单，该名单是在智能体当前任务下建立的”。该映射属于智能体自身的事项，本规范不予定义。<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -631,14 +665,14 @@ Signature-Key: sig=jwt;
 <div id="subscription-registration">
 <section id="section-7">
       <h2 id="name-subscription-registration">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-subscription-registration" class="section-name selfRef">订阅注册</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-subscription-registration" class="section-name selfRef">订阅登记</a>
       </h2>
 <div id="public-subscriptions">
 <section id="section-7.1">
         <h3 id="name-public-subscriptions">
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-public-subscriptions" class="section-name selfRef">公开订阅</a>
         </h3>
-<p id="section-7.1-1">对于不需要事先授权的事件通道，智能体会在签名的 POST 上向资源的订阅端点提供订阅令牌（作为 <code>Signature-Key</code> JWT）。不需要额外的凭证。资源根据<a href="#subscribe-token" class="auto internal xref">Section 6</a>验证订阅令牌并注册订阅。<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-1">对于无需事先授权的事件频道，智能体会在发往资源订阅端点的已签名 POST 上出示 订阅令牌（作为 <code>Signature-Key</code> JWT）。此时不需要额外凭据。资源按照 <a href="#subscribe-token" class="auto internal xref">第 6 节</a> 验证 订阅令牌，并登记该订阅。<a href="#section-7.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="protected-subscriptions">
@@ -646,17 +680,22 @@ Signature-Key: sig=jwt;
         <h3 id="name-protected-subscriptions">
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-protected-subscriptions" class="section-name selfRef">受保护的订阅</a>
         </h3>
-<p id="section-7.2-1">某些事件通道要求智能体在注册订阅之前获得授权 - 例如，订阅特定患者预约的事件或与特定帐户关联的事件。在这些情况下，资源不接受任意智能体的订阅注册；只有在之前的交互中已经获得授权的智能体才可以注册。<a href="#section-7.2-1" class="pilcrow">¶</a></p>
-<p id="section-7.2-2">本规范定义了受保护订阅的预授权订阅 URL 模式：<a href="#section-7.2-2" class="pilcrow">¶</a></p>
+<p id="section-7.2-1">某些事件频道要求智能体在登记订阅之前先获得授权——例如，订阅某位特定患者预约的事件，或与某个特定账户相关的事件。在这些情况下，资源不接受任意智能体的订阅登记；只有已经在先前交互中获得授权的智能体才可以登记。<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-2">本规范为受保护的订阅定义了一个 <strong>预先授权的订阅 URL</strong> 模式：<a href="#section-7.2-2" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-7.2-3">
-<li id="section-7.2-3.1">智能体向资源发出经过身份验证的请求，并提供用户身份令牌或授权令牌，因为受保护的订阅与人员绑定。<a href="#section-7.2-3.1" class="pilcrow">¶</a></li>
-          <li id="section-7.2-3.2">如果对事件的订阅可用于此交互建立的上下文，则该资源会返回订阅票证 URL — 一个 HTTPS URL，它对注册订阅的短期、一次性授权进行编码。票证 URL 是不透明的，仅对步骤 1 中建立的特定上下文（密钥、操作和资源状态）有效。<a href="#section-7.2-3.2" class="pilcrow">¶</a></li>
-          <li id="section-7.2-3.3">智能体从其AP获取订阅令牌。<a href="#section-7.2-3.3" class="pilcrow">¶</a></li>
-          <li id="section-7.2-3.4">智能体在签名的 POST 上向订阅票证 URL 提供订阅令牌（作为 <code>Signature-Key</code>JWT）。此步骤不需要用户身份令牌或授权令牌；授权嵌入在 URL 中。请求主体可以（MAY）包括由资源的AsyncAPI通道模式定义的附加参数。<a href="#section-7.2-3.4" class="pilcrow">¶</a></li>
-          <li id="section-7.2-3.5">资源验证订阅令牌，验证 URL 中的票证对于调用密钥有效（订阅令牌<code>cnf.jwk</code>的 JWK 指纹等于发出票证时记录的指纹，请参阅<a href="#pre-authorized-subscription-url-security" class="auto internal xref">Section 12.5</a>）并且之前未使用过，并注册订阅。<a href="#section-7.2-3.5" class="pilcrow">¶</a></li>
+<li id="section-7.2-3.1">智能体向资源发起带认证的请求，出示 用户身份令牌 或 授权令牌，因为受保护的订阅与某个个人绑定。<a href="#section-7.2-3.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-7.2-3.2">如果该交互所建立的上下文支持订阅事件，资源就返回一个 <strong>订阅票据 URL</strong>——一个 HTTPS URL，其中编码了可用于登记订阅的短期、一次性使用授权。该票据 URL 是不透明的，并且仅对步骤 1 所建立的特定上下文（密钥、操作和资源状态）有效。<a href="#section-7.2-3.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-7.2-3.3">智能体向自己的 AP 获取订阅令牌。<a href="#section-7.2-3.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-7.2-3.4">智能体向订阅票据 URL 发送带签名的 POST 请求，同时出示订阅令牌，将其作为 <code>Signature-Key</code> JWT 携带。此步骤不需要用户身份令牌或授权令牌，URL 中已包含相应授权。请求正文可以包含资源端的 AsyncAPI 频道模式所定义的附加参数。<a href="#section-7.2-3.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-7.2-3.5">资源端验证订阅令牌，确认 URL 中的票据对调用所用密钥有效，且从未用过，然后登记订阅。具体而言，订阅令牌 <code>cnf.jwk</code> 中密钥的 JWK 指纹必须与签发票据时记录的指纹一致（见<a href="#pre-authorized-subscription-url-security" class="auto internal xref">第 12.5 节</a>）。<a href="#section-7.2-3.5" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-7.2-4">订阅票证 URL 是受资源控制的：资源发布它，定义它的范围和到期时间，并强制执行它的一次性约束。本规范未定义除上述模式之外的票证。<a href="#section-7.2-4" class="pilcrow">¶</a></p>
-<p id="section-7.2-5">步骤 2 的响应示例：<a href="#section-7.2-5" class="pilcrow">¶</a></p>
+<p id="section-7.2-4">订阅票据 URL 由资源控制：资源签发它，定义其范围和过期时间，并强制其一次性使用约束。除上述模式外，本规范不对该票据作进一步定义。<a href="#section-7.2-4" class="pilcrow">¶</a></p>
+<p id="section-7.2-5">步骤 2 的示例响应：<a href="#section-7.2-5" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-7.2-6">
 <pre>{
   "status": "unavailable",
@@ -670,7 +709,7 @@ Signature-Key: sig=jwt;
 
 </pre><a href="#section-7.2-6" class="pilcrow">¶</a>
 </div>
-<p id="section-7.2-7">步骤 4 中的订阅注册示例：<a href="#section-7.2-7" class="pilcrow">¶</a></p>
+<p id="section-7.2-7">步骤 4 的示例订阅登记：<a href="#section-7.2-7" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-7.2-8">
 <pre>POST /waitlist/st_9k2m_abc123 HTTP/1.1
 Host: resource.example
@@ -687,8 +726,8 @@ Signature-Key: sig=jwt;
 
 </pre><a href="#section-7.2-8" class="pilcrow">¶</a>
 </div>
-<p id="section-7.2-9">HTTP 签名覆盖请求路径（包括票证），以加密方式将订阅令牌的身份绑定到该特定票证 URL。<a href="#section-7.2-9" class="pilcrow">¶</a></p>
-<p id="section-7.2-10">资源应当（SHOULD）将订阅票证 URL 包含在 AsyncAPI 通道参数（<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>）中，以便通过其 AsyncAPI 文档发现资源的事件功能的智能体知道从先前的 API 响应中获取 URL。<a href="#section-7.2-10" class="pilcrow">¶</a></p>
+<p id="section-7.2-9">HTTP 签名覆盖请求路径（包括票据），从而以密码学方式将订阅令牌所标识的身份绑定到这一特定的票据 URL。<a href="#section-7.2-9" class="pilcrow">¶</a></p>
+<p id="section-7.2-10">资源应当在 AsyncAPI 频道参数（<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>）中包含订阅票据 URL，这样，那些通过其 AsyncAPI 文档发现该资源事件能力的智能体就会知道，需要从先前的 API 响应中获取该 URL。<a href="#section-7.2-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -697,39 +736,49 @@ Signature-Key: sig=jwt;
 <div id="event-token">
 <section id="section-8">
       <h2 id="name-event-token">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-event-token" class="section-name selfRef">活动令牌</a>
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-event-token" class="section-name selfRef">事件令牌</a>
       </h2>
 <div id="structure-1">
 <section id="section-8.1">
         <h3 id="name-structure-2">
 <a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-structure-2" class="section-name selfRef">结构</a>
         </h3>
-<p id="section-8.1-1">当事件触发时，资源会发出事件令牌：由资源签名的 JWT，具有以下声明：<a href="#section-8.1-1" class="pilcrow">¶</a></p>
-<p id="section-8.1-2">标题：<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-1">当事件触发时，资源签发一个事件令牌：一个由资源签名、并包含以下声明的 JWT：<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">首部：<a href="#section-8.1-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-8.1-3.1"><code>alg</code>：根据（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，签名算法）<a href="#section-8.1-3.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-8.1-3.1"><code>alg</code>：按照（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Signature Algorithms）<a href="#section-8.1-3.1" class="pilcrow">¶</a>
+</li>
           <li class="compact" id="section-8.1-3.2">
             <code>typ</code>: <code>aa-event+jwt</code><a href="#section-8.1-3.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-8.1-3.3"><code>kid</code>：密钥标识符（资源的签名密钥）<a href="#section-8.1-3.3" class="pilcrow">¶</a></li>
+          <li class="compact" id="section-8.1-3.3"><code>kid</code>：密钥标识符（资源的签名密钥）<a href="#section-8.1-3.3" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-8.1-4">所需有效负载声明：<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+<p id="section-8.1-4">必需的载荷声明：<a href="#section-8.1-4" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-8.1-5.1"><code>iss</code>：资源网址。<a href="#section-8.1-5.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.2"><code>dwk</code>：<code>aauth-resource.json</code> — 关键发现的众所周知的元数据文档名称（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）。传递事件的资源进行签名调用，因此其资源元数据携带<code>jwks_uri</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源元数据）。<a href="#section-8.1-5.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.3"><code>aud</code>：智能体标识符（<code>aauth:local@domain</code>）。智能体必须（MUST）验证这与它自己的标识符匹配。智能体标识符进行精确比较并区分大小写（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，智能体标识符）。<a href="#section-8.1-5.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.4"><code>eid</code>：事件ID。 必须（MUST）与此订阅的订阅令牌中的<code>eid</code>匹配。 AP通过<code>eid</code>查找订阅记录并路由至坐席。智能体使用<code>eid</code>来查找其本地上下文映射。<a href="#section-8.1-5.4" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.5"><code>jti</code>：该事件令牌的唯一标识符。 <code>(iss, jti)</code>标识一个事件；它是 AP 和智能体处的重复数据删除密钥。 <code>eid</code>无法提供服务，因为订阅上的每个事件都带有相同的<code>eid</code>。<a href="#section-8.1-5.5" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.6"><code>iat</code>：发布时间。<a href="#section-8.1-5.6" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-8.1-5.7"><code>exp</code>：过期时间戳。智能体不得（MUST NOT）对过去具有<code>exp</code>的事件令牌进行操作。 <code>exp</code>的含义是特定于事件的——对于时间敏感的事件，它编码了智能体必须采取行动的最后期限。<a href="#section-8.1-5.7" class="pilcrow">¶</a></li>
+<li class="compact" id="section-8.1-5.1"><code>iss</code>：资源 URL。<a href="#section-8.1-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.2"><code>dwk</code>：<code>aauth-resource.json</code>——用于密钥发现的位于 `.well-known` 路径的元数据文档名称（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）。提供事件投递的资源会进行已签名调用，因此其资源元数据包含 <code>jwks_uri</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Resource Metadata）。<a href="#section-8.1-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.3"><code>aud</code>：智能体标识符（<code>aauth:local@domain</code>）。智能体必须验证这与其自身标识符一致。智能体标识符按精确匹配并区分大小写进行比较（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Agent Identifiers）。<a href="#section-8.1-5.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.4"><code>eid</code>：Event ID。必须与此订阅的 订阅令牌 中的 <code>eid</code> 匹配。AP 使用 <code>eid</code> 查找订阅记录并将事件路由给智能体。智能体使用 <code>eid</code> 查找其本地上下文映射。<a href="#section-8.1-5.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.5"><code>jti</code>：该事件令牌的唯一标识符。<code>(iss, jti)</code> 标识一个事件；它是 AP 和智能体侧的去重键。<code>eid</code> 不能作为该用途，因为订阅中的每个事件都携带相同的 <code>eid</code>。<a href="#section-8.1-5.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.6"><code>iat</code>：签发时间戳。<a href="#section-8.1-5.6" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.1-5.7"><code>exp</code>：过期时间戳。智能体不得对 <code>exp</code> 已过期的事件令牌采取行动。<code>exp</code> 的含义因事件而异——对于对时间敏感的事件，它编码的是智能体必须采取行动的截止时间。<a href="#section-8.1-5.7" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-8.1-6">可选有效负载声明：<a href="#section-8.1-6" class="pilcrow">¶</a></p>
+<p id="section-8.1-6">可选载荷声明：<a href="#section-8.1-6" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-8.1-7.1"><code>body_s256</code>：资源随此事件令牌发送的请求正文字节的 base64url 编码的 SHA-256 哈希（不带填充）。 必需（REQUIRED）当交付时携带尸体，当交付时没有携带尸体时。智能体从 AP 接收正文，无法验证资源的 HTTP 签名，因此此声明可以让它端到端地验证有效负载。<a href="#section-8.1-7.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-8.1-7.1"><code>body_s256</code>：资源随此事件令牌发送的请求正文字节的 SHA-256 哈希值，经 base64url 编码且不带填充。若投递携带正文，则此项为必填；若不携带正文，则此项不得出现。智能体从 AP 接收正文，无法验证资源的 HTTP 签名，因此此声明使其能够端到端验证载荷。<a href="#section-8.1-7.1" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-8.1-8">事件令牌不得（MUST NOT）包含<code>cnf</code>声明。事件令牌是根据<code>self-jwt</code>签名密钥方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）自行颁发的 JWT：资源既是 JWT 颁发者又是 HTTP 请求签名者，资源 JWKS 中的<code>kid</code>标识的密钥验证 JWT 和 HTTP 消息签名。<a href="#section-8.1-8" class="pilcrow">¶</a></p>
-<p id="section-8.1-9">事件令牌是传输和安全层。它不携带特定于事件的数据。特定于事件的内容作为 POST 正文与事件令牌一起传递（参见 <a href="#event-delivery" class="auto internal xref">Section 9</a>），并且 <code>body_s256</code> 将令牌绑定到该正文。<a href="#section-8.1-9" class="pilcrow">¶</a></p>
-<p id="section-8.1-10">事件令牌负载示例：<a href="#section-8.1-10" class="pilcrow">¶</a></p>
+<p id="section-8.1-8">事件令牌不得包含 <code>cnf</code> 声明。事件令牌是按 <code>self-jwt</code> 方案 (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>) 的自签发 JWT：资源既是 JWT 签发方，也是 HTTP 请求签名方，而资源的 JWKS 中由 <code>kid</code> 标识的密钥同时用于验证 JWT 和 HTTP 消息签名。<a href="#section-8.1-8" class="pilcrow">¶</a></p>
+<p id="section-8.1-9">事件令牌承担传输和安全层的作用。它不携带任何事件特定数据。事件特定内容作为与事件令牌一同发送的 POST 正文进行传递（见 <a href="#event-delivery" class="auto internal xref">第 9 节</a>），而 <code>body_s256</code> 将令牌与该正文绑定。<a href="#section-8.1-9" class="pilcrow">¶</a></p>
+<p id="section-8.1-10">事件令牌载荷示例：<a href="#section-8.1-10" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-8.1-11">
 <pre>{
   "iss": "https://resource.example",
@@ -752,14 +801,14 @@ Signature-Key: sig=jwt;
 <div id="event-delivery">
 <section id="section-9">
       <h2 id="name-event-delivery-resource-to-">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-event-delivery-resource-to-" class="section-name selfRef">事件传递：资源到 AP</a>
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-event-delivery-resource-to-" class="section-name selfRef">事件投递：资源到 AP</a>
       </h2>
 <div id="request">
 <section id="section-9.1">
         <h3 id="name-request">
 <a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-request" class="section-name selfRef">请求</a>
         </h3>
-<p id="section-9.1-1">当活动订阅的事件触发时，资源发布到 AP 的<code>event_endpoint</code>，使用<code>self-jwt</code>方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）将事件令牌呈现为<code>Signature-Key</code>JWT。 POST 正文是 AsyncAPI 为事件类型定义的有效负载（可选（OPTIONAL） — 如果事件不携带有效负载则省略）：<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-1">当某个活动订阅触发事件时，资源向 AP 的 <code>event_endpoint</code> 发起 POST，使用 <code>self-jwt</code> 方案 (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>) 将事件令牌作为 <code>Signature-Key</code> JWT 出示。POST 正文是该事件类型由 AsyncAPI 定义的载荷（可选——若事件不携带载荷则省略）：<a href="#section-9.1-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-9.1-2">
 <pre>POST /events HTTP/1.1
 Host: ap.example
@@ -779,28 +828,36 @@ Signature-Key: sig=self-jwt;
 
 </pre><a href="#section-9.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-9.1-3"><code>Signature-Key</code>中的事件令牌提供资源的身份（<code>iss</code>）、路由和授权声明（<code>eid</code>、<code>aud</code>、<code>exp</code>）、事件的身份（<code>jti</code>）以及主体的摘要（<code>body_s256</code>）。与智能体令牌和订阅令牌（使用<code>jwt</code>方案和<code>cnf.jwk</code>）不同，事件令牌使用<code>self-jwt</code>方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）：资源既是 JWT 颁发者又是 HTTP 请求签名者，因此不需要<code>cnf.jwk</code>。 该资源具有可从<code>{iss}/.well-known/{dwk}</code>发现的稳定的JWKS，并且AP使用相同的密钥（由JWT标头中的<code>kid</code>标识）来验证JWT签名和HTTP签名。请求正文结构由事件类型的资源 AsyncAPI 消息模式定义（参见<a href="#event-discovery" class="auto internal xref">Section 11</a>）。 AP 将事件令牌和有效负载主体转发给智能体。<a href="#section-9.1-3" class="pilcrow">¶</a></p>
-<p id="section-9.1-4">签名涵盖了（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，涵盖的组件）的基本组件。当请求携带正文时，必须（MUST）还覆盖<code>content-digest</code>和<code>content-type</code>，就像对撤销端点的请求一样：事件端点由本文档定义，而不是由 AP 自己的 API 定义，正文是 AP 转发给智能体的内容。<a href="#section-9.1-4" class="pilcrow">¶</a></p>
-<p id="section-9.1-5">该资源在交付时使用 AP 众所周知文档的标准 HTTP 缓存从 <code>{iss}/.well-known/aauth-agent.json</code> 解析 AP 的 <code>event_endpoint</code>，其中 <code>iss</code> 是订阅令牌。<a href="#section-9.1-5" class="pilcrow">¶</a></p>
+<p id="section-9.1-3"><code>Signature-Key</code> 中的事件令牌提供资源的标识 (<code>iss</code>)、路由与授权声明 (<code>eid</code>, <code>aud</code>, <code>exp</code>)、事件的标识 (<code>jti</code>) 以及正文摘要 (<code>body_s256</code>)。不同于使用带有 <code>cnf.jwk</code> 的 <code>jwt</code> 方案的智能体令牌和订阅令牌，事件令牌使用 <code>self-jwt</code> 方案 (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>)：资源既是 JWT 签发方，也是 HTTP 请求签名方，因此不需要 <code>cnf.jwk</code>。资源具有可从 <code>{iss}/.well-known/{dwk}</code> 发现的稳定 JWKS，AP 使用同一把密钥（在 JWT 头部中由 <code>kid</code> 标识）来验证 JWT 签名和 HTTP 签名。请求正文结构由资源针对该事件类型的 AsyncAPI 消息模式定义（见 <a href="#event-discovery" class="auto internal xref">第 11 节</a>）。AP 会将事件令牌和载荷正文一并转发给智能体。<a href="#section-9.1-3" class="pilcrow">¶</a></p>
+<p id="section-9.1-4">签名覆盖 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>（受签名覆盖的组件）中的基础组件。若请求携带正文，则它还必须覆盖 <code>content-digest</code> 和 <code>content-type</code>，就像对撤销端点的请求那样：事件端点由本文档而不是 AP 自己的 API 定义，而正文就是 AP 转发给智能体的内容。<a href="#section-9.1-4" class="pilcrow">¶</a></p>
+<p id="section-9.1-5">资源在投递时，从 <code>{iss}/.well-known/aauth-agent.json</code> 解析 AP 的 <code>event_endpoint</code>，其中 <code>iss</code> 是订阅令牌的签发方，并对 AP 的位于 `.well-known` 路径的文档使用标准 HTTP 缓存。<a href="#section-9.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ap-validation">
 <section id="section-9.2">
         <h3 id="name-ap-validation">
-<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-ap-validation" class="section-name selfRef">智能体提供方验证</a>
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-ap-validation" class="section-name selfRef">AP 验证</a>
         </h3>
-<p id="section-9.2-1">AP必须（MUST）验证事件传送请求如下：<a href="#section-9.2-1" class="pilcrow">¶</a></p>
+<p id="section-9.2-1">AP 必须按如下方式验证事件投递请求：<a href="#section-9.2-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-9.2-2">
-<li id="section-9.2-2.1">从<code>Signature-Key</code>标头中提取事件令牌 JWT（<code>self-jwt</code>方案）。根据（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，通用 JWT 验证）、<code>typ</code><code>aa-event+jwt</code>和<code>dwk</code><code>aauth-resource.json</code>进行验证。根据<code>self-jwt</code>方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）验证<code>cnf</code>不存在。<a href="#section-9.2-2.1" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.2">美联社可以（MAY）对<code>(iss, jti)</code>进行重复数据删除，并丢弃已记录的投递。<a href="#section-9.2-2.2" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.3">根据<code>self-jwt</code>方案，使用相同的密钥（与<code>kid</code>匹配）验证HTTP签名：JWT签名密钥和HTTP签名密钥是相同的密钥，可以从资源的众所周知的文档中发现。<a href="#section-9.2-2.3" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.4">如果请求携带主体，则验证<code>body_s256</code>存在并且等于主体字节的SHA-256散列。如果没有携带，则验证<code>body_s256</code>不存在。不匹配是令牌验证失败，用<code>Signature-Error: error=invalid_jwt</code>回答<code>401</code>。<a href="#section-9.2-2.4" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.5">按<code>eid</code>查询订阅记录。若此<code>eid</code>不存在有效订阅，则返回<code>404</code>。<a href="#section-9.2-2.5" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.6">验证<code>iss</code>与订阅时记录的资源匹配（此<code>eid</code>的订阅令牌的<code>aud</code>）。<a href="#section-9.2-2.6" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.7">如果在订阅令牌中设置了<code>max_uses</code>，请验证是否超出了使用次数。以原子方式增加使用计数。若达到使用限额，AP可以（MAY）发货后将认购标记为完成。<a href="#section-9.2-2.7" class="pilcrow">¶</a></li>
-          <li id="section-9.2-2.8">验证事件令牌<code>aud</code>与订阅记录中的智能体标识符匹配。不匹配是令牌验证失败，用<code>Signature-Error: error=invalid_jwt</code>回答<code>401</code>。<a href="#section-9.2-2.8" class="pilcrow">¶</a></li>
+<li id="section-9.2-2.1">从 <code>Signature-Key</code> 首部提取事件令牌 JWT，此时使用 <code>self-jwt</code> 方案。按 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“通用 JWT 验证”一节验证该令牌，其中 <code>typ</code> 为 <code>aa-event+jwt</code>，<code>dwk</code> 为 <code>aauth-resource.json</code>。根据 <code>self-jwt</code> 方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）验证 <code>cnf</code> 不存在。<a href="#section-9.2-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.2">AP 可以用 <code>(iss, jti)</code> 去重，丢弃已记录的重复投递。<a href="#section-9.2-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.3">按照 <code>self-jwt</code> 方案，用 <code>kid</code> 匹配到的同一把密钥验证 HTTP 签名。用于 JWT 签名和 HTTP 签名的是同一把密钥，可通过资源端位于 `.well-known` 路径下的文档发现。<a href="#section-9.2-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.4">如果请求携带正文，则验证 <code>body_s256</code> 存在且等于正文字节的 SHA-256 哈希值；如果不携带正文，则验证 <code>body_s256</code> 不存在。不匹配即为令牌验证失败，返回 <code>401</code> 并带上 <code>Signature-Error: error=invalid_jwt</code>。<a href="#section-9.2-2.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.5">按 <code>eid</code> 查找订阅记录。如果对此 <code>eid</code> 不存在活动订阅，则返回 <code>404</code>。<a href="#section-9.2-2.5" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.6">验证 <code>iss</code> 与订阅时记录的资源相匹配（即此 <code>eid</code> 的订阅令牌的 <code>aud</code>）。<a href="#section-9.2-2.6" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.7">如果订阅令牌中设置了 <code>max_uses</code>，则验证使用次数未被用尽。将使用次数原子性地加一。如果达到使用上限，AP 可以在投递后将该订阅标记为完成。<a href="#section-9.2-2.7" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.2-2.8">验证事件令牌中的 <code>aud</code> 与订阅记录中的智能体标识相匹配。不匹配即为令牌验证失败，返回 <code>401</code> 并带上 <code>Signature-Error: error=invalid_jwt</code>。<a href="#section-9.2-2.8" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-9.2-3">如果所有检查均通过，AP 返回<code>202 Accepted</code>并继续交付给智能体。事件发生前的美联社不得（MUST NOT）返回<code>202</code>已被持久记录以供传送。如果在订阅令牌中设置了<code>max_uses</code>，则 AP 必须（MUST） 包含一个 JSON 响应正文，其中包含 <code>remaining_uses</code> 字段，指示 AP 为此将接受多少个事件令牌<code>eid</code>：<a href="#section-9.2-3" class="pilcrow">¶</a></p>
+<p id="section-9.2-3">全部检查通过后，AP 返回 <code>202 Accepted</code>，并着手向智能体投递。在为投递而持久化记录该事件之前，AP 不得返回 <code>202</code>。如果订阅令牌设置了 <code>max_uses</code>，AP 的 JSON 响应正文必须包含 <code>remaining_uses</code> 字段，表明 AP 针对这个 <code>eid</code> 还会接受多少个事件令牌：<a href="#section-9.2-3" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-9.2-4">
 <pre>HTTP/1.1 202 Accepted
 Content-Type: application/json
@@ -811,10 +868,10 @@ Content-Type: application/json
 
 </pre><a href="#section-9.2-4" class="pilcrow">¶</a>
 </div>
-<p id="section-9.2-5">当<code>remaining_uses</code>为<code>0</code>时，认购已完。资源应当（SHOULD）清理其订阅记录，并可以（MAY）提示智能体在下次交互时重新订阅。当未设置<code>max_uses</code>时，AP返回没有主体（或空JSON对象）的<code>202 Accepted</code>。<a href="#section-9.2-5" class="pilcrow">¶</a></p>
-<p id="section-9.2-6">对于格式错误的请求，AP 返回 <code>400</code>，如果事件令牌或 HTTP 签名在步骤 1、3、4 或 8 中失败，则返回 <code>401</code> 和 <code>Signature-Error</code>，包括过期的事件令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，验证（服务器）），如果资源与订阅的授权资源不匹配，则返回 <code>403</code>，如果 <code>eid</code> 未知，则订阅已过期，或者 <code>max_uses</code> 已过期，则返回 <code>404</code>。超出。<a href="#section-9.2-6" class="pilcrow">¶</a></p>
-<p id="section-9.2-7">最后三个是资源方面的一个条件：AP 没有可以接受此事件的订阅，答案是清理并重新订阅。 <code>410 Gone</code>会说更多——这里有一个订阅，并且已经完成了——但是 AP 可以回答说，只有当它仍然持有记录时，它才没有其他用途，因此这种区别将报告其保留策略而不是任何协议状态。 折叠它们不会丢失任何内容，因为在带内报告耗尽：花费订阅的交付的<code>202</code>中的<code>remaining_uses: 0</code>在它可以对其采取行动时到达资源。之后发布的事件是忽略信号的竞赛或资源，并且<code>404</code>告诉它之前的<code>202</code>已经做了什么。<a href="#section-9.2-7" class="pilcrow">¶</a></p>
-<p id="section-9.2-8"><code>429 Too Many Requests</code>未使用。它会邀请重试，并且这些条件都不可重试；基础协议对它的两种用途 — <code>slow_down</code> 用于待定 URL（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，轮询错误代码）和<code>rate_limited</code> 用于撤销端点（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，撤销响应） — 两者都意味着稍后返回。<a href="#section-9.2-8" class="pilcrow">¶</a></p>
+<p id="section-9.2-5">当 <code>remaining_uses</code> 为 <code>0</code> 时，订阅已用尽。资源应当清理其订阅记录，并可以在下一次交互时提示智能体重新订阅。当未设置 <code>max_uses</code> 时，AP 返回 <code>202 Accepted</code>，且不带正文（或带一个空的 JSON 对象）。<a href="#section-9.2-5" class="pilcrow">¶</a></p>
+<p id="section-9.2-6">请求格式错误时，AP 返回 <code>400</code>。事件令牌或 HTTP 签名未通过第 1、3、4 或 8 步的检查时，包括事件令牌已过期的情况，AP 返回 <code>401</code> 并附上 <code>Signature-Error</code>（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“验证（服务器）”一节）。资源端与订阅所授权的资源不匹配时，AP 返回 <code>403</code>。如果 <code>eid</code> 未知、订阅已过期，或使用次数超过 <code>max_uses</code>，AP 返回 <code>404</code>。<a href="#section-9.2-6" class="pilcrow">¶</a></p>
+<p id="section-9.2-7">最后三种情况对资源端来说是同一种条件：AP 没有会接受此事件的订阅，处理方式就是清理并重新订阅。<code>410 Gone</code> 本可以表达更多信息——这里曾经有过一个订阅，但它已经结束——不过 AP 只有在仍保留着一条除此之外再无他用的记录时，才能这样回应，因此这种区分反映的是它的保留策略，而不是任何协议状态。把它们合并不会丢失信息，因为用尽情况是带内报告的：在用掉该订阅的那次投递的 <code>202</code> 中，<code>remaining_uses: 0</code> 会在资源能够据此采取行动的那个时刻到达资源。此后再投递的事件，要么是竞态，要么是资源忽略了该信号，而 <code>404</code> 只是告诉它先前的 <code>202</code> 已经告诉过它的事。<a href="#section-9.2-7" class="pilcrow">¶</a></p>
+<p id="section-9.2-8"><code>429 Too Many Requests</code> 不用于此处。它会引出重试，而这些条件都不可重试；基础协议中它的两个用法——在待处理 URL 上的 <code>slow_down</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Polling Error Codes）以及在撤销端点上的 <code>rate_limited</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Revocation Response）——都表示稍后再来。<a href="#section-9.2-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -823,24 +880,29 @@ Content-Type: application/json
 <div id="ap-to-agent">
 <section id="section-10">
       <h2 id="name-event-delivery-ap-to-agent">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-event-delivery-ap-to-agent" class="section-name selfRef">事件传递：AP 到智能体</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-event-delivery-ap-to-agent" class="section-name selfRef">事件投递：AP 到智能体</a>
       </h2>
-<p id="section-10-1">AP 如何将事件令牌传递给智能体取决于平台，并且超出了本规范的范围。 AP是座席的收件箱；内部机制是AP和Agent的实现选择。无论采用哪种机制，AP 必须（MUST）都会将主体字节原封不动地传递给智能体，并带有事件令牌，以便智能体可以验证<code>body_s256</code>。<a href="#section-10-1" class="pilcrow">¶</a></p>
-<p id="section-10-2">不同平台的 AP 到智能体交付的非规范示例请参见<a href="#non-normative-ap-agent" class="auto internal xref">Appendix B</a>。<a href="#section-10-2" class="pilcrow">¶</a></p>
+<p id="section-10-1">AP 如何将事件令牌投递给智能体取决于平台，超出本规范范围。AP 是智能体的收件箱；内部机制由 AP 和智能体自行实现。无论机制如何，AP 都必须将正文字节与事件令牌一起、且保持不变地投递给智能体，以便智能体能够验证 <code>body_s256</code>。<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-2">不同平台下 AP 到智能体投递的非规范性示例见 <a href="#non-normative-ap-agent" class="auto internal xref">附录 B</a>。<a href="#section-10-2" class="pilcrow">¶</a></p>
 <div id="agent-verification">
 <section id="section-10.1">
         <h3 id="name-agent-verification">
 <a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-agent-verification" class="section-name selfRef">智能体验证</a>
         </h3>
-<p id="section-10.1-1">从 AP 接收到事件令牌（和可选负载）后，智能体必须（MUST）：<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<p id="section-10.1-1">在从 AP 收到事件令牌（以及可选载荷）后，智能体必须：<a href="#section-10.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-10.1-2">
-<li id="section-10.1-2.1">使用<code>typ</code><code>aa-event+jwt</code>和<code>dwk</code><code>aauth-resource.json</code>验证每个令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，通用 JWT 验证）。已通过的事件令牌<code>exp</code>将失败此步骤：响应窗口已关闭，智能体不得（MUST NOT）对其进行操作。<a href="#section-10.1-2.1" class="pilcrow">¶</a></li>
-          <li id="section-10.1-2.2">验证<code>aud</code>与智能体自己的标识符是否匹配。<a href="#section-10.1-2.2" class="pilcrow">¶</a></li>
-          <li id="section-10.1-2.3">如果存在 <code>body_s256</code>，请验证 AP 传送了正文并且其 SHA-256 哈希值等于 <code>body_s256</code>。如果<code>body_s256</code>不存在，请确认没有运送尸体。智能体不得（MUST NOT）对身体未验证的事件采取行动。<a href="#section-10.1-2.3" class="pilcrow">¶</a></li>
-          <li id="section-10.1-2.4">在智能体的本地上下文映射中查找<code>eid</code>以恢复与此订阅关联的上下文。<a href="#section-10.1-2.4" class="pilcrow">¶</a></li>
-          <li id="section-10.1-2.5">重复数据删除：如果智能体已经处理了此<code>iss</code>中的此<code>jti</code>事件，则应当（SHOULD）忽略重复项。 <code>(iss, jti)</code>是幂等性密钥。<a href="#section-10.1-2.5" class="pilcrow">¶</a></li>
+<li id="section-10.1-2.1">按照 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Common JWT Verification) 验证该令牌，其中 <code>typ</code> 为 <code>aa-event+jwt</code>，<code>dwk</code> 为 <code>aauth-resource.json</code>。若事件令牌的 <code>exp</code> 已过期，则此步骤失败：响应窗口已关闭，智能体不得对其采取行动。<a href="#section-10.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.1-2.2">验证 <code>aud</code> 是否与智能体自身的标识符一致<a href="#section-10.1-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.1-2.3">如果存在 <code>body_s256</code>，核对 AP 确实投递了正文，并验证正文的 SHA-256 哈希值是否等于 <code>body_s256</code>。如果不存在 <code>body_s256</code>，确认投递未包含正文。正文未通过验证的事件，智能体不得据此采取行动。<a href="#section-10.1-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.1-2.4">在智能体的本地上下文映射中查找 <code>eid</code>，以找回与此订阅关联的上下文<a href="#section-10.1-2.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.1-2.5">去重：如果智能体已经处理过来自该 <code>iss</code>、且具有此 <code>jti</code> 的事件，则应当忽略该重复事件。<code>(iss, jti)</code> 是幂等键<a href="#section-10.1-2.5" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-10.1-3">一旦主体验证，智能体可以（MAY）就直接使用有效负载。有效负载结构由事件类型的资源 AsyncAPI 消息模式定义。<a href="#section-10.1-3" class="pilcrow">¶</a></p>
+<p id="section-10.1-3">一旦正文通过验证，智能体可以直接使用该载荷。载荷结构由资源针对该事件类型的 AsyncAPI 消息模式定义<a href="#section-10.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -851,13 +913,13 @@ Content-Type: application/json
       <h2 id="name-event-discovery">
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-event-discovery" class="section-name selfRef">事件发现</a>
       </h2>
-<p id="section-11-1">资源使用 AsyncAPI (<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>) 作为 AAuth R3 词汇表 (<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>) 来描述其事件功能。<a href="#section-11-1" class="pilcrow">¶</a></p>
+<p id="section-11-1">资源使用 AsyncAPI（<span>[<a href="#AsyncAPI" class="cite xref">AsyncAPI</a>]</span>）作为 AAuth R3 词汇表（<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>）来描述其事件能力。<a href="#section-11-1" class="pilcrow">¶</a></p>
 <div id="r3-vocabulary-identifier">
 <section id="section-11.1">
         <h3 id="name-r3-vocabulary-identifier">
-<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-r3-vocabulary-identifier" class="section-name selfRef">R3 词汇标识符</a>
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-r3-vocabulary-identifier" class="section-name selfRef">R3 词汇表标识符</a>
         </h3>
-<p id="section-11.1-1">AAuth事件的词汇标识符是<code>urn:aauth:vocabulary:asyncapi</code>，由R3（<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>）在AAuth R3词汇注册表中注册，它也定义了操作条目格式。支持 AAuth 事件的资源应当（SHOULD）在其 AAuth 资源元数据中声明此词汇表：<a href="#section-11.1-1" class="pilcrow">¶</a></p>
+<p id="section-11.1-1">AAuth 事件的词汇表标识符是 <code>urn:aauth:vocabulary:asyncapi</code>，由 R3（<span>[<a href="#I-D.hardt-aauth-r3" class="cite xref">I-D.hardt-aauth-r3</a>]</span>）登记在 AAuth R3 词汇表注册表中；R3 同时还定义了操作条目的格式。支持 AAuth 事件的资源应当在其 AAuth 资源元数据中声明该词汇表：<a href="#section-11.1-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-11.1-2">
 <pre>{
   "issuer": "https://resource.example",
@@ -874,23 +936,27 @@ Content-Type: application/json
 <div id="asyncapi-document">
 <section id="section-11.2">
         <h3 id="name-asyncapi-document">
-<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-asyncapi-document" class="section-name selfRef">异步API文档</a>
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-asyncapi-document" class="section-name selfRef">AsyncAPI 文档</a>
         </h3>
-<p id="section-11.2-1">该资源的AsyncAPI文档描述：<a href="#section-11.2-1" class="pilcrow">¶</a></p>
+<p id="section-11.2-1">资源的 AsyncAPI 文档描述以下内容：<a href="#section-11.2-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-11.2-2.1">通道：智能体可以订阅的事件流。当订阅端点 URL 是动态时（参见<a href="#protected-subscriptions" class="auto internal xref">Section 7.2</a>），通道可以（MAY）使用参数化地址（例如<code>/waitlist/{subscriptionTicket}</code>）。<a href="#section-11.2-2.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-11.2-2.2">操作：<code>receive</code>对通道进行操作，具有安全要求和消息模式。<a href="#section-11.2-2.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-11.2-2.3">消息：每种事件类型的有效负载架构。 AsyncAPI 负载模式描述了事件传递 POST 主体（参见<a href="#event-delivery" class="auto internal xref">Section 9</a>）。 AAuth 事件令牌信封（<code>iss</code>、<code>aud</code>、<code>eid</code>、<code>jti</code>、<code>exp</code>、<code>body_s256</code>）是隐式的，不是 AsyncAPI 架构的一部分。<a href="#section-11.2-2.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-11.2-2.4">安全方案：AAuth订阅令牌安全方案。<a href="#section-11.2-2.4" class="pilcrow">¶</a></li>
+<li class="compact" id="section-11.2-2.1"><strong>Channels</strong>：智能体可以订阅的事件流。若订阅端点 URL 是动态的（见<a href="#protected-subscriptions" class="auto internal xref">第 7.2 节</a>），频道可以使用参数化地址（例如 <code>/waitlist/{subscriptionTicket}</code>）<a href="#section-11.2-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-11.2-2.2"><strong>Operations</strong>：频道上的 <code>receive</code> 操作，以及相应的安全要求和消息模式<a href="#section-11.2-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-11.2-2.3"><strong>Messages</strong>：各事件类型的载荷模式。AsyncAPI 载荷模式描述的是事件投递 POST 请求的正文（见<a href="#event-delivery" class="auto internal xref">第 9 节</a>）。AAuth 事件令牌的封装字段（<code>iss</code>、<code>aud</code>、<code>eid</code>、<code>jti</code>、<code>exp</code>、<code>body_s256</code>）是隐含的，不属于 AsyncAPI 模式的一部分<a href="#section-11.2-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-11.2-2.4"><strong>Security schemes</strong>：AAuth 订阅令牌安全方案<a href="#section-11.2-2.4" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
 <div id="security-scheme">
 <section id="section-11.3">
         <h3 id="name-security-scheme">
-<a href="#section-11.3" class="section-number selfRef">11.3. </a><a href="#name-security-scheme" class="section-name selfRef">安全保障方案</a>
+<a href="#section-11.3" class="section-number selfRef">11.3. </a><a href="#name-security-scheme" class="section-name selfRef">安全方案</a>
         </h3>
-<p id="section-11.3-1">资源必须（MUST）声明AAuth订阅令牌安全方案如下：<a href="#section-11.3-1" class="pilcrow">¶</a></p>
+<p id="section-11.3-1">资源必须按如下方式声明 AAuth 订阅令牌安全方案：<a href="#section-11.3-1" class="pilcrow">¶</a></p>
 <div class="lang-yaml sourcecode" id="section-11.3-2">
 <pre>securitySchemes:
   aauth_subscribe:
@@ -903,14 +969,14 @@ Content-Type: application/json
 
 </pre><a href="#section-11.3-2" class="pilcrow">¶</a>
 </div>
-<p id="section-11.3-3">仅需要订阅令牌的操作声明：<a href="#section-11.3-3" class="pilcrow">¶</a></p>
+<p id="section-11.3-3">仅要求订阅令牌的操作声明如下：<a href="#section-11.3-3" class="pilcrow">¶</a></p>
 <div class="lang-yaml sourcecode" id="section-11.3-4">
 <pre>security:
   - aauth_subscribe: []
 
 </pre><a href="#section-11.3-4" class="pilcrow">¶</a>
 </div>
-<p id="section-11.3-5">需要预授权订阅 URL 的操作（参见<a href="#protected-subscriptions" class="auto internal xref">Section 7.2</a>）在订阅端点本身没有安全方案——URL 中的订阅票证携带授权。资源应当（SHOULD）用说明注释此类频道，指出订阅 URL 是从先前经过身份验证的 API 调用获取的。<a href="#section-11.3-5" class="pilcrow">¶</a></p>
+<p id="section-11.3-5">要求预先授权的订阅 URL 的操作（见<a href="#protected-subscriptions" class="auto internal xref">第 7.2 节</a>），在订阅端点本身上没有安全方案——URL 中的订阅票据承载该授权。资源应当为这类频道添加说明，注明该订阅 URL 是通过先前一次已经过身份验证的 API 调用获得的<a href="#section-11.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="example-asyncapi-document">
@@ -993,14 +1059,14 @@ components:
 <div id="security-considerations">
 <section id="section-12">
       <h2 id="name-security-considerations">
-<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-security-considerations" class="section-name selfRef">安全考虑</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-security-considerations" class="section-name selfRef">安全注意事项</a>
       </h2>
 <div id="subscribe-token-scope">
 <section id="section-12.1">
         <h3 id="name-subscribe-token-scope">
-<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-subscribe-token-scope" class="section-name selfRef">订阅令牌范围</a>
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-subscribe-token-scope" class="section-name selfRef">订阅令牌的权限范围</a>
         </h3>
-<p id="section-12.1-1">订阅令牌中的<code>aud</code>声明限制了哪个资源可以为此<code>eid</code>将事件传递到AP。如果资源尝试将针对<code>eid</code>发出的事件传递给不同的资源，则AP必须（MUST）拒绝该请求<a href="#event-delivery" class="auto internal xref">Section 9</a>。这可以防止受感染的资源劫持另一个资源的订阅频道。<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.1-1">订阅令牌中的 <code>aud</code> 声明，限制了对于此 <code>eid</code>，哪些资源可以向 AP 投递事件。如果某个资源试图为签发给另一资源的 <code>eid</code> 投递事件，AP 必须拒绝该请求 <a href="#event-delivery" class="auto internal xref">第 9 节</a>。这可以防止已被攻破的资源劫持另一资源的订阅频道<a href="#section-12.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="event-token-forgery">
@@ -1008,53 +1074,56 @@ components:
         <h3 id="name-event-token-forgery">
 <a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-event-token-forgery" class="section-name selfRef">事件令牌伪造</a>
         </h3>
-<p id="section-12.2-1">事件令牌由资源使用资源自己的签名密钥进行签名。智能体根据资源的 JWKS (<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>) 验证事件令牌。没有资源私钥的一方无法伪造有效的事件令牌。 AAuth 事件中没有共享秘密。<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<p id="section-12.2-1">事件令牌由资源使用其自身的签名密钥签名。智能体依据资源的 JWKS 验证事件令牌（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）。不持有资源私钥的一方无法伪造有效的事件令牌。AAuth 事件中不存在共享密钥<a href="#section-12.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="replay-prevention">
 <section id="section-12.3">
         <h3 id="name-replay-prevention">
-<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-replay-prevention" class="section-name selfRef">预防重播</a>
+<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-replay-prevention" class="section-name selfRef">防止重放</a>
         </h3>
-<p id="section-12.3-1">AP 按<code>eid</code>执行<code>max_uses</code>，拒绝过去带有<code>exp</code>的事件令牌，并在<code>(iss, jti)</code>上删除重复的可以（MAY）。智能体在<code>(iss, jti)</code><a href="#agent-verification" class="auto internal xref">Section 10.1</a>上进行重复数据删除。这些层可以防止重播：一旦 AP 跟踪了事件令牌的传递并且智能体已经处理了它，就无法重新传递捕获的事件令牌。<a href="#section-12.3-1" class="pilcrow">¶</a></p>
+<p id="section-12.3-1">AP 对每个 <code>eid</code> 强制执行 <code>max_uses</code>，拒绝 <code>exp</code> 已经过期的事件令牌，并且可以按 <code>(iss, jti)</code> 去重。智能体按 <code>(iss, jti)</code> 去重 <a href="#agent-verification" class="auto internal xref">第 10.1 节</a>。这些层共同防止重放：一旦 AP 已跟踪其投递情况且智能体已处理它，被截获的事件令牌就无法再次投递<a href="#section-12.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="subscribe-token-replay-at-registration">
 <section id="section-12.4">
         <h3 id="name-subscribe-token-replay-at-r">
-<a href="#section-12.4" class="section-number selfRef">12.4. </a><a href="#name-subscribe-token-replay-at-r" class="section-name selfRef">注册时订阅令牌重播</a>
+<a href="#section-12.4" class="section-number selfRef">12.4. </a><a href="#name-subscribe-token-replay-at-r" class="section-name selfRef">登记时的订阅令牌重放</a>
         </h3>
-<p id="section-12.4-1">原则上，具有有效<code>exp</code>的订阅令牌可以多次呈现给资源的订阅端点。 <code>eid</code>仅在发布它的AP内是唯一的，因此<code>(iss, eid)</code>是重复数据删除密钥：资源应当（SHOULD）拒绝对其已注册的<code>(iss, eid)</code>的订阅注册请求。订阅票 URL 的一次性强制执行（在受保护的订阅中）提供了额外的约束。<a href="#section-12.4-1" class="pilcrow">¶</a></p>
+<p id="section-12.4-1">原则上，带有有效 <code>exp</code> 的订阅令牌可以向资源的订阅端点出示不止一次。<code>eid</code> 只在签发它的 AP 内部是唯一的，因此 <code>(iss, eid)</code> 才是去重键：对于已经登记过的 <code>(iss, eid)</code>，资源应当拒绝其订阅登记请求。对订阅票据 URL 的一次性使用约束（在受保护的订阅中）提供了额外限制<a href="#section-12.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="pre-authorized-subscription-url-security">
 <section id="section-12.5">
         <h3 id="name-pre-authorized-subscription">
-<a href="#section-12.5" class="section-number selfRef">12.5. </a><a href="#name-pre-authorized-subscription" class="section-name selfRef">预授权订阅 URL 安全</a>
+<a href="#section-12.5" class="section-number selfRef">12.5. </a><a href="#name-pre-authorized-subscription" class="section-name selfRef">预授权订阅 URL 的安全性</a>
         </h3>
-<p id="section-12.5-1">订阅票 URL（参见<a href="#protected-subscriptions" class="auto internal xref">Section 7.2</a>）对来自先前经过身份验证的上下文的授权进行编码。资源必须（MUST）确保订阅票为：<a href="#section-12.5-1" class="pilcrow">¶</a></p>
+<p id="section-12.5-1">订阅票据 URL（见 <a href="#protected-subscriptions" class="auto internal xref">第 7.2 节</a>）承载了来自先前已通过身份验证的上下文的授权。资源必须确保订阅票据具备以下特性：<a href="#section-12.5-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-12.5-2.1">短暂的（到期时间与签发和使用机票之间的预期延迟相对应）。<a href="#section-12.5-2.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-12.5-2.2">一次性使用（资源首次成功订阅注册后票证失效）。<a href="#section-12.5-2.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-12.5-2.3">在发行票时验证的资源没有智能体标识符 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, 为什么没有智能体标识符到达资源);<code>cnf</code>资源必须（MUST）记录该键的JWK指纹与门票,必须（MUST）验证订阅令牌的指纹是否<code>cnf.jwk</code>签证符号的签证符号是<code>sub</code>智能体将其智能体提交给其AP供交货;这并不是绑定票的原因。<a href="#section-12.5-2.3" class="pilcrow">¶</a></li>
+<li class="compact" id="section-12.5-2.1">短时有效（其到期时间应与签发票据到使用票据之间预期的延迟相适应）<a href="#section-12.5-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-12.5-2.2">一次性使用（资源在首次成功完成订阅登记后使该票据失效）<a href="#section-12.5-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-12.5-2.3">票据须绑定至建立该票据时使用的签名密钥。资源端在签发票据时验证过的令牌都不包含智能体标识符（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“为何资源端收不到智能体标识符”一节）；资源端当时验证的是 <code>cnf</code> 中的密钥。资源端必须把该密钥的 JWK 指纹与票据一并记录，并且在票据被使用时，必须验证订阅令牌中 <code>cnf.jwk</code> 的指纹与所记录的指纹一致。订阅令牌的 <code>sub</code> 用于让 AP 确定投递目标，票据绑定依据的是签名密钥。<a href="#section-12.5-2.3" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
 <div id="ap-as-delivery-intermediary">
 <section id="section-12.6">
         <h3 id="name-ap-as-delivery-intermediary">
-<a href="#section-12.6" class="section-number selfRef">12.6. </a><a href="#name-ap-as-delivery-intermediary" class="section-name selfRef">AP作为交付中介</a>
+<a href="#section-12.6" class="section-number selfRef">12.6. </a><a href="#name-ap-as-delivery-intermediary" class="section-name selfRef">作为投递中介的 AP</a>
         </h3>
-<p id="section-12.6-1">AP 看到传送给智能体的每个事件令牌。 AP 验证事件令牌的<code>iss</code>、<code>aud</code>和<code>eid</code>声明，但不需要检查特定于资源的有效负载声明。 AP 应当（SHOULD）记录其事件令牌的数据保留策略。<a href="#section-12.6-1" class="pilcrow">¶</a></p>
-<p id="section-12.6-2"><code>body_s256</code>让智能体检测 AP 更改或替换的有效负载。它不会阻止 AP 扣留或延迟事件。<a href="#section-12.6-2" class="pilcrow">¶</a></p>
+<p id="section-12.6-1">AP 会看到投递给智能体的每一个事件令牌。AP 验证事件令牌中的 <code>iss</code>、<code>aud</code> 和 <code>eid</code> 声明，但不需要检查资源特有的载荷声明。AP 应当说明其对事件令牌的数据保留策略。<a href="#section-12.6-1" class="pilcrow">¶</a></p>
+<p id="section-12.6-2"><code>body_s256</code> 使智能体能够检测 AP 是否篡改或替换了载荷。但它不能阻止 AP 扣留事件或延迟事件<a href="#section-12.6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="event-endpoint-egress">
 <section id="section-12.7">
         <h3 id="name-event-endpoint-egress">
-<a href="#section-12.7" class="section-number selfRef">12.7. </a><a href="#name-event-endpoint-egress" class="section-name selfRef">事件端点出口</a>
+<a href="#section-12.7" class="section-number selfRef">12.7. </a><a href="#name-event-endpoint-egress" class="section-name selfRef">事件端点的出站访问</a>
         </h3>
-<p id="section-12.7-1">AP选择其<code>event_endpoint</code>，任何人都可以操作AP。发布到 AP 元数据命名的任何 URL 的资源都可以被诱导将签名请求发送到其自己的内部地址。因此，在资源获取 AP 的元数据或发布到其 <code>event_endpoint</code> 之前，<a href="#ap-metadata" class="auto internal xref">Section 5</a> 需要出口准入（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>，方案特定风险）。<a href="#section-12.7-1" class="pilcrow">¶</a></p>
+<p id="section-12.7-1">AP 选择其 <code>event_endpoint</code>，并且任何人都可以运营 AP。若资源将请求发送到 AP 元数据所命名的任意 URL，则可能会被诱导向其自身的内部地址发送已签名请求。因此，在资源获取 AP 的元数据或向其 <code>event_endpoint</code> 发送请求之前，<a href="#ap-metadata" class="auto internal xref">第 5 节</a> 要求进行出站访问管控（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>，各方案特有的风险）。<a href="#section-12.7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="resource-enumeration">
@@ -1062,7 +1131,7 @@ components:
         <h3 id="name-resource-enumeration">
 <a href="#section-12.8" class="section-number selfRef">12.8. </a><a href="#name-resource-enumeration" class="section-name selfRef">资源枚举</a>
         </h3>
-<p id="section-12.8-1">公开公开其 AsyncAPI 文档的资源会揭示其发出的事件类型。这可能是故意的（公共 API）。希望限制事件类型发现的资源可以（MAY）通过 AAuth 身份验证来控制其 AsyncAPI 文档。<a href="#section-12.8-1" class="pilcrow">¶</a></p>
+<p id="section-12.8-1">公开暴露其 AsyncAPI 文档的资源会泄露其发出的事件类型。这可能是有意为之（公开 API）。希望限制事件类型发现的资源可以用 AAuth 身份验证来保护其 AsyncAPI 文档。<a href="#section-12.8-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1071,30 +1140,30 @@ components:
 <div id="privacy-considerations">
 <section id="section-13">
       <h2 id="name-privacy-considerations">
-<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-privacy-considerations" class="section-name selfRef">隐私考虑</a>
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-privacy-considerations" class="section-name selfRef">隐私注意事项</a>
       </h2>
 <div id="agent-identifier-stability">
 <section id="section-13.1">
         <h3 id="name-agent-identifier-stability">
 <a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-agent-identifier-stability" class="section-name selfRef">智能体标识符稳定性</a>
         </h3>
-<p id="section-13.1-1">订阅令牌中的<code>sub</code>声明携带智能体的稳定标识符，并<code>iss</code>命名其AP。订阅资源的智能体根据自己的选择向该资源公开这两者。这与 AAuth 协议不同，在 AAuth 协议中，资源读取的令牌不携带智能体身份访问和资源管理访问之外的智能体标识符（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，智能体身份访问和为什么没有智能体标识符到达资源）。 接收订阅令牌的资源可以将智能体的订阅活动随时间关联起来，并且对于受保护的订阅，可以将智能体链接到为其颁发票证的人员。这是预期的属性 - 资源需要知道哪个智能体订阅了以及要交付给哪个 AP。智能体和AP应注意，订阅注册会在资源中留下记录。<a href="#section-13.1-1" class="pilcrow">¶</a></p>
+<p id="section-13.1-1">订阅令牌中的 <code>sub</code> 声明携带智能体的稳定标识符，而 <code>iss</code> 标明其智能体提供方（AP）。智能体在资源处订阅时，会按自己的选择向该资源披露这两项信息。此处不同于 AAuth 协议：在该协议中，资源读取的任何令牌，除智能体身份访问和由资源自行管理的访问外，都不会携带智能体标识符（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“智能体身份访问，以及为什么没有智能体标识符会到达资源”）。接收订阅令牌的资源可以随时间关联某个智能体的订阅活动；对于受保护的订阅，还可以将该智能体与票据为其签发的用户关联起来。这正是预期的属性——资源需要知道是哪一个智能体订阅了，以及应当向哪个 AP 投递。智能体和 AP 应当意识到，订阅登记会在资源处留下记录。<a href="#section-13.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ap-visibility">
 <section id="section-13.2">
         <h3 id="name-ap-visibility">
-<a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-ap-visibility" class="section-name selfRef">美联社能见度</a>
+<a href="#section-13.2" class="section-number selfRef">13.2. </a><a href="#name-ap-visibility" class="section-name selfRef">AP 可见性</a>
         </h3>
-<p id="section-13.2-1">通过 AP 的传递必然会向 AP 显示其智能体订阅了哪些资源：它发出的每个订阅令牌都在 <code>aud</code> 中命名资源，并且它接收的每个事件令牌在 <code>iss</code> 中命名资源。这与 AAuth 协议不同，AAuth 协议向 AP 保留一个人通过其智能体使用哪些资源（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，为什么 PS 不向智能体提供方报告任何内容）。它是作为座席收件箱的 AP 所固有的。<a href="#section-13.2-1" class="pilcrow">¶</a></p>
+<p id="section-13.2-1">经由 AP 投递，必然会让 AP 看到其智能体在哪些资源处订阅：它签发的每个订阅令牌都在 <code>aud</code> 中标明资源，而它接收到的每个事件令牌都在 <code>iss</code> 中标明资源。此处不同于 AAuth 协议；在该协议中，AP 不会看到个人通过其智能体使用了哪些资源（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“为什么 PS 不向智能体提供方报告任何内容”）。这与 AP 充当智能体收件箱的角色是内在相关的。<a href="#section-13.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="event-content">
 <section id="section-13.3">
         <h3 id="name-event-content">
-<a href="#section-13.3" class="section-number selfRef">13.3. </a><a href="#name-event-content" class="section-name selfRef">活动内容</a>
+<a href="#section-13.3" class="section-number selfRef">13.3. </a><a href="#name-event-content" class="section-name selfRef">事件内容</a>
         </h3>
-<p id="section-13.3-1">事件令牌不携带特定于事件的数据——它只是安全和路由信封。特定于事件的内容作为 POST 正文传输（参见<a href="#event-delivery" class="auto internal xref">Section 9</a>），在路由期间 AP 也可以看到该内容。资源不应（SHOULD NOT）在有效负载中包含超出智能体评估相关性所需的敏感个人数据。智能体根据提供该数据所需令牌的签名请求，从资源的数据 API 获取敏感详细信息 应当（SHOULD）（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源访问）。<a href="#section-13.3-1" class="pilcrow">¶</a></p>
+<p id="section-13.3-1">事件令牌不携带任何特定于事件的数据——它只是安全和路由信封。特定于事件的内容通过 POST 正文传输（见 <a href="#event-delivery" class="auto internal xref">第 9 节</a>），而该内容在路由过程中对 AP 也是可见的。资源不应在载荷中包含超出智能体为评估相关性所必需范围之外的敏感个人数据。敏感细节应由智能体通过资源的数据 API 获取，并在一次签名请求中出示资源为该数据所要求的令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“资源访问”）。<a href="#section-13.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1103,49 +1172,69 @@ components:
 <div id="iana-considerations">
 <section id="section-14">
       <h2 id="name-iana-considerations">
-<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 事项</a>
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 考虑事项</a>
       </h2>
 <div id="media-type-registrations">
 <section id="section-14.1">
         <h3 id="name-media-type-registrations">
 <a href="#section-14.1" class="section-number selfRef">14.1. </a><a href="#name-media-type-registrations" class="section-name selfRef">媒体类型注册</a>
         </h3>
-<p id="section-14.1-1">该规范注册了以下媒体类型。它们的子类型<code>aa-subscribe+jwt</code>和<code>aa-event+jwt</code>是订阅令牌和事件令牌的<code>typ</code>值（<span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>，第4.1.9节）。<a href="#section-14.1-1" class="pilcrow">¶</a></p>
+<p id="section-14.1-1">本规范注册以下媒体类型。它们的子类型 <code>aa-subscribe+jwt</code> 和 <code>aa-event+jwt</code> 是订阅令牌和事件令牌的 <code>typ</code> 值（<span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>，第 4.1.9 节）。<a href="#section-14.1-1" class="pilcrow">¶</a></p>
 <div id="application-aa-subscribe-jwt">
 <section id="section-14.1.1">
           <h4 id="name-application-aa-subscribejwt">
-<a href="#section-14.1.1" class="section-number selfRef">14.1.1. </a><a href="#name-application-aa-subscribejwt" class="section-name selfRef">应用程序/aa-订阅+jwt</a>
+<a href="#section-14.1.1" class="section-number selfRef">14.1.1. </a><a href="#name-application-aa-subscribejwt" class="section-name selfRef">application/aa-subscribe+jwt</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-14.1.1-1.1">类型名称：应用<a href="#section-14.1.1-1.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.2">子类型名称：aa-subscribe+jwt<a href="#section-14.1.1-1.2" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.3">所需参数：不适用<a href="#section-14.1.1-1.3" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.4">可选参数：不适用<a href="#section-14.1.1-1.4" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.5">编码注意事项：二进制； JWT 是由句点字符分隔的 Base64url 编码部分的序列<a href="#section-14.1.1-1.5" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.6">安全考虑：见<a href="#security-considerations" class="auto internal xref">Section 12</a><a href="#section-14.1.1-1.6" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.7">互操作性考虑：不适用<a href="#section-14.1.1-1.7" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.8">发布规范：本文件<a href="#subscribe-token" class="auto internal xref">Section 6</a><a href="#section-14.1.1-1.8" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.9">使用该媒体类型的应用程序：AAuth智能体提供方、智能体和资源<a href="#section-14.1.1-1.9" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.1-1.10">片段标识符注意事项：N/A<a href="#section-14.1.1-1.10" class="pilcrow">¶</a></li>
+<li class="compact" id="section-14.1.1-1.1">类型名称：application<a href="#section-14.1.1-1.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.2">子类型名称：aa-subscribe+jwt<a href="#section-14.1.1-1.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.3">必需参数：N/A<a href="#section-14.1.1-1.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.4">可选参数：N/A<a href="#section-14.1.1-1.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.5">编码考虑：binary；JWT 是由 period 字符分隔的一系列 Base64url 编码部分<a href="#section-14.1.1-1.5" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.6">安全考虑：见 <a href="#security-considerations" class="auto internal xref">第 12 节</a><a href="#section-14.1.1-1.6" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.7">互操作性考虑：N/A<a href="#section-14.1.1-1.7" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.8">已发布规范：本文档，<a href="#subscribe-token" class="auto internal xref">第 6 节</a><a href="#section-14.1.1-1.8" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.9">使用该媒体类型的应用：AAuth 智能体提供方、智能体和资源<a href="#section-14.1.1-1.9" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.1-1.10">片段标识符考虑：N/A<a href="#section-14.1.1-1.10" class="pilcrow">¶</a>
+</li>
           </ul>
 </section>
 </div>
 <div id="application-aa-event-jwt">
 <section id="section-14.1.2">
           <h4 id="name-application-aa-eventjwt">
-<a href="#section-14.1.2" class="section-number selfRef">14.1.2. </a><a href="#name-application-aa-eventjwt" class="section-name selfRef">应用程序/aa-事件+jwt</a>
+<a href="#section-14.1.2" class="section-number selfRef">14.1.2. </a><a href="#name-application-aa-eventjwt" class="section-name selfRef">application/aa-event+jwt</a>
           </h4>
 <ul class="compact">
-<li class="compact" id="section-14.1.2-1.1">类型名称：应用<a href="#section-14.1.2-1.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.2">子类型名称：aa-event+jwt<a href="#section-14.1.2-1.2" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.3">所需参数：不适用<a href="#section-14.1.2-1.3" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.4">可选参数：不适用<a href="#section-14.1.2-1.4" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.5">编码注意事项：二进制； JWT 是由句点字符分隔的 Base64url 编码部分的序列<a href="#section-14.1.2-1.5" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.6">安全考虑：见<a href="#security-considerations" class="auto internal xref">Section 12</a><a href="#section-14.1.2-1.6" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.7">互操作性考虑：不适用<a href="#section-14.1.2-1.7" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.8">发布规范：本文件<a href="#event-token" class="auto internal xref">Section 8</a><a href="#section-14.1.2-1.8" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.9">使用该媒体类型的应用程序：AAuth资源、智能体提供方和智能体<a href="#section-14.1.2-1.9" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14.1.2-1.10">片段标识符注意事项：N/A<a href="#section-14.1.2-1.10" class="pilcrow">¶</a></li>
+<li class="compact" id="section-14.1.2-1.1">类型名称：application<a href="#section-14.1.2-1.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.2">子类型名称：aa-event+jwt<a href="#section-14.1.2-1.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.3">必需参数：N/A<a href="#section-14.1.2-1.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.4">可选参数：N/A<a href="#section-14.1.2-1.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.5">编码考虑：binary；JWT 是由 period 字符分隔的一系列 Base64url 编码部分<a href="#section-14.1.2-1.5" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.6">安全考虑：见 <a href="#security-considerations" class="auto internal xref">第 12 节</a><a href="#section-14.1.2-1.6" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.7">互操作性考虑：N/A<a href="#section-14.1.2-1.7" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.8">已发布规范：本文档，<a href="#event-token" class="auto internal xref">第 8 节</a><a href="#section-14.1.2-1.8" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.9">使用该媒体类型的应用：AAuth 资源、智能体提供方和智能体<a href="#section-14.1.2-1.9" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14.1.2-1.10">片段标识符考虑：N/A<a href="#section-14.1.2-1.10" class="pilcrow">¶</a>
+</li>
           </ul>
 </section>
 </div>
@@ -1154,17 +1243,17 @@ components:
 <div id="jwt-claims-registrations">
 <section id="section-14.2">
         <h3 id="name-jwt-claims-registrations">
-<a href="#section-14.2" class="section-number selfRef">14.2. </a><a href="#name-jwt-claims-registrations" class="section-name selfRef">智威汤逊声明登记</a>
+<a href="#section-14.2" class="section-number selfRef">14.2. </a><a href="#name-jwt-claims-registrations" class="section-name selfRef">JWT 声明注册</a>
         </h3>
-<p id="section-14.2-1">本规范在<span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>建立的 IANA“JSON Web Token Claims”注册表中注册了以下声明：<a href="#section-14.2-1" class="pilcrow">¶</a></p>
+<p id="section-14.2-1">本规范在 <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span> 建立的 IANA “JSON Web Token Claims” 注册表中注册以下声明：<a href="#section-14.2-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-1">
           <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">声明名称</th>
-              <th class="text-left" rowspan="1" colspan="1">声明说明</th>
-              <th class="text-left" rowspan="1" colspan="1">变更控制器</th>
-              <th class="text-left" rowspan="1" colspan="1">参考</th>
+              <th class="text-left" rowspan="1" colspan="1">声明描述</th>
+              <th class="text-left" rowspan="1" colspan="1">变更控制方</th>
+              <th class="text-left" rowspan="1" colspan="1">参考文献</th>
             </tr>
           </thead>
           <tbody>
@@ -1172,25 +1261,25 @@ components:
               <td class="text-left" rowspan="1" colspan="1">
                 <code>eid</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">事件 ID：AP 生成的订阅标识符，位于订阅令牌和事件令牌中</td>
+              <td class="text-left" rowspan="1" colspan="1">Event ID：订阅的由 AP 生成的标识符，出现在订阅令牌和事件令牌中</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#subscribe-token" class="auto internal xref">Section 6</a></td>
+              <td class="text-left" rowspan="1" colspan="1">本文档，<a href="#subscribe-token" class="auto internal xref">第 6 节</a></td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>max_uses</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">AP 在订阅令牌中接受的事件令牌数量</td>
+              <td class="text-left" rowspan="1" colspan="1">AP 接受用于某一订阅的事件令牌数量，出现在订阅令牌中</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#subscribe-token" class="auto internal xref">Section 6</a></td>
+              <td class="text-left" rowspan="1" colspan="1">本文档，<a href="#subscribe-token" class="auto internal xref">第 6 节</a></td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>body_s256</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">使用事件令牌传递的请求正文的 SHA-256 哈希值</td>
+              <td class="text-left" rowspan="1" colspan="1">随事件令牌一并投递的请求正文的 SHA-256 哈希值</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件<a href="#event-token" class="auto internal xref">Section 8</a></td>
+              <td class="text-left" rowspan="1" colspan="1">本文档，<a href="#event-token" class="auto internal xref">第 8 节</a></td>
             </tr>
           </tbody>
         </table></div>
@@ -1202,9 +1291,9 @@ components:
 <div id="implementation-status">
 <section id="section-15">
       <h2 id="name-implementation-status">
-<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-implementation-status" class="section-name selfRef">实现现状</a>
+<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-implementation-status" class="section-name selfRef">实现状态</a>
       </h2>
-<p id="section-15-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-15-1" class="pilcrow">¶</a></p>
+<p id="section-15-1"><em>注意：本节在作为 RFC 发布之前必须删除。</em><a href="#section-15-1" class="pilcrow">¶</a></p>
 <p id="section-15-2">TBD<a href="#section-15-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1212,20 +1301,27 @@ components:
 <div id="document-history">
 <section id="section-16">
       <h2 id="name-document-history">
-<a href="#section-16" class="section-number selfRef">16. </a><a href="#name-document-history" class="section-name selfRef">文档修订历史</a>
+<a href="#section-16" class="section-number selfRef">16. </a><a href="#name-document-history" class="section-name selfRef">文档历史</a>
       </h2>
-<p id="section-16-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-16-1" class="pilcrow">¶</a></p>
+<p id="section-16-1"><em>注意：本节在作为 RFC 发布之前必须删除。</em><a href="#section-16-1" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="section-16-2.1">
           <p id="section-16-2.1.1">draft-hardt-aauth-events-00<a href="#section-16-2.1.1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-16-2.1.2.1">事件令牌携带<code>body_s256</code>，即传递主体的 SHA-256 哈希值，当有主体时，必需（REQUIRED）。 AP 会原封不动地传送正文，并且智能体会在执行操作之前对其进行验证，因为它无法验证资源的 HTTP 签名。订阅令牌带有必需（REQUIRED）<code>jti</code>。事件令牌<code>aud</code>没有指定订阅智能体，则用<code>Signature-Error: error=invalid_jwt</code>回答<code>401</code>。资源在获取 AP 的元数据或发布到其<code>event_endpoint</code>之前应用出口准入。 隐私考虑规定，订阅会向资源公开智能体标识符和 AP，这违背了协议，并且交付会向 AP 显示其智能体订阅了哪些资源。受保护的订阅需要用户身份令牌或授权令牌，因为它们绑定到人员。删除了 JWT 类型表：IANA 没有这样的注册表，媒体类型注册携带<code>typ</code>值。<a href="#section-16-2.1.2.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.2">与已发布的 AAuth 协议 -11 保持一致。订阅令牌取代智能体向资源提供的任何令牌。未通过验证的订阅令牌或事件令牌以<code>Signature-Error</code>回答<code>401</code>，智能体不得（MUST NOT）对<code>exp</code>已通过的事件令牌进行操作。正文事件传递涵盖<code>content-digest</code>和<code>content-type</code>。资源验证 AP 的元数据文档并删除<code>(iss, eid)</code>上的重复注册。智能体标识符的比较区分大小写。注册媒体类型和<code>eid</code>、<code>max_uses</code>和<code>body_s256</code>声明。 协议引文为其部分命名。<a href="#section-16-2.1.2.2" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.3">已用尽的订阅会得到回答<code>404</code>，而未知的<code>eid</code>和已过期的订阅，而不是<code>429 Too Many Requests</code>。这三个都不是可重试的，而<code>429</code>则邀请重试——这在基础协议的两种使用中都具有这个含义。它们的回答是相似的，因为 AP 仅当它保存没有其他用途的记录时才能区分它们，这将使状态代码成为其保留策略的报告；无论如何，耗尽都会到达带内资源，如花费订阅的交付的<code>202</code>中的<code>remaining_uses: 0</code>。<a href="#section-16-2.1.2.3" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.4">针对 AAuth 协议 -11 的一致性通过。事件令牌携带<code>jti</code>，AP和智能体在<code>(iss, jti)</code>上进行去重；对<code>eid</code>进行重复数据删除将会删除第一个无限订阅事件之后的所有事件。受保护的订阅流程将票证绑定到订阅令牌的 JWK 指纹<code>cnf.jwk</code>，符合安全注意事项。 <code>iat</code>不是有效性检查。事件有效负载是POST正文，而不是<code>payload</code>成员，AsyncAPI消息<code>contentType</code>是<code>application/json</code>。令牌<code>alg</code>规则和通用验证步骤指向协议而不是重述它。 JWT 示例使用 <code>Ed25519</code> 和注册的 <code>typ</code> 值。 AsyncAPI词汇标识符是R3注册的，这里不定义。<a href="#section-16-2.1.2.4" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.5">通过跟踪最新修订的数据跟踪器文档 URL 引用了 AAuth 协议、AAuth Bootstrap 和 R3。<a href="#section-16-2.1.2.5" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.6">算法标识符：<code>Ed25519</code>而不是已弃用的多态性<code>EdDSA</code>； <code>cnf.jwk</code>示例携带现在每个传送密钥所需的<code>alg</code>成员。<a href="#section-16-2.1.2.6" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-16-2.1.2.7">初稿<a href="#section-16-2.1.2.7" class="pilcrow">¶</a></li>
+<li class="compact" id="section-16-2.1.2.1">事件令牌携带 <code>body_s256</code>，即投递正文的 SHA-256 哈希值；存在正文时该字段为必填。AP 原样投递正文，而智能体会在采取行动前验证它，因为智能体无法验证资源的 HTTP 签名。订阅令牌必须携带 <code>jti</code>。若事件令牌的 <code>aud</code> 未将订阅的智能体列为受众，则应以 <code>401</code> 和 <code>Signature-Error: error=invalid_jwt</code> 应答。资源在获取 AP 的元数据或向其 <code>event_endpoint</code> 发送 POST 之前，会先执行出站访问准入。隐私注意事项说明，订阅会向资源披露智能体标识符和 AP，这不同于协议其余部分；而事件投递会让 AP 知道其智能体在哪些资源处订阅。受保护的订阅需要用户身份令牌或授权令牌，因为它们绑定到用户。删去了 JWT 类型表：IANA 并没有这样的注册表，而且媒体类型注册已经承载了 <code>typ</code> 值。<a href="#section-16-2.1.2.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.2">与已发布的 AAuth 协议 -11 保持一致。订阅令牌取代智能体原本会向资源出示的那种令牌。验证失败的订阅令牌或事件令牌会以 <code>401</code> 和 <code>Signature-Error</code> 作为响应，而智能体不得处理其 <code>exp</code> 已过的事件令牌。带正文的事件投递会覆盖 <code>content-digest</code> 和 <code>content-type</code>。资源验证 AP 的元数据文档，并按 <code>(iss, eid)</code> 对订阅登记去重。智能体标识符按大小写敏感比较。注册了媒体类型以及 <code>eid</code>、<code>max_uses</code> 和 <code>body_s256</code> 声明。协议引用写明其章节。<a href="#section-16-2.1.2.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.3">已用尽的订阅以 <code>404</code> 作为响应，与未知的 <code>eid</code> 和已过期的订阅相同，而不是用 <code>429 Too Many Requests</code>。这三种情况都不可重试，而 <code>429</code> 则表示可以重试——这也是它在基础协议两种用法中所承载的含义。之所以对它们作相同响应，是因为 AP 只有在保留一条除此之外别无他用的记录时才能区分它们，而那样会使状态码变成对其保留策略的反映；并且订阅是否已用尽反正会通过带来该次耗尽的那次投递的 <code>202</code> 内联传达到资源，即其中会出现 <code>remaining_uses: 0</code>。<a href="#section-16-2.1.2.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.4">与 AAuth 协议 -11 对照后的一致性修订。事件令牌携带 <code>jti</code>，而 AP 与智能体在 <code>(iss, jti)</code> 上去重；如果在 <code>eid</code> 上去重，就会在无限订阅中把第一条之后的每个事件都丢掉。受保护订阅流程将票据绑定到 订阅令牌 的 <code>cnf.jwk</code> 的 JWK 指纹，这与安全注意事项一致。<code>iat</code> 不是有效性检查。事件载荷是 POST 正文，而不是 <code>payload</code> 成员，AsyncAPI 消息的 <code>contentType</code> 是 <code>application/json</code>。Token <code>alg</code> 规则和通用验证步骤指向协议本身，而不是在这里重复它。示例 JWT 使用 <code>Ed25519</code> 和已注册的 <code>typ</code> 值。AsyncAPI 词汇表标识符由 R3 注册，而不是在此处定义。<a href="#section-16-2.1.2.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.5">引用了 AAuth 协议、AAuth Bootstrap 和 R3 的 datatracker 文档 URL，它们会跟踪最新修订版。<a href="#section-16-2.1.2.5" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.6">算法标识符：使用 <code>Ed25519</code>，而不是已废弃的多态 <code>EdDSA</code>；<code>cnf.jwk</code> 示例现在带有每个所传递密钥都必需的 <code>alg</code> 成员。<a href="#section-16-2.1.2.6" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-16-2.1.2.7">初始草案。<a href="#section-16-2.1.2.7" class="pilcrow">¶</a>
+</li>
           </ul>
 </li>
       </ul>
@@ -1237,7 +1333,7 @@ components:
       <h2 id="name-acknowledgments">
 <a href="#section-17" class="section-number selfRef">17. </a><a href="#name-acknowledgments" class="section-name selfRef">致谢</a>
       </h2>
-<p id="section-17-1">作者要感谢审稿人对概念和早期草稿的反馈：Rohit Khare。<a href="#section-17-1" class="pilcrow">¶</a></p>
+<p id="section-17-1">作者感谢审阅者就概念和早期草案所提供的反馈：Rohit Khare。<a href="#section-17-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -1251,22 +1347,22 @@ components:
         </h3>
 <dl class="references">
 <dt id="I-D.hardt-aauth-r3">[I-D.hardt-aauth-r3]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>，“AAuth丰富资源请求（R3）”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">https://datatracker.ietf.org/doc/draft-hardt-aauth-r3</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Rich Resource Requests (R3)"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-r3">https://datatracker.ietf.org/doc/draft-hardt-aauth-r3</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="I-D.hardt-httpbis-signature-key">[I-D.hardt-httpbis-signature-key]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>和<span class="refAuthor">T. Meunier</span>，“HTTP签名密钥”，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span> and <span class="refAuthor">T. Meunier</span>, <span class="refTitle">"HTTP Signature Keys"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key">https://datatracker.ietf.org/doc/draft-hardt-httpbis-signature-key</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>、“AAuth协议”、<time datetime="2026" class="refDate">2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Protocol"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC7515">[RFC7515]</dt>
-        <dd><span class="refAuthor">Jones, M.</span>、<span class="refAuthor">Bradley, J.</span>和<span class="refAuthor">N. Sakimura</span>，“JSON Web 签名（JWS）”，RFC 7515，DOI 10.17487/RFC7515，<time datetime="2015-05" class="refDate">May 2015</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7515">https://www.rfc-editor.org/info/rfc7515</a>&gt;。</dd>
+        <dd><span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Signature (JWS)"</span>, <span class="seriesInfo">RFC 7515</span>, <span class="seriesInfo">DOI 10.17487/RFC7515</span>, <time datetime="2015-05" class="refDate">May 2015</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc7515">https://www.rfc-editor.org/info/rfc7515</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC7519">[RFC7519]</dt>
-        <dd><span class="refAuthor">Jones, M.</span>、<span class="refAuthor">Bradley, J.</span>和<span class="refAuthor">N. Sakimura</span>，“JSON Web 令牌（JWT）”，RFC 7519，DOI 10.17487/RFC7519，<time datetime="2015-05" class="refDate">May 2015</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;。</dd>
+        <dd><span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Token (JWT)"</span>, <span class="seriesInfo">RFC 7519</span>, <span class="seriesInfo">DOI 10.17487/RFC7519</span>, <time datetime="2015-05" class="refDate">May 2015</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc7519">https://www.rfc-editor.org/info/rfc7519</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC7800">[RFC7800]</dt>
-      <dd><span class="refAuthor">Jones, M.</span>、<span class="refAuthor">Bradley, J.</span>和<span class="refAuthor">H. Tschofenig</span>，“JSON Web 令牌（JWT）的持有证明密钥语义”，RFC 7800，DOI 10.17487/RFC7800，<time datetime="2016-04" class="refDate">April 2016</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7800">https://www.rfc-editor.org/info/rfc7800</a>&gt;。</dd>
+      <dd><span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"Proof-of-Possession Key Semantics for JSON Web Tokens (JWTs)"</span>, <span class="seriesInfo">RFC 7800</span>, <span class="seriesInfo">DOI 10.17487/RFC7800</span>, <time datetime="2016-04" class="refDate">April 2016</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc7800">https://www.rfc-editor.org/info/rfc7800</a>&gt;.</dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1275,11 +1371,11 @@ components:
 <a href="#section-18.2" class="section-number selfRef">18.2. </a><a href="#name-informative-references" class="section-name selfRef">资料性参考文献</a>
         </h3>
 <dl class="references">
-<dt id="AsyncAPI">[异步API]</dt>
-        <dd><span class="refAuthor">AsyncAPI Initiative</span>、《AsyncAPI规范3.0.0》、<time datetime="2023" class="refDate">2023</time>、&lt;<a href="https://www.asyncapi.com/docs/reference/specification/v3.0.0">https://www.asyncapi.com/docs/reference/specification/v3.0.0</a>&gt;。</dd>
+<dt id="AsyncAPI">[AsyncAPI]</dt>
+        <dd><span class="refAuthor">AsyncAPI Initiative</span>, <span class="refTitle">"AsyncAPI Specification 3.0.0"</span>, <time datetime="2023" class="refDate">2023</time>, &lt;<a href="https://www.asyncapi.com/docs/reference/specification/v3.0.0">https://www.asyncapi.com/docs/reference/specification/v3.0.0</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="I-D.hardt-aauth-bootstrap">[I-D.hardt-aauth-bootstrap]</dt>
-      <dd><span class="refAuthor">Hardt, D.</span>，《AAuth Bootstrap 指南》，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-bootstrap">https://datatracker.ietf.org/doc/draft-hardt-aauth-bootstrap</a>&gt;。</dd>
+      <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Bootstrap Guidance"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-bootstrap">https://datatracker.ietf.org/doc/draft-hardt-aauth-bootstrap</a>&gt;.</dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1290,103 +1386,105 @@ components:
       <h2 id="name-design-rationale">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-design-rationale" class="section-name selfRef">设计理由</a>
       </h2>
-<p id="appendix-A-1">本附录解释了 AAuth Events 中的关键设计决策以及考虑的替代方案。<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">本附录解释 AAuth 事件中的关键设计决策以及所考虑的替代方案。<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <div id="why-the-ap-is-the-delivery-intermediary">
 <section id="appendix-A.1">
         <h3 id="name-why-the-ap-is-the-delivery-">
-<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-the-ap-is-the-delivery-" class="section-name selfRef">为什么AP是交付中介</a>
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-the-ap-is-the-delivery-" class="section-name selfRef">为什么 AP 是投递中介</a>
         </h3>
-<p id="appendix-A.1-1">智能体是工作负载，而不是服务器。它们启动、执行并终止。它们在 NAT 后面、容器内部或移动设备上运行。他们没有稳定的公共端点。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-2">每个现有的推送传送机制（webhooks、WebSub、CIBA ping/推送模式、W3C Web 推送）都假设订阅者拥有稳定的 HTTP 端点。 W3C Web Push 与 AAuth Events 的功能最接近——它使用浏览器推送服务（Google/Apple/Mozilla）作为订阅者的稳定地址。 AAuth Events使用AP来扮演这个角色，有两个改进：AP已经与智能体建立了信任关系（它颁发了智能体的智能体令牌），并且订阅者的身份是加密的（不仅仅是不透明的推送服务订阅）。<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-3">AP-as-inbox 模式反映了电子邮件的工作原理：当有人向您发送邮件时，您不需要在线。邮件服务器是稳定的地址。 AAuth Events 为智能体提供了相同的事件传递属性。<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-1">智能体是工作负载，不是服务器。它们启动、执行，然后终止。它们运行在 NAT 后、容器内，或者移动设备上。它们没有稳定的公共端点。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">现有的所有推送投递机制（webhooks、WebSub、CIBA ping/push mode、W3C Web Push）都假定订阅方拥有稳定的 HTTP 端点。W3C Web Push 最接近 AAuth 事件的做法——它把浏览器推送服务（Google/Apple/Mozilla）作为订阅方的稳定地址。AAuth 事件在这一角色中使用 AP，并有两项改进：AP 已经与智能体建立了信任关系（它签发了该智能体的智能体令牌），而且订阅方的身份是密码学上的身份（而不只是一个不透明的推送服务订阅）。<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3">把 AP 作为收件箱的模式，反映了电子邮件的工作方式：别人给你发邮件时，你不必在线。邮件服务器就是稳定地址。AAuth 事件让智能体在事件投递方面也具备同样的特性。<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-the-subscribe-token-is-the-signature-key-jwt">
 <section id="appendix-A.2">
         <h3 id="name-why-the-subscribe-token-is-">
-<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-the-subscribe-token-is-" class="section-name selfRef">为什么订阅令牌是签名密钥 JWT</a>
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-why-the-subscribe-token-is-" class="section-name selfRef">为什么 订阅令牌 是 Signature-Key JWT</a>
         </h3>
-<p id="appendix-A.2-1">订阅令牌同时具有两个功能：证明智能体身份（通过<code>cnf.jwk</code>+HTTP签名）和注册订阅（通过<code>eid</code>、<code>aud</code>、<code>exp</code>）。将其呈现为 <code>Signature-Key</code> JWT 意味着对订阅端点的单个签名 HTTP 请求无需单独的凭据或标头即可完成这两项任务。<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-2">这在结构上类似于智能体令牌——两者都是带有<code>cnf.jwk</code>的 AP 签名 JWT，以<code>typ</code>区分。无论是使用智能体令牌处理智能体身份访问下的请求还是使用订阅令牌进行订阅注册，资源的验证路径都是相同的。<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.2-3">另一种方案——一个单独的标头或主体参数，连同智能体令牌、用户身份令牌或智能体以其他方式提供的授权令牌一起携带订阅令牌——被拒绝，因为它需要两个凭证，而仅订阅令牌就足够了。<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-1">订阅令牌同时承担两项功能：它通过 <code>cnf.jwk</code> 和 HTTP 签名证明智能体的身份，并通过 <code>eid</code>、<code>aud</code>、<code>exp</code> 完成订阅登记。把它作为 <code>Signature-Key</code> JWT 出示，意味着只需向订阅端点发送一条已签名的 HTTP 请求，就能同时完成这两件事，而不需要单独的凭据或首部字段。<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-2">这在结构上与智能体令牌类似——二者都是由 AP 签名、带有 <code>cnf.jwk</code> 的 JWT，只是通过 <code>typ</code> 区分。资源的验证路径相同：无论它是在处理带有智能体身份访问的智能体令牌请求，还是处理带有订阅令牌的订阅登记请求。<a href="#appendix-A.2-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-3">另一种做法——使用单独的首部字段或正文参数，在智能体原本会出示的智能体令牌、用户身份令牌或授权令牌之外，再携带订阅令牌——之所以被否决，是因为它需要两份凭据，而仅订阅令牌一项就已足够。<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-aud-in-the-subscribe-token-is-the-resource">
 <section id="appendix-A.3">
         <h3 id="name-why-aud-in-the-subscribe-to">
-<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-why-aud-in-the-subscribe-to" class="section-name selfRef">为什么订阅令牌中的<code>aud</code>是资源</a>
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-why-aud-in-the-subscribe-to" class="section-name selfRef">订阅令牌中的 <code>aud</code> 为什么是资源</a>
         </h3>
-<p id="appendix-A.3-1"><code>aud</code>声明将事件传递授权限制到特定资源。只有<code>aud</code>中指定的资源可以将此<code>eid</code>的事件传递给AP。这可以防止：<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-1"><code>aud</code> 声明将事件投递授权限制为某个特定资源。只有 <code>aud</code> 中指明的资源才可以为这个 <code>eid</code> 向 AP 投递事件。这可以防止：<a href="#appendix-A.3-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="appendix-A.3-2.1">将事件注入另一个智能体的订阅通道而导致的资源受到损害。<a href="#appendix-A.3-2.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="appendix-A.3-2.2">AP 接受来自意外呼叫者的事件。<a href="#appendix-A.3-2.2" class="pilcrow">¶</a></li>
+<li class="compact" id="appendix-A.3-2.1">被攻陷的资源向另一个智能体的订阅频道注入事件。<a href="#appendix-A.3-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.3-2.2">AP 接受来自意外调用方的事件。<a href="#appendix-A.3-2.2" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="appendix-A.3-3">AP 通过将调用资源（由其 HTTP 签名标识）与存储在订阅记录中的订阅令牌中的 <code>aud</code> 进行匹配来强制执行此操作。<a href="#appendix-A.3-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.3-3">AP 通过将调用资源（由其 HTTP 签名标识）与存储在订阅记录中的订阅令牌里的 <code>aud</code> 相匹配来执行这一点。<a href="#appendix-A.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-exp-is-the-jwt-validity-period-not-the-subscription-lifetime">
 <section id="appendix-A.4">
         <h3 id="name-why-exp-is-the-jwt-validity">
-<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-exp-is-the-jwt-validity" class="section-name selfRef">为什么<code>exp</code>是JWT有效期，而不是订阅生命周期</a>
+<a href="#appendix-A.4" class="section-number selfRef">A.4. </a><a href="#name-why-exp-is-the-jwt-validity" class="section-name selfRef"><code>exp</code> 为什么是 JWT 有效期，而不是订阅生命周期</a>
         </h3>
-<p id="appendix-A.4-1">订阅生命周期是注册时智能体和资源之间的协商。该资源对于最长订阅持续时间有自己的策略。这些持续时间可以是几天或几个月，并且是特定于资源的。<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.4-2">订阅令牌的<code>exp</code>是标准 JWT 有效性窗口——资源可以接受该令牌进行注册的时间长度。将 JWT 有效性与订阅生命周期混为一谈，要么会强制使用非常长寿命的令牌（安全问题：重播窗口），要么会强制使用非常短的订阅（用户体验问题：订阅在有用之前就过期了）。<a href="#appendix-A.4-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.4-3">资源以智能体和资源在注册时协商的任何生命周期存储订阅记录。认购令牌是注册凭证，而非认购政策文件。<a href="#appendix-A.4-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.4-1">订阅生命周期是智能体与资源在登记时协商出来的。资源对订阅最长持续时间有自己的策略。这些持续时间可以是数天或数月，并且因资源而异。<a href="#appendix-A.4-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.4-2">订阅令牌的 <code>exp</code> 是标准的 JWT 有效窗口——也就是资源可以在多长时间内接受这个令牌用于登记。把 JWT 的有效期与订阅生命周期混为一谈，要么会迫使令牌具有很长的存活期（安全方面的顾虑：重放窗口），要么会迫使订阅时间很短（用户体验方面的顾虑：订阅在真正可用之前就过期了）。<a href="#appendix-A.4-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.4-3">资源会把订阅记录按智能体与资源在登记时协商出的任意生命周期保存下来。订阅令牌是登记凭据，不是订阅策略文档。<a href="#appendix-A.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-max-uses-is-in-the-subscribe-token">
 <section id="appendix-A.5">
         <h3 id="name-why-max_uses-is-in-the-subs">
-<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-max_uses-is-in-the-subs" class="section-name selfRef">为什么订阅令牌中有<code>max_uses</code></a>
+<a href="#appendix-A.5" class="section-number selfRef">A.5. </a><a href="#name-why-max_uses-is-in-the-subs" class="section-name selfRef"><code>max_uses</code> 为什么在订阅令牌中</a>
         </h3>
-<p id="appendix-A.5-1"><code>max_uses</code>是 AP 对给定<code>eid</code>接受多少事件令牌的限制。它是 AP 强制执行的，而不是资源强制执行的。将其放置在 AP 发行和控制的订阅令牌中，使其成为 AP 策略，无需单独的 AP 配置步骤。<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.5-2">对于单次事件（确认此保留），<code>max_uses: 1</code>确保 AP 恰好接受一个事件。对于持续订阅，省略<code>max_uses</code>（无限制）。当<code>max_uses</code>不存在时，就没有哨兵值——不存在意味着无限制，避免了对特殊值（例如-1）的需要。<a href="#appendix-A.5-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.5-3">每次交付后，AP 在<code>202 Accepted</code>响应正文中通知资源剩余的使用情况。资源应当（SHOULD）以<code>remaining_uses: 0</code>为信号，清理其订阅记录，并提示智能体重新订阅。这使得 AP 成为执行点，同时为资源提供管理订阅生命周期所需的状态。<a href="#appendix-A.5-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-1"><code>max_uses</code> 是 AP 对某个 <code>eid</code> 最多接受多少个事件令牌的限制。它由 AP 施加，而不是由资源施加。把它放进订阅令牌——也就是 AP 签发并控制的令牌——就能把它变成 AP 策略，而不需要单独的 AP 配置步骤。<a href="#appendix-A.5-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-2">对于单次事件（确认这个预订），<code>max_uses: 1</code> 可确保 AP 恰好接受一个事件。对于持续订阅，则省略 <code>max_uses</code>（表示无限制）。当 <code>max_uses</code> 缺失时，不存在哨兵值——缺失就表示无限制，因此不需要像 -1 这样的特殊值。<a href="#appendix-A.5-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.5-3">AP 在每次投递后都会在 <code>202 Accepted</code> 响应正文中把剩余可用次数告知资源。资源应当使用 <code>remaining_uses: 0</code> 作为清理其订阅记录并提示智能体重新订阅的信号。这样既让 AP 继续作为执行点，也让资源获得管理订阅生命周期所需的状态。<a href="#appendix-A.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-the-event-token-is-the-transport-layer-not-the-data-layer">
 <section id="appendix-A.6">
         <h3 id="name-why-the-event-token-is-the-">
-<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-the-event-token-is-the-" class="section-name selfRef">为什么事件令牌是传输层而不是数据层</a>
+<a href="#appendix-A.6" class="section-number selfRef">A.6. </a><a href="#name-why-the-event-token-is-the-" class="section-name selfRef">事件令牌为什么是传输层，而不是数据层</a>
         </h3>
-<p id="appendix-A.6-1">事件令牌仅携带安全、路由和关联所需的内容：<code>iss</code>、<code>aud</code>、<code>eid</code>、<code>jti</code>、<code>exp</code>和<code>body_s256</code>。它是加密层——AP 使用它来验证资源、查找订阅并验证交付是否经过授权。智能体用它来验证真实性，验证主体，并通过<code>eid</code>查找其上下文。<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.6-2">特定于事件的数据作为 POST 正文传输。事件类型的 AsyncAPI 消息架构定义了有效负载结构。这种分离使 JWT 保持最小，并避免将事件数据嵌入到已签名但未加密的信封中。相反，令牌携带主体的摘要：智能体从 AP（而不是从资源）接收主体，并且无法验证资源的 HTTP 签名，因此 <code>body_s256</code> 是将资源的签名通过有效负载传递给智能体。 对于智能体需要有效负载之外的完整详细信息的事件，它会从资源的数据 API 中获取这些详细信息，并提供资源对该数据所需的令牌。<a href="#appendix-A.6-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-1">事件令牌只携带安全、路由和关联所需的信息：<code>iss</code>、<code>aud</code>、<code>eid</code>、<code>jti</code>、<code>exp</code> 和 <code>body_s256</code>。它是密码学层——AP 用它来验证资源身份、查找订阅，并验证投递是否获授权。智能体用它来验证真实性、验证正文，并通过 <code>eid</code> 查找其上下文。<a href="#appendix-A.6-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.6-2">事件特定的数据作为 POST 正文传输。该事件类型的 AsyncAPI 消息模式定义了载荷结构。这样的分离使 JWT 保持最小化，并避免把事件数据嵌入一个已签名但未加密的信封中。令牌改为携带正文的摘要：智能体从 AP 接收正文，而不是从资源接收正文，并且无法验证资源的 HTTP 签名，因此 <code>body_s256</code> 承载了资源对该载荷的签名并将其传递给智能体。对于智能体需要载荷之外完整细节的事件，它会从资源的数据 API 获取这些细节，并出示资源为该数据所要求的令牌。<a href="#appendix-A.6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-the-event-token-uses-the-self-jwt-scheme">
 <section id="appendix-A.7">
         <h3 id="name-why-the-event-token-uses-th">
-<a href="#appendix-A.7" class="section-number selfRef">A.7. </a><a href="#name-why-the-event-token-uses-th" class="section-name selfRef">为什么事件令牌使用 self-jwt 方案</a>
+<a href="#appendix-A.7" class="section-number selfRef">A.7. </a><a href="#name-why-the-event-token-uses-th" class="section-name selfRef">事件令牌为什么使用 self-jwt 方案</a>
         </h3>
-<p id="appendix-A.7-1">智能体令牌和订阅令牌使用<code>jwt</code>Signature-Key方案，因为它们是委托凭证：AP发布JWT，JWT通过<code>cnf.jwk</code>将HTTP签名权限委托给智能体的密钥。事件令牌没有委托——资源发出 JWT 并使用相同的密钥对 HTTP 请求本身进行签名。 <code>self-jwt</code>方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）正是这样建模的：JWT 颁发者和 HTTP 签名者是同一方，<code>cnf</code>不存在，并且从<code>{iss}/.well-known/{dwk}</code>发现的密钥（与<code>kid</code>匹配）验证 JWT 和 HTTP 消息签名。 使用<code>self-jwt</code>可以让事件令牌在Signature-Key JWT中携带应用程序声明（<code>eid</code>、<code>aud</code>、<code>exp</code>、<code>body_s256</code>），而无需发明针对<code>jwt</code>方案的AAuth特定扩展。<a href="#appendix-A.7-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.7-1">智能体令牌和订阅令牌使用 <code>jwt</code> Signature-Key 方案，因为它们是委派凭据：AP 签发 JWT，而 JWT 通过 <code>cnf.jwk</code> 将 HTTP 签名权限委派给智能体的密钥。事件令牌没有委派——资源签发 JWT，并且由它自己用同一把密钥签名该 HTTP 请求。<code>self-jwt</code> 方案（<span>[<a href="#I-D.hardt-httpbis-signature-key" class="cite xref">I-D.hardt-httpbis-signature-key</a>]</span>）正好对应这种情况：JWT 签发方与 HTTP 签名方是同一方，<code>cnf</code> 不存在，而从 <code>{iss}/.well-known/{dwk}</code> 发现的密钥（通过 <code>kid</code> 匹配）可同时验证 JWT 和 HTTP 消息签名。使用 <code>self-jwt</code> 让事件令牌可以在 Signature-Key JWT 中携带应用声明（<code>eid</code>、<code>aud</code>、<code>exp</code>、<code>body_s256</code>），而无需为 <code>jwt</code> 方案发明 AAuth 专用扩展。<a href="#appendix-A.7-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-exp-in-the-event-token-is-the-response-window">
 <section id="appendix-A.8">
         <h3 id="name-why-exp-in-the-event-token-">
-<a href="#appendix-A.8" class="section-number selfRef">A.8. </a><a href="#name-why-exp-in-the-event-token-" class="section-name selfRef">为什么Event Token中的<code>exp</code>是响应窗口</a>
+<a href="#appendix-A.8" class="section-number selfRef">A.8. </a><a href="#name-why-exp-in-the-event-token-" class="section-name selfRef">事件令牌中的 <code>exp</code> 为什么是响应窗口</a>
         </h3>
-<p id="appendix-A.8-1">事件令牌中的<code>exp</code>声明定义了智能体必须响应事件的时间。它的含义是特定于事件的：对于等候名单空位，它是智能体必须声明该空位的截止日期；对于发货确认，可能需要更长的确认窗口。<a href="#appendix-A.8-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.8-2">AP 近乎实时地传送事件。如果 AP 无法在事件<code>exp</code>之前传递事件，则智能体不应对其采取行动（响应窗口已关闭）。智能体在行动前验证<code>exp</code>。<a href="#appendix-A.8-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.8-1">事件令牌中的 <code>exp</code> 声明定义了智能体有多长时间来响应该事件。它的含义取决于具体事件：对于候补名额，它是智能体必须在此之前认领该名额的截止时间；对于发货确认，它可能是一个更长的确认窗口。<a href="#appendix-A.8-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.8-2">AP 以近乎实时的方式投递事件。如果 AP 无法在事件的 <code>exp</code> 之前完成投递，智能体就不应对其采取行动（响应窗口已经关闭）。智能体在采取行动之前会先验证 <code>exp</code>。<a href="#appendix-A.8-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-protected-subscriptions-use-a-pre-authorized-url">
 <section id="appendix-A.9">
         <h3 id="name-why-protected-subscriptions">
-<a href="#appendix-A.9" class="section-number selfRef">A.9. </a><a href="#name-why-protected-subscriptions" class="section-name selfRef">为什么受保护的订阅使用预授权 URL</a>
+<a href="#appendix-A.9" class="section-number selfRef">A.9. </a><a href="#name-why-protected-subscriptions" class="section-name selfRef">受保护的订阅为什么使用预授权 URL</a>
         </h3>
-<p id="appendix-A.9-1">对于受保护的事件通道，资源需要在接受订阅之前验证订阅智能体是否已在先前的交互中获得授权。这种幼稚的方法——在订阅调用中同时需要用户身份令牌或授权令牌以及订阅令牌——很尴尬，因为这两个令牌服务于不同的目的，并且将用户身份令牌或授权令牌与订阅令牌一起传送<code>Signature-Key</code>没有建立AAuth模式。<a href="#appendix-A.9-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.9-2">预授权订阅 URL 模式干净地解决了这个问题：在之前的身份验证交互中捕获授权，并且资源返回对此上下文进行编码的票证 URL。然后，智能体仅在票证 URL 处提供订阅令牌。 HTTP签名覆盖URL路径（包括票证），将订阅令牌的身份绑定到这个特定的授权上下文。<a href="#appendix-A.9-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.9-3">这镜像了已建立的模式（OAuth 授权代码、S3 预签名 URL），同时保留 AAuth 事件不变：所有订阅端点仅接受订阅令牌作为 <code>Signature-Key</code> JWT。<a href="#appendix-A.9-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.9-1">对于受保护的事件频道，资源需要在接受订阅之前确认，订阅该频道的智能体已经在先前交互中获得授权。天真的做法——在订阅调用上同时要求用户身份令牌或授权令牌以及订阅令牌——很别扭，因为这两种令牌用途不同，而且在 <code>Signature-Key</code> 订阅令牌旁边携带用户身份令牌或授权令牌并没有既定的 AAuth 模式。<a href="#appendix-A.9-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.9-2">预授权订阅 URL 模式很好地解决了这个问题：授权被记录在之前经过身份验证的交互中，而资源返回一个编码了该上下文的票据 URL。然后智能体只需在该票据 URL 处出示订阅令牌即可。HTTP 签名覆盖 URL 路径（包括票据），从而把订阅令牌的身份与这一特定授权上下文绑定起来。<a href="#appendix-A.9-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.9-3">这与既有模式（OAuth 授权码、S3 预签名 URL）相呼应，同时保持 AAuth Events 的不变式：所有订阅端点都只接受订阅令牌作为 <code>Signature-Key</code> JWT。<a href="#appendix-A.9-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="why-asyncapi-is-the-discovery-vocabulary">
 <section id="appendix-A.10">
         <h3 id="name-why-asyncapi-is-the-discove">
-<a href="#appendix-A.10" class="section-number selfRef">A.10. </a><a href="#name-why-asyncapi-is-the-discove" class="section-name selfRef">为什么 AsyncAPI 是发现词汇</a>
+<a href="#appendix-A.10" class="section-number selfRef">A.10. </a><a href="#name-why-asyncapi-is-the-discove" class="section-name selfRef">为什么 AsyncAPI 是发现词汇表</a>
         </h3>
-<p id="appendix-A.10-1">AsyncAPI 是描述事件驱动 API 的事实上的标准。它描述了通道、消息模式、安全要求和（通过参数化地址）动态订阅端点。 AAuth R3 词汇框架已经可以容纳每个资源的多个词汇 — AsyncAPI 自然地与 OpenAPI 一起用于同步操作。<a href="#appendix-A.10-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.10-2">AAuth 资源的 AsyncAPI 文档的目标读取器是支持 AAuth 的智能体，而不是通用的 AsyncAPI 工具。这意味着 <code>aauth_subscribe</code> 安全方案（类型：<code>http</code>，方案：<code>aauth-subscribe</code>）不需要被 Swagger UI 或代码生成器理解——它是智能体利益的声明，根据本规范进行解释。<a href="#appendix-A.10-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.10-1">AsyncAPI 是描述事件驱动 API 的事实标准。它描述频道、消息模式、安全要求，以及（通过参数化地址）动态订阅端点。AAuth R3 词汇表框架已经能够为每个资源容纳多个词汇表——AsyncAPI 与 OpenAPI 可自然并列，用于同步操作。<a href="#appendix-A.10-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.10-2">AAuth 资源的 AsyncAPI 文档面向的目标读者是具备 AAuth 能力的智能体，而不是通用的 AsyncAPI 工具。这意味着 <code>aauth_subscribe</code> 安全方案（type: <code>http</code>, scheme: <code>aauth-subscribe</code>）不需要被 Swagger UI 或代码生成器理解——它是为了让智能体受益而声明的，并按本规范解释。<a href="#appendix-A.10-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="comparison-to-existing-patterns">
@@ -1400,58 +1498,58 @@ components:
             <tr>
               <th class="text-left" rowspan="1" colspan="1"></th>
               <th class="text-left" rowspan="1" colspan="1">AAuth 事件</th>
-              <th class="text-left" rowspan="1" colspan="1">网络钩子</th>
-              <th class="text-left" rowspan="1" colspan="1">网络订阅</th>
-              <th class="text-left" rowspan="1" colspan="1">CIBA（平）</th>
-              <th class="text-left" rowspan="1" colspan="1">网页推送</th>
+              <th class="text-left" rowspan="1" colspan="1">Webhooks</th>
+              <th class="text-left" rowspan="1" colspan="1">WebSub</th>
+              <th class="text-left" rowspan="1" colspan="1">CIBA（ping）</th>
+              <th class="text-left" rowspan="1" colspan="1">Web Push</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">接收者需要公共 URL</td>
+              <td class="text-left" rowspan="1" colspan="1">接收方需要公开 URL</td>
               <td class="text-left" rowspan="1" colspan="1">否</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
               <td class="text-left" rowspan="1" colspan="1">否</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">来电者身份</td>
-              <td class="text-left" rowspan="1" colspan="1">加密（资源密钥）</td>
-              <td class="text-left" rowspan="1" colspan="1">HMAC 共享秘密</td>
+              <td class="text-left" rowspan="1" colspan="1">调用方身份</td>
+              <td class="text-left" rowspan="1" colspan="1">加密学（资源密钥）</td>
+              <td class="text-left" rowspan="1" colspan="1">HMAC 共享密钥</td>
               <td class="text-left" rowspan="1" colspan="1">无</td>
-              <td class="text-left" rowspan="1" colspan="1">客户信誉</td>
+              <td class="text-left" rowspan="1" colspan="1">客户端凭据</td>
               <td class="text-left" rowspan="1" colspan="1">推送服务</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">资源中的订阅者身份</td>
+              <td class="text-left" rowspan="1" colspan="1">资源侧的订阅者身份</td>
               <td class="text-left" rowspan="1" colspan="1">智能体标识符（<code>sub</code>）</td>
               <td class="text-left" rowspan="1" colspan="1">无</td>
               <td class="text-left" rowspan="1" colspan="1">无</td>
-              <td class="text-left" rowspan="1" colspan="1">客户ID</td>
-              <td class="text-left" rowspan="1" colspan="1">订阅ID</td>
+              <td class="text-left" rowspan="1" colspan="1">客户端 ID</td>
+              <td class="text-left" rowspan="1" colspan="1">订阅 ID</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">按操作订阅</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
-              <td class="text-left" rowspan="1" colspan="1">否（账户级别）</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
+              <td class="text-left" rowspan="1" colspan="1">否（账户级）</td>
               <td class="text-left" rowspan="1" colspan="1">否</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
               <td class="text-left" rowspan="1" colspan="1">否</td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">一般事件类型</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
+              <td class="text-left" rowspan="1" colspan="1">通用事件类型</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
               <td class="text-left" rowspan="1" colspan="1">否（仅限授权）</td>
-              <td class="text-left" rowspan="1" colspan="1">是的</td>
+              <td class="text-left" rowspan="1" colspan="1">是</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">标准描述格式</td>
-              <td class="text-left" rowspan="1" colspan="1">异步API (R3)</td>
-              <td class="text-left" rowspan="1" colspan="1">专有</td>
-              <td class="text-left" rowspan="1" colspan="1">原子/RSS</td>
+              <td class="text-left" rowspan="1" colspan="1">AsyncAPI（R3）</td>
+              <td class="text-left" rowspan="1" colspan="1">专有格式</td>
+              <td class="text-left" rowspan="1" colspan="1">Atom/RSS</td>
               <td class="text-left" rowspan="1" colspan="1">N/A</td>
               <td class="text-left" rowspan="1" colspan="1">无</td>
             </tr>
@@ -1465,15 +1563,15 @@ components:
 <div id="non-normative-ap-agent">
 <section id="appendix-B">
       <h2 id="name-non-normative-ap-to-agent-d">
-<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-non-normative-ap-to-agent-d" class="section-name selfRef">非规范 AP 到智能体传送示例</a>
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-non-normative-ap-to-agent-d" class="section-name selfRef">AP 向智能体投递的非规范性示例</a>
       </h2>
-<p id="appendix-B-1">AP 如何向智能体传递事件令牌取决于平台，本文档未指定。以下示例说明了常见模式，与<span>[<a href="#I-D.hardt-aauth-bootstrap" class="cite xref">I-D.hardt-aauth-bootstrap</a>]</span>中针对智能体令牌获取所采取的方法类似。<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-1">AP 如何将事件令牌投递给智能体取决于平台，本文档未作规定。下列示例说明常见模式，并与 <span>[<a href="#I-D.hardt-aauth-bootstrap" class="cite xref">I-D.hardt-aauth-bootstrap</a>]</span> 中采用的智能体令牌获取方法相呼应。<a href="#appendix-B-1" class="pilcrow">¶</a></p>
 <div id="workload-agents">
 <section id="appendix-B.1">
         <h3 id="name-workload-agents">
 <a href="#appendix-B.1" class="section-number selfRef">B.1. </a><a href="#name-workload-agents" class="section-name selfRef">工作负载智能体</a>
         </h3>
-<p id="appendix-B.1-1">工作负载智能体（在云功能、容器或批处理作业中运行）可以使用 AP 内部端点在启动时轮询 AP 来查找待处理事件令牌。 AP 充当持久收件箱 — 存储事件令牌直到工作负载轮询。工作负载在开始其主要任务之前验证并处理待处理事件。<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.1-1">工作负载智能体（运行于云函数、容器或批处理作业中）可以在启动时通过 AP 内部端点轮询 AP，以获取待处理的事件令牌。AP 充当持久化收件箱——在工作负载轮询之前存储事件令牌。工作负载在开始其主要任务之前，先验证并处理待处理事件。<a href="#appendix-B.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="mobile-agents">
@@ -1481,15 +1579,15 @@ components:
         <h3 id="name-mobile-agents">
 <a href="#appendix-B.2" class="section-number selfRef">B.2. </a><a href="#name-mobile-agents" class="section-name selfRef">移动智能体</a>
         </h3>
-<p id="appendix-B.2-1">移动智能体可以通过平台的本机推送通知基础设施（iOS 上的 APN、Android 上的 FCM）接收事件。 AP 持有智能体在注册时注册的推送令牌，并通过推送通知将事件令牌传递给智能体。智能体在收到信息后唤醒，如果需要，从 AP 获取完整的事件令牌，并对其进行处理。<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.2-1">移动智能体可以通过平台原生的推送通知基础设施接收事件（iOS 上的 APNs、Android 上的 FCM）。AP 持有智能体在登记时注册的推送令牌，并通过推送通知将事件令牌投递给智能体。智能体在收到通知后唤醒，如有需要则从 AP 获取完整的事件令牌，然后处理它。<a href="#appendix-B.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="web-agents">
 <section id="appendix-B.3">
         <h3 id="name-web-agents">
-<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-web-agents" class="section-name selfRef">网络智能体</a>
+<a href="#appendix-B.3" class="section-number selfRef">B.3. </a><a href="#name-web-agents" class="section-name selfRef">Web 智能体</a>
         </h3>
-<p id="appendix-B.3-1">具有持久会话的 Web 智能体可以通过服务器发送事件 (SSE) 或智能体与 AP 维护的 WebSocket 连接来接收事件。当事件令牌到达时，AP 通过此连接流式传输事件令牌。<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.3-1">具有持久会话的 Web 智能体可以通过其与 AP 保持的 server-sent event（SSE）或 WebSocket 连接接收事件。AP 会在事件到达时，通过该连接流式发送事件令牌。<a href="#appendix-B.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="self-hosted-agents">
@@ -1497,9 +1595,9 @@ components:
         <h3 id="name-self-hosted-agents">
 <a href="#appendix-B.4" class="section-number selfRef">B.4. </a><a href="#name-self-hosted-agents" class="section-name selfRef">自托管智能体</a>
         </h3>
-<p id="appendix-B.4-1">自托管智能体可以通过两种方式接收事件，具体取决于它是管理自己的 AP 还是委托给外部 AP。<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
-<p id="appendix-B.4-2">如果智能体充当自己的AP（<span>[<a href="#I-D.hardt-aauth-bootstrap" class="cite xref">I-D.hardt-aauth-bootstrap</a>]</span>），它可能会暴露内部事件端点。事件由资源直接传递到该端点——AP和智能体是并置的。<a href="#appendix-B.4-2" class="pilcrow">¶</a></p>
-<p id="appendix-B.4-3">如果智能体使用外部 AP 服务，它会维护与 AP 收件箱服务的出站持久连接（SSE、WebSocket 或类似机制）。当事件令牌和有效负载到达时，AP 通过此连接传递事件令牌和有效负载。自托管智能体不需要公共入站端点 - 到 AP 的出站连接就足够了。<a href="#appendix-B.4-3" class="pilcrow">¶</a></p>
+<p id="appendix-B.4-1">自托管智能体可根据其自行管理 AP 还是委托给外部 AP，以两种方式接收事件。<a href="#appendix-B.4-1" class="pilcrow">¶</a></p>
+<p id="appendix-B.4-2">如果智能体充当自己的 AP（<span>[<a href="#I-D.hardt-aauth-bootstrap" class="cite xref">I-D.hardt-aauth-bootstrap</a>]</span>），它可以暴露一个内部事件端点。资源会直接将事件投递到该端点——AP 与智能体同置一处。<a href="#appendix-B.4-2" class="pilcrow">¶</a></p>
+<p id="appendix-B.4-3">如果智能体使用外部 AP 服务，它会与 AP 的收件箱服务保持一条出站的持久连接（SSE、WebSocket 或类似机制）。AP 会在事件令牌和载荷到达时，通过这条连接投递它们。自托管智能体不需要公开的入站端点——到 AP 的出站连接已经足够。<a href="#appendix-B.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1508,7 +1606,7 @@ components:
 <div id="authors-addresses">
 <section id="appendix-C">
       <h2 id="name-authors-address">
-<a href="#name-authors-address" class="section-name selfRef">作者联系方式</a>
+<a href="#name-authors-address" class="section-name selfRef">作者地址</a>
       </h2>
 <address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>

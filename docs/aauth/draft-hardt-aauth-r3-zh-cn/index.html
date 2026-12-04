@@ -32,22 +32,22 @@
 <main class="draft-document" id="draft-content">
 <h1 id="title">AAuth 富资源请求（R3）</h1>
 
-<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>机器翻译，已抽查技术术语。代码、请求示例和协议字段保留原文。原文的版权和许可见本文版权声明。遇到理解差异时请以 <a href="https://www.ietf.org/archive/id/draft-hardt-aauth-r3-00.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">draft-hardt-aauth-r3-00</p></aside>
+<aside class="draft-notice"><p><strong>简体中文译本 · 供个人参考</strong></p><p>根据所列英文草案翻译。协议字段、报文和代码示例保留原文。如有疑义，请以 <a href="https://www.ietf.org/archive/id/draft-hardt-aauth-r3-00.html" lang="en">英文原稿</a>为准。</p><p class="docinfo">draft-hardt-aauth-r3-00</p></aside>
 <div id="internal-metadata" class="document-information">
 <dl id="identifiers">
-<dt class="label-workgroup">工作组</dt>
+<dt class="label-workgroup">工作组：</dt>
 <dd class="workgroup">TBD</dd>
-<dt class="label-internet-draft">互联网草案</dt>
+<dt class="label-internet-draft">Internet-Draft：</dt>
 <dd class="internet-draft">draft-hardt-aauth-r3-00</dd>
-<dt class="label-published">发布日期</dt>
+<dt class="label-published">发布：</dt>
 <dd class="published">
 <time datetime="2026-09-28" class="published">2026 年 9 月 28 日</time>
     </dd>
-<dt class="label-intended-status">拟定状态</dt>
-<dd class="intended-status">标准轨</dd>
-<dt class="label-expires">到期日期</dt>
+<dt class="label-intended-status">预期状态：</dt>
+<dd class="intended-status">标准跟踪</dd>
+<dt class="label-expires">到期：</dt>
 <dd class="expires"><time datetime="2027-04-01">2027 年 4 月 1 日</time></dd>
-<dt class="label-authors">作者</dt>
+<dt class="label-authors">作者：</dt>
 <dd class="authors">
 <div class="author">
       <div class="author-name">D. Hardt</div>
@@ -59,26 +59,26 @@
 
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">摘要</a></h2>
-<p id="section-abstract-1">本文件定义 AAuth 富资源请求（R3）。它扩展 AAuth 协议（[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]），支持基于词汇表的结构化资源访问授权。资源发布按内容寻址的 R3 授权定义文档，并公布描述其操作的词汇表。智能体使用这些词汇表请求访问。授权令牌以同一种词汇表格式载明获准的操作，资源可直接据此执行授权。资源还可在词汇表中逐项标注操作所需的凭证，方便智能体在首次调用前规划。R3 提供可呈现给人的同意上下文，并通过授权令牌内的 <code>r3_s256</code> 哈希为审计保留按内容寻址的依据。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">本文定义 AAuth 富资源请求（R3）。这项 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）扩展以词汇表为基础，对资源访问实行结构化授权。资源端发布采用内容寻址的 R3 授权定义文档，并公布用于描述其操作的词汇表。智能体按词汇表请求访问；授权令牌用相同格式记录获批操作，资源端可直接依据令牌执行授权。资源端在词汇表中逐项标明操作所需的凭证，便于智能体在首次调用前进行规划。R3 提供可展示给用户、供其判断是否同意的上下文，并通过授权令牌中的 <code>r3_s256</code> 哈希值为审计提供可按内容追溯的依据。<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 
 <section class="note" id="section-note.1">
       <h2 id="name-discussion-venues">
 <a href="#name-discussion-venues" class="section-name selfRef">讨论渠道</a>
       </h2>
-<p id="section-note.1-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-note.1-1" class="pilcrow">¶</a></p>
-<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。该草案的来源和问题跟踪器可以在<a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a>找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
+<p id="section-note.1-1"><em>注意：本文本节将在发布为 RFC 之前删除。</em><a href="#section-note.1-1" class="pilcrow">¶</a></p>
+<p id="section-note.1-2">本文档是 AAuth 规范系列的一部分。本草案的源文件和问题跟踪器可在 <a href="https://github.com/dickhardt/AAuth">https://github.com/dickhardt/AAuth</a> 找到。<a href="#section-note.1-2" class="pilcrow">¶</a></p>
 </section>
 
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
         <h2 id="name-status-of-this-memo">
-<a href="#name-status-of-this-memo" class="section-name selfRef">本文状态</a>
+<a href="#name-status-of-this-memo" class="section-name selfRef">本备忘录状态</a>
         </h2>
-<p id="section-boilerplate.1-1">本互联网草案按 BCP 78 和 BCP 79 的规定提交。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-2">互联网草案是互联网工程任务组（IETF）的工作文件。其他组织也可以互联网草案的形式分发工作文件。现行互联网草案列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-3">互联网草案的最长有效期为六个月，随时可能被更新、替代或废止。互联网草案不宜作为参考资料，引用时应标明它是「进行中的工作」。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.1-4">本网络草案将于2027年4月1日到期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-1">本 Internet-Draft 的提交完全符合 BCP 78 和 BCP 79 的规定。<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">Internet-Drafts 是互联网工程任务组（IETF）的工作文档。请注意，其他组织也可能将工作文档作为 Internet-Drafts 发布。当前 Internet-Drafts 列表见 <a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a>。<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">Internet-Drafts 是有效期最长为六个月的草案文档，并且可在任何时候被其他文档更新、替换或废弃。将 Internet-Drafts 作为参考材料使用，或将其引用为除“进行中的工作”之外的任何内容，都是不恰当的。<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">本 Internet-Draft 将于 2027 年 4 月 1 日到期。<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -90,7 +90,7 @@
 <p id="section-boilerplate.2-1">
             Copyright (c) 2026 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
-<p id="section-boilerplate.2-2">本文件受 BCP 78 和本文件发布之日有效的 <a href="https://trustee.ietf.org/license-info">IETF Trust《IETF 文件相关法律条款》</a>约束。请仔细阅读这些文件，它们说明了您对本文件享有的权利及所受的限制。从本文件中提取的代码组件必须包含《法律条款》第 4.e 节所述的修订版 BSD 许可文本，并依修订版 BSD 许可的规定按无担保方式提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">本文档受 BCP 78 以及 IETF Trust 关于 IETF 文档的法律条款（<a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a>）约束，这些条款以本文档发布之日生效的版本为准。请仔细阅读这些文档，因为它们说明了你相对于本文档所拥有的权利和限制。自本文档中提取的代码组件必须包含修订版 BSD 许可证文本，具体如 Trust 法律条款第 4.e 节所述，并按修订版 BSD 许可证中所述不附带任何担保提供。<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -110,7 +110,7 @@
             <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology" class="internal xref">术语</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-vocabularies" class="internal xref">词汇</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-vocabularies" class="internal xref">词汇表</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
                 <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-resource-metadata-extension" class="internal xref">资源元数据扩展</a></p>
@@ -119,28 +119,28 @@
                 <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-operation-identifier-scope" class="internal xref">操作标识符范围</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
-                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-standard-vocabularies" class="internal xref">标准词汇</a></p>
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-standard-vocabularies" class="internal xref">标准词汇表</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.1">
-                    <p id="section-toc.1-1.4.2.3.2.1.1"><a href="#section-4.3.1" class="auto internal xref">4.3.1</a>.  <a href="#name-mcp-vocabulary-urnaauthvoca" class="internal xref">MCP词汇（<code>urn:aauth:vocabulary:mcp</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.1.1"><a href="#section-4.3.1" class="auto internal xref">4.3.1</a>.  <a href="#name-mcp-vocabulary-urnaauthvoca" class="internal xref">MCP 词汇表（<code>urn:aauth:vocabulary:mcp</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.2">
-                    <p id="section-toc.1-1.4.2.3.2.2.1"><a href="#section-4.3.2" class="auto internal xref">4.3.2</a>.  <a href="#name-openapi-vocabulary-urnaauth" class="internal xref">OpenAPI词汇（<code>urn:aauth:vocabulary:openapi</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.2.1"><a href="#section-4.3.2" class="auto internal xref">4.3.2</a>.  <a href="#name-openapi-vocabulary-urnaauth" class="internal xref">OpenAPI 词汇表（<code>urn:aauth:vocabulary:openapi</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.3">
-                    <p id="section-toc.1-1.4.2.3.2.3.1"><a href="#section-4.3.3" class="auto internal xref">4.3.3</a>.  <a href="#name-grpc-vocabulary-urnaauthvoc" class="internal xref">gRPC词汇（<code>urn:aauth:vocabulary:grpc</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.3.1"><a href="#section-4.3.3" class="auto internal xref">4.3.3</a>.  <a href="#name-grpc-vocabulary-urnaauthvoc" class="internal xref">gRPC 词汇表（<code>urn:aauth:vocabulary:grpc</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.4">
-                    <p id="section-toc.1-1.4.2.3.2.4.1"><a href="#section-4.3.4" class="auto internal xref">4.3.4</a>.  <a href="#name-graphql-vocabulary-urnaauth" class="internal xref">GraphQL词汇（<code>urn:aauth:vocabulary:graphql</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.4.1"><a href="#section-4.3.4" class="auto internal xref">4.3.4</a>.  <a href="#name-graphql-vocabulary-urnaauth" class="internal xref">GraphQL 词汇表（<code>urn:aauth:vocabulary:graphql</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.5">
-                    <p id="section-toc.1-1.4.2.3.2.5.1"><a href="#section-4.3.5" class="auto internal xref">4.3.5</a>.  <a href="#name-asyncapi-vocabulary-urnaaut" class="internal xref">AsyncAPI词汇(<code>urn:aauth:vocabulary:asyncapi</code>)</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.5.1"><a href="#section-4.3.5" class="auto internal xref">4.3.5</a>.  <a href="#name-asyncapi-vocabulary-urnaaut" class="internal xref">AsyncAPI 词汇表（<code>urn:aauth:vocabulary:asyncapi</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.6">
-                    <p id="section-toc.1-1.4.2.3.2.6.1"><a href="#section-4.3.6" class="auto internal xref">4.3.6</a>.  <a href="#name-wsdl-vocabulary-urnaauthvoc" class="internal xref">WSDL词汇（<code>urn:aauth:vocabulary:wsdl</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.6.1"><a href="#section-4.3.6" class="auto internal xref">4.3.6</a>.  <a href="#name-wsdl-vocabulary-urnaauthvoc" class="internal xref">WSDL 词汇表（<code>urn:aauth:vocabulary:wsdl</code>）</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3.2.7">
-                    <p id="section-toc.1-1.4.2.3.2.7.1"><a href="#section-4.3.7" class="auto internal xref">4.3.7</a>.  <a href="#name-odata-vocabulary-urnaauthvo" class="internal xref">OData词汇表（<code>urn:aauth:vocabulary:odata</code>）</a></p>
+                    <p id="section-toc.1-1.4.2.3.2.7.1"><a href="#section-4.3.7" class="auto internal xref">4.3.7</a>.  <a href="#name-odata-vocabulary-urnaauthvo" class="internal xref">OData 词汇表（<code>urn:aauth:vocabulary:odata</code>）</a></p>
 </li>
                 </ul>
 </li>
@@ -150,19 +150,19 @@
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-operation-access-annotation" class="internal xref">操作访问注解</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-access-mode-annotation" class="internal xref">访问模式注释</a></p>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-access-mode-annotation" class="internal xref">访问模式注解</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-budget-annotation" class="internal xref">预算注释</a></p>
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-budget-annotation" class="internal xref">预算注解</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-applying-annotations" class="internal xref">应用注释</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-applying-annotations" class="internal xref">应用注解</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-vocabulary-encodings" class="internal xref">词汇编码</a></p>
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-vocabulary-encodings" class="internal xref">操作词汇表的编码</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
-                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-vocabularies-without-an-enc" class="internal xref">没有编码的词汇</a></p>
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-vocabularies-without-an-enc" class="internal xref">无编码的词汇表</a></p>
 </li>
             </ul>
 </li>
@@ -173,7 +173,7 @@
                 <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-request" class="internal xref">请求</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-response" class="internal xref">回应</a></p>
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-response" class="internal xref">响应</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
                 <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-operations-spanning-multipl" class="internal xref">跨越多个定义的操作</a></p>
@@ -181,10 +181,10 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-r3-document" class="internal xref">R3文件</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-r3-document" class="internal xref">R3 文档</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
-                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-fields" class="internal xref">领域</a></p>
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-fields" class="internal xref">字段</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
                 <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-content-addressing" class="internal xref">内容寻址</a></p>
@@ -195,16 +195,16 @@
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-r3-processing" class="internal xref">R3处理</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-r3-processing" class="internal xref">R3 处理</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
                 <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-issuer-processing" class="internal xref">签发方处理</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
-                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-auth-token-delivery" class="internal xref">授权令牌传送</a></p>
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-auth-token-delivery" class="internal xref">授权令牌交付</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-caching" class="internal xref">缓存</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-caching" class="internal xref">Caching</a></p>
 </li>
             </ul>
 </li>
@@ -212,29 +212,29 @@
             <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-auth-token-extensions" class="internal xref">授权令牌扩展</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-resource-enforcement" class="internal xref">资源端执行</a></p>
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-resource-enforcement" class="internal xref">由资源端执行授权</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-per-call-proposals" class="internal xref">每次通话提案</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-per-call-proposals" class="internal xref">单次调用提案</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
-                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-proposal-document" class="internal xref">提案文件</a></p>
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-proposal-document" class="internal xref">Proposal Document</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
-                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-flow" class="internal xref">流量</a></p>
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-flow" class="internal xref">流程</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
-                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-large-and-sensitive-payload" class="internal xref">大型且敏感的有效负载</a></p>
+                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-large-and-sensitive-payload" class="internal xref">大规模与敏感载荷</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.4">
-                <p id="section-toc.1-1.10.2.4.1"><a href="#section-10.4" class="auto internal xref">10.4</a>.  <a href="#name-approving-release-rather-th" class="internal xref">批准发布而不是执行</a></p>
+                <p id="section-toc.1-1.10.2.4.1"><a href="#section-10.4" class="auto internal xref">10.4</a>.  <a href="#name-approving-release-rather-th" class="internal xref">批准释放而非执行</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-security-considerations" class="internal xref">安全考虑</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-security-considerations" class="internal xref">安全注意事项</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
                 <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-r3-document-access-restrict" class="internal xref">R3 文档访问限制</a></p>
@@ -243,7 +243,7 @@
                 <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-hash-verification" class="internal xref">哈希验证</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
-                <p id="section-toc.1-1.11.2.3.1"><a href="#section-11.3" class="auto internal xref">11.3</a>.  <a href="#name-audit-log-integrity" class="internal xref">审核日志完整性</a></p>
+                <p id="section-toc.1-1.11.2.3.1"><a href="#section-11.3" class="auto internal xref">11.3</a>.  <a href="#name-audit-log-integrity" class="internal xref">审计日志完整性</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.4">
                 <p id="section-toc.1-1.11.2.4.1"><a href="#section-11.4" class="auto internal xref">11.4</a>.  <a href="#name-operation-validation" class="internal xref">操作验证</a></p>
@@ -252,34 +252,34 @@
                 <p id="section-toc.1-1.11.2.5.1"><a href="#section-11.5" class="auto internal xref">11.5</a>.  <a href="#name-operation-access-annotations" class="internal xref">操作访问注解并非授权</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.6">
-                <p id="section-toc.1-1.11.2.6.1"><a href="#section-11.6" class="auto internal xref">11.6</a>.  <a href="#name-grant-enforcement" class="internal xref">拨款执行</a></p>
+                <p id="section-toc.1-1.11.2.6.1"><a href="#section-11.6" class="auto internal xref">11.6</a>.  <a href="#name-grant-enforcement" class="internal xref">授权强制执行</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-iana-considerations" class="internal xref">IANA 事项</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-iana-considerations" class="internal xref">IANA 考量</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
-                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-jwt-claims-registration" class="internal xref">智威汤逊声明登记</a></p>
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-jwt-claims-registration" class="internal xref">JWT 声明注册</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
-                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-aauth-access-mode-value-reg" class="internal xref">AAuth访问模式值注册</a></p>
+                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-aauth-access-mode-value-reg" class="internal xref">AAuth 访问模式值注册</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
-                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-r3-vocabulary-registry" class="internal xref">R3 词汇注册表</a></p>
+                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-r3-vocabulary-registry" class="internal xref">R3 词汇表注册</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3.2.1">
-                    <p id="section-toc.1-1.12.2.3.2.1.1"><a href="#section-12.3.1" class="auto internal xref">12.3.1</a>.  <a href="#name-designated-expert-instructi" class="internal xref">指定专家指导</a></p>
+                    <p id="section-toc.1-1.12.2.3.2.1.1"><a href="#section-12.3.1" class="auto internal xref">12.3.1</a>.  <a href="#name-designated-expert-instructi" class="internal xref">指定专家说明</a></p>
 </li>
                 </ul>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-implementation-status" class="internal xref">实现现状</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-implementation-status" class="internal xref">实现状态</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-document-history" class="internal xref">文档修订历史</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-document-history" class="internal xref">文档历史</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
             <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-acknowledgments" class="internal xref">致谢</a></p>
@@ -299,18 +299,18 @@
             <p id="section-toc.1-1.17.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-design-rationale" class="internal xref">设计理由</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17.2.1">
-                <p id="section-toc.1-1.17.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-not-rar" class="internal xref">为什么不是 RAR</a></p>
+                <p id="section-toc.1-1.17.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-why-not-rar" class="internal xref">为什么不用 RAR</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
-            <p id="section-toc.1-1.18.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-vocabulary-summary" class="internal xref">词汇总结</a></p>
+            <p id="section-toc.1-1.18.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-vocabulary-summary" class="internal xref">词汇表摘要</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.19">
-            <p id="section-toc.1-1.19.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-comparison-with-rar" class="internal xref">与RAR的比较</a></p>
+            <p id="section-toc.1-1.19.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-comparison-with-rar" class="internal xref">与 RAR 的比较</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.20">
-            <p id="section-toc.1-1.20.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者联系方式</a></p>
+            <p id="section-toc.1-1.20.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">作者地址</a></p>
 </li>
         </ul>
 </nav>
@@ -322,34 +322,39 @@
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">引言</a>
       </h2>
-<p id="section-1-1">状态：探索草案<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）将资源令牌定义为资源声明访问它们所需的授权的机制，并将范围字符串定义为表达可用操作的主要方式。范围足以满足简单、众所周知的访问模式，但在五个方面受到限制：<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-1"><strong>状态：探索性草案</strong><a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）将资源令牌定义为资源声明访问自身所需授权的机制，并将 scope 字符串定义为表达可用操作的主要方式。scope 对于简单、众所周知的访问模式已经足够，但在五个方面存在局限：<a href="#section-1-2" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-1-3">
 <li id="section-1-3.1">
-          <p id="section-1-3.1.1">人类的理解力。像<code>calendar:write</code>这样的范围字符串并不是对决定是否批准的人或提出该决定的 PS 进行自我描述。<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.1.1"><strong>用户能否理解。</strong> 对需要决定是否批准请求的用户，以及负责向用户呈现该请求的 PS 而言，<code>calendar:write</code> 之类的权限范围字符串本身无法说明含义。<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-1-3.2">
-          <p id="section-1-3.2.1">机器精度。范围并未明确拨款涵盖哪些具体操作。<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.2.1"><strong>机器精确性。</strong> scope 不能表达某一项授权具体覆盖哪些操作。<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-1-3.3">
-          <p id="section-1-3.3.1">审计完整性。范围并不能确定授权定义的哪个特定版本在批准时有效。<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.3.1"><strong>审计完整性。</strong> scope 不能标识在批准时生效的是授权定义的哪个具体版本。<a href="#section-1-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-1-3.4">
-          <p id="section-1-3.4.1">特定于呼叫的结果。即使是一个精确命名的操作也没有说明一次调用它会做什么。同样的<code>drop_table</code>调用是一分钟前创建的临时表或者业务运行的表，区别在于参数和资源状态，而不在于操作。<a href="#section-1-3.4.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.4.1"><strong>按调用产生的后果。</strong> 即使操作名称精确无误，也不能说明它的一次调用会做什么。同一个 <code>drop_table</code> 调用，可能是刚在一分钟前创建的临时表，也可能是业务运行所依赖的表，而差异在于参数和资源状态，而不在于操作本身。<a href="#section-1-3.4.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-1-3.5">
-          <p id="section-1-3.5.1">智能体策划。范围和资源的<code>access_mode</code>都不会告诉智能体任何一项操作需要它做什么。 <code>access_mode</code>是一个单一的资源范围值，因此持有用户身份令牌的智能体无法判断它已经可以调用哪些操作以及哪些操作将被拒绝，并且为每个操作支付<code>401</code>以找出答案。<a href="#section-1-3.5.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.5.1"><strong>智能体规划。</strong> 无论是 scope，还是资源的 <code>access_mode</code>，都不能告诉智能体某一项操作对它有什么要求。<code>access_mode</code> 是整个资源范围内的单一值，因此持有用户身份令牌的智能体无法判断哪些操作它已经可以调用，哪些会被拒绝，只能通过为每一项操作付出一次 <code>401</code> 来查明。<a href="#section-1-3.5.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
 <p id="section-1-4">R3 通过引入以下内容来解决这些问题：<a href="#section-1-4" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-1-5.1">以智能体已经理解的术语描述资源操作的词汇（MCP 工具、OpenAPI 操作、gRPC 方法等）<a href="#section-1-5.1" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-1-5.2">R3文档：由资源发布并由PS和授权令牌签发方获取的结构化、内容寻址的授权定义<a href="#section-1-5.2" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-1-5.3">授权令牌中基于词汇的授权，因此资源可以直接从它们理解的声明中强制执行授权<a href="#section-1-5.3" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-1-5.4">操作访问注释<a href="#operation-access-annotations" class="auto internal xref">Section 5</a>：在智能体已经读取的词汇表中发布的每个操作的凭据要求，因此它可以在第一次调用之前确定所需的大小<a href="#section-1-5.4" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-1-5.5">每次调用建议<a href="#per-call-proposals" class="auto internal xref">Section 10</a>：为单个待处理调用生成的 R3 文档，携带该调用的具体参数以及资源所说的调用将执行的操作<a href="#section-1-5.5" class="pilcrow">¶</a></li>
+<li class="compact" id="section-1-5.1"><strong>词汇表</strong>：用智能体已经理解的术语来描述资源操作（例如 MCP 工具、OpenAPI 操作、gRPC 方法等）<a href="#section-1-5.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.2"><strong>R3 文档</strong>：由资源发布并由 PS 以及授权令牌签发方获取的结构化、内容寻址的授权定义<a href="#section-1-5.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.3"><strong>基于词汇表的授权</strong>：将获授操作写入授权令牌，使资源端可以直接根据自己能够理解的声明执行访问控制<a href="#section-1-5.3" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.4"><strong>操作访问注解</strong> <a href="#operation-access-annotations" class="auto internal xref">第 5 节</a>：在智能体已经阅读的词汇表中公布的、逐个操作的凭证要求，因此智能体可以在首次调用前估算自己需要什么<a href="#section-1-5.4" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.5"><strong>单次调用提案</strong> <a href="#per-call-proposals" class="auto internal xref">第 10 节</a>：为单个待处理调用生成的 R3 文档，携带该调用的具体参数，以及资源说明该调用将执行什么操作<a href="#section-1-5.5" class="pilcrow">¶</a>
+</li>
       </ul>
-<p id="section-1-6">其中最后一个之所以存在，是因为资源是唯一可以描述特定调用的一方。请求删除表的智能体知道它提供的名称。该资源知道该表是否保存五分钟前写入的十条记录或两年内写入的一千万条记录，以及现在是否有任何内容与其连接。两种情况下的操作都是相同的，覆盖它的任何范围也是如此；不同的是需要告知批准者什么。每次调用提案是资源在运行之前针对该调用所说的内容。<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-6">之所以存在最后这一项，是因为资源是唯一能够描述特定调用的一方。请求删除一个表的智能体知道自己提供的表名。资源知道那个表当前是只有十条、五分钟前写入的记录，还是两年间写入的一千万条记录，也知道现在是否有什么东西还连接着它。两种情况下操作相同，覆盖它的任何 scope 也相同；不同的是，批准它的人需要被告知的内容不同。单次调用提案就是资源在该次调用执行前，把这些内容说明出来的地方。<a href="#section-1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -368,11 +373,16 @@
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology" class="section-name selfRef">术语</a>
       </h2>
 <ul class="compact">
-<li class="compact" id="section-3-1.1">词汇：用于表达资源操作的定义方案。每个词汇对应一种 API 描述格式（MCP、OpenAPI、gRPC、GraphQL、AsyncAPI、WSDL、OData）。资源宣传它们支持哪些词汇；智能体使用它们来请求访问。<a href="#section-3-1.1" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-1.2">R3 文档：由资源发布的 JSON 文档，描述其提供的操作以及授予访问权限的后果。通过其内容的 SHA-256 哈希值进行识别。由 PS 获取（使用<code>display</code>字段进行用户同意），并由 auth token 的签发方、AS 或三方访问 PS 获取（使用<code>operations</code>进行策略评估）；智能体无法访问。<a href="#section-3-1.2" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-1.3">R3 URI（<code>r3_uri</code>）：标识R3文档的URI。包含在资源令牌中。<a href="#section-3-1.3" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-1.4">R3 哈希 (<code>r3_s256</code>)：R3 文档的 SHA-256 哈希，base64url 编码，无填充。与资源令牌和授权令牌一起包含在<code>r3_uri</code>中。<a href="#section-3-1.4" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-3-1.5">操作访问注释：资源词汇表中的一条语句，命名一个操作所需的凭据，以及它是否消耗预算。由智能体阅读；咨询<a href="#operation-access-annotations" class="auto internal xref">Section 5</a>。<a href="#section-3-1.5" class="pilcrow">¶</a></li>
+<li class="compact" id="section-3-1.1"><strong>词汇表</strong>：用于表达资源操作的一种已定义方案。每种词汇表都对应一种 API 描述格式（MCP、OpenAPI、gRPC、GraphQL、AsyncAPI、WSDL、OData）。资源公布它们支持哪些词汇表；智能体用这些词汇表请求访问。<a href="#section-3-1.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-1.2"><strong>R3 文档</strong>：资源端发布的 JSON 文档，描述其提供的操作及授予访问权限的后果。文档以其内容的 SHA-256 哈希值标识。PS 获取文档，通过 <code>display</code> 字段向用户征求同意；授权令牌签发方也获取文档，依据 <code>operations</code> 评估策略。签发方是 AS，三方访问时则为 PS。智能体无法读取此文档。<a href="#section-3-1.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-1.3"><strong>R3 URI（<code>r3_uri</code>）</strong>：标识一个 R3 文档的 URI。包含在资源令牌中。<a href="#section-3-1.3" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-1.4"><strong>R3 哈希值（<code>r3_s256</code>）</strong>：R3 文档的 SHA-256 哈希值，采用不带填充的 base64url 编码。与 <code>r3_uri</code> 一起包含在资源令牌和授权令牌中。<a href="#section-3-1.4" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-3-1.5"><strong>操作访问注解</strong>：资源词汇表中的一条陈述，用于指出某项操作所需的凭证，以及它是否会消耗预算。供智能体读取；仅供参考<a href="#operation-access-annotations" class="auto internal xref">第 5 节</a>。<a href="#section-3-1.5" class="pilcrow">¶</a>
+</li>
       </ul>
 </section>
 </div>
@@ -380,15 +390,15 @@
 <div id="vocabularies">
 <section id="section-4">
       <h2 id="name-vocabularies">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-vocabularies" class="section-name selfRef">词汇</a>
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-vocabularies" class="section-name selfRef">词汇表</a>
       </h2>
-<p id="section-4-1">资源在众所周知的元数据中宣传其支持的词汇表。每个词汇表都映射到智能体已经知道如何发现和解析的 API 描述格式。<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-1">资源通过位于 `.well-known` 的元数据公布其支持的词汇表。每个词汇表都映射到一种 API 描述格式，而智能体已经知道如何发现并解析该格式。<a href="#section-4-1" class="pilcrow">¶</a></p>
 <div id="resource-metadata-extensions">
 <section id="section-4.1">
         <h3 id="name-resource-metadata-extension">
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-resource-metadata-extension" class="section-name selfRef">资源元数据扩展</a>
         </h3>
-<p id="section-4.1-1">R3扩展了AAuth协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的<code>/.well-known/aauth-resource.json</code>文档：<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">R3 对 AAuth 协议中定义的 <code>/.well-known/aauth-resource.json</code> 文档（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）进行了扩展：<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-4.1-2">
 <pre>{
   "issuer": "https://calendar.example.com",
@@ -400,8 +410,8 @@
 
 </pre><a href="#section-4.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-4.1-3"><code>r3_vocabularies</code>（可选（OPTIONAL））。将词汇表 URI 映射到其发现端点的 JSON 对象。键必须（MUST）可以是来自本文档中定义的标准词汇表<code>urn:aauth:vocabulary:</code>命名空间的词汇URI，或者是专有词汇表的第三方URI命名空间。值是特定于词汇表的发现端点（MCP 服务器 URL、OpenAPI 规范 URL、gRPC 反射端点等）。一个资源可以（MAY）同时发布多个词汇。<a href="#section-4.1-3" class="pilcrow">¶</a></p>
-<p id="section-4.1-4">R3还为<code>access_mode</code>字段定义了一个附加值，在AAuth访问模式值注册表（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中注册：<code>per-call</code>，这意味着资源根据该调用的参数<a href="#per-call-proposals" class="auto internal xref">Section 10</a>单独授权每个调用。当资源公开的每个操作都以这种方式工作时，资源会在此处声明它，否则在单个操作上声明<a href="#operation-access-annotations" class="auto internal xref">Section 5</a>。<a href="#section-4.1-4" class="pilcrow">¶</a></p>
+<p id="section-4.1-3"><strong><code>r3_vocabularies</code></strong>（可选）。一个将词汇表 URI 映射到其发现端点的 JSON 对象。键必须是来自 <code>urn:aauth:vocabulary:</code> 命名空间、用于本文档所定义标准词汇表的词汇表 URI，或者用于专有词汇表的第三方 URI 命名空间。值是各词汇表专用的发现端点（例如 MCP 服务器 URL、OpenAPI 规范 URL、gRPC 反射端点等）。资源可以同时公布多个词汇表。<a href="#section-4.1-3" class="pilcrow">¶</a></p>
+<p id="section-4.1-4">R3 还为 <code>access_mode</code> 字段定义了一个额外的取值，并已在 AAuth Access Mode Value Registry（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中注册：<strong><code>per-call</code></strong>，表示资源会根据该次调用的参数，逐次单独对每次调用进行授权<a href="#per-call-proposals" class="auto internal xref">第 10 节</a>。当资源公开的每个操作都以这种方式工作时，就在这里声明；否则就在各个单独的操作上声明<a href="#operation-access-annotations" class="auto internal xref">第 5 节</a>。<a href="#section-4.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="operation-identifier-scope">
@@ -409,26 +419,27 @@
         <h3 id="name-operation-identifier-scope">
 <a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-operation-identifier-scope" class="section-name selfRef">操作标识符范围</a>
         </h3>
-<p id="section-4.2-1">操作标识符的范围是资源在<code>r3_vocabularies</code>中为该词汇广告的发现端点。资源为每个词汇表宣传一个发现端点，并且每种底层格式要求操作标识符在单个定义中是唯一的（文档中的 OpenAPI <code>operationId</code>、服务器中的 MCP 工具名称、模式中的 GraphQL 操作名称、文档中的 AsyncAPI <code>operationId</code>）。 因此，<code>r3_operations</code> 请求、R3 文档和 <code>r3_granted</code>/<code>r3_per_call</code> 声明中的裸标识符明确地针对该定义进行解析，并且令牌中不会出现任何其他限定符。<a href="#section-4.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2-2">在单个资源标识符必须（MUST）后面聚合多个后端服务的资源执行以下操作之一：在发现端点将它们呈现为一个有效定义（根据需要重命名冲突标识符以满足格式的唯一性规则），或者在单独的资源标识符下公开服务（在这种情况下，授权令牌的<code>aud</code>声明将它们区分开来）。 不同资源处的相同标识符已经通过令牌绑定消除了歧义：授权令牌通过<code>aud</code>绑定到一个资源，并固定<code>r3_uri</code>/<code>r3_s256</code>获取授权的确切R3文档。<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-1">操作标识符的作用域限定为资源在 <code>r3_vocabularies</code> 中针对该词汇表公布的发现端点。资源对每个词汇表只公布一个发现端点，而每种底层格式都要求操作标识符在单一定义内唯一（OpenAPI <code>operationId</code> 在文档内唯一，MCP 工具名在服务器内唯一，GraphQL 操作名在模式内唯一，AsyncAPI <code>operationId</code> 在文档内唯一）。因此，<code>r3_operations</code> 请求、R3 文档以及 <code>r3_granted</code>/<code>r3_per_call</code> 声明中的裸标识符，都能在那一定义中无歧义地解析，不会在令牌中再出现额外限定符。<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">如果一个资源用同一资源标识符聚合多个后端服务，就必须采用以下方式之一：将这些服务在发现端点统一呈现为一份有效定义，必要时重命名冲突的标识符以满足格式的唯一性要求；或者用不同资源标识符分别暴露这些服务，由授权令牌的 <code>aud</code> 声明加以区分。<em>不同</em>资源即使使用同一个操作标识符，也已通过令牌绑定加以区分：每枚授权令牌通过 <code>aud</code> 绑定到一个资源，<code>r3_uri</code> 和 <code>r3_s256</code> 则明确指出作出该项授权所依据的那份 R3 文档。<a href="#section-4.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="standard-vocabularies">
 <section id="section-4.3">
         <h3 id="name-standard-vocabularies">
-<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-standard-vocabularies" class="section-name selfRef">标准词汇</a>
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-standard-vocabularies" class="section-name selfRef">标准词汇表</a>
         </h3>
-<p id="section-4.3-1">本文档定义了七个标准词汇。第三方可以（MAY）使用他们自己的 URI 命名空间定义附加词汇表。每个词汇表定义：词汇表URI、操作请求的结构、资源如何将操作映射到R3文档以及发现端点。<a href="#section-4.3-1" class="pilcrow">¶</a></p>
-<p id="section-4.3-2">标准词汇表使用<code>urn:aauth:vocabulary:</code>命名空间。<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+<p id="section-4.3-1">本文档定义了七个标准词汇表。第三方可以使用自己的 URI 命名空间定义额外的词汇表。每个词汇表都定义：词汇表 URI、操作请求的结构、资源如何将操作映射到 R3 文档，以及发现端点。<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">标准词汇表使用 <code>urn:aauth:vocabulary:</code> 命名空间。<a href="#section-4.3-2" class="pilcrow">¶</a></p>
 <div id="mcp-vocabulary">
 <section id="section-4.3.1">
           <h4 id="name-mcp-vocabulary-urnaauthvoca">
-<a href="#section-4.3.1" class="section-number selfRef">4.3.1. </a><a href="#name-mcp-vocabulary-urnaauthvoca" class="section-name selfRef">MCP词汇（<code>urn:aauth:vocabulary:mcp</code>）</a>
+<a href="#section-4.3.1" class="section-number selfRef">4.3.1. </a><a href="#name-mcp-vocabulary-urnaauthvoca" class="section-name selfRef">MCP 词汇表（<code>urn:aauth:vocabulary:mcp</code>）</a>
           </h4>
-<p id="section-4.3.1-1">用于公开 MCP 服务器的资源。发现端点是 MCP 服务器 URL。智能体通过 MCP 工具发现发现可用的工具名称。<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.1-1">适用于公开 MCP 服务器的资源。发现端点就是 MCP 服务器 URL。智能体通过 MCP 工具发现来发现可用的工具名。<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.1-2">每个操作条目包含：<a href="#section-4.3.1-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.1-3.1"><code>tool</code>（必需（REQUIRED））。 MCP 服务器工具发现所公布的 MCP 工具名称。<a href="#section-4.3.1-3.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.1-3.1"><strong><code>tool</code></strong>（必需）。MCP 服务器在工具发现中公布的 MCP 工具名。<a href="#section-4.3.1-3.1" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.1-4">
 <pre>{
@@ -446,12 +457,13 @@
 <div id="openapi-vocabulary">
 <section id="section-4.3.2">
           <h4 id="name-openapi-vocabulary-urnaauth">
-<a href="#section-4.3.2" class="section-number selfRef">4.3.2. </a><a href="#name-openapi-vocabulary-urnaauth" class="section-name selfRef">OpenAPI词汇（<code>urn:aauth:vocabulary:openapi</code>）</a>
+<a href="#section-4.3.2" class="section-number selfRef">4.3.2. </a><a href="#name-openapi-vocabulary-urnaauth" class="section-name selfRef">OpenAPI 词汇表（<code>urn:aauth:vocabulary:openapi</code>）</a>
           </h4>
-<p id="section-4.3.2-1">用于公开 OpenAPI 描述的 HTTP API 的资源。发现端点是 OpenAPI 规范 URL。智能体通过获取和解析规范来发现可用的操作。<a href="#section-4.3.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.2-1">适用于公开 OpenAPI 描述的 HTTP API 的资源。发现端点就是 OpenAPI 规范 URL。智能体通过获取并解析该规范来发现可用操作。<a href="#section-4.3.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.2-2">每个操作条目包含：<a href="#section-4.3.2-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.2-3.1"><code>operationId</code>（必需（REQUIRED））。 OpenAPI规范中定义的<code>operationId</code>。<a href="#section-4.3.2-3.1" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.2-3.1"><strong><code>operationId</code></strong>（必需）。OpenAPI 规范中定义的 <code>operationId</code>。<a href="#section-4.3.2-3.1" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.2-4">
 <pre>{
@@ -469,12 +481,13 @@
 <div id="grpc-vocabulary">
 <section id="section-4.3.3">
           <h4 id="name-grpc-vocabulary-urnaauthvoc">
-<a href="#section-4.3.3" class="section-number selfRef">4.3.3. </a><a href="#name-grpc-vocabulary-urnaauthvoc" class="section-name selfRef">gRPC词汇（<code>urn:aauth:vocabulary:grpc</code>）</a>
+<a href="#section-4.3.3" class="section-number selfRef">4.3.3. </a><a href="#name-grpc-vocabulary-urnaauthvoc" class="section-name selfRef">gRPC 词汇表（<code>urn:aauth:vocabulary:grpc</code>）</a>
           </h4>
-<p id="section-4.3.3-1">用于公开 gRPC 服务器的资源。发现端点是gRPC服务器反射端点（支持<code>grpc.reflection.v1.ServerReflection</code>）或托管<code>.proto</code>文件URL。<a href="#section-4.3.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.3-1">适用于公开 gRPC 服务器的资源。发现端点是 gRPC 服务器反射端点（支持 <code>grpc.reflection.v1.ServerReflection</code>）或托管的 <code>.proto</code> 文件 URL。<a href="#section-4.3.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.3-2">每个操作条目包含：<a href="#section-4.3.3-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.3-3.1"><code>method</code>（必需（REQUIRED））。格式为 <code>package.ServiceName/MethodName</code>。<a href="#section-4.3.3-3.1" class="pilcrow">¶</a> 的完全限定 gRPC 方法名称</li>
+<li class="compact" id="section-4.3.3-3.1"><strong><code>method</code></strong>（必需）。形式为 <code>package.ServiceName/MethodName</code> 的完整限定 gRPC 方法名。<a href="#section-4.3.3-3.1" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.3-4">
 <pre>{
@@ -492,13 +505,15 @@
 <div id="graphql-vocabulary">
 <section id="section-4.3.4">
           <h4 id="name-graphql-vocabulary-urnaauth">
-<a href="#section-4.3.4" class="section-number selfRef">4.3.4. </a><a href="#name-graphql-vocabulary-urnaauth" class="section-name selfRef">GraphQL词汇（<code>urn:aauth:vocabulary:graphql</code>）</a>
+<a href="#section-4.3.4" class="section-number selfRef">4.3.4. </a><a href="#name-graphql-vocabulary-urnaauth" class="section-name selfRef">GraphQL 词汇表（<code>urn:aauth:vocabulary:graphql</code>）</a>
           </h4>
-<p id="section-4.3.4-1">对于公开 GraphQL API 的资源。发现端点是 GraphQL 端点。智能体通过 GraphQL 自省发现可用操作（<code>__schema</code>查询）。<a href="#section-4.3.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.4-1">适用于公开 GraphQL API 的资源。发现端点就是 GraphQL 端点。智能体通过 GraphQL 内省（<code>__schema</code> 查询）发现可用操作。<a href="#section-4.3.4-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.4-2">每个操作条目包含：<a href="#section-4.3.4-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.4-3.1"><code>operation</code>（必需（REQUIRED））。 GraphQL 操作名称。 必须（MUST）是命名查询、突变或订阅。<a href="#section-4.3.4-3.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-4.3.4-3.2"><code>type</code>（必需（REQUIRED））。 <code>query</code>、<code>mutation</code>或<code>subscription</code>之一。<a href="#section-4.3.4-3.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.4-3.1"><strong><code>operation</code></strong>（必需）。GraphQL 操作名。必须是具名的 query、mutation 或 subscription。<a href="#section-4.3.4-3.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-4.3.4-3.2"><strong><code>type</code></strong>（必需）。<code>query</code>、<code>mutation</code> 或 <code>subscription</code> 之一。<a href="#section-4.3.4-3.2" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.4-4">
 <pre>{
@@ -516,15 +531,17 @@
 <div id="asyncapi-vocabulary">
 <section id="section-4.3.5">
           <h4 id="name-asyncapi-vocabulary-urnaaut">
-<a href="#section-4.3.5" class="section-number selfRef">4.3.5. </a><a href="#name-asyncapi-vocabulary-urnaaut" class="section-name selfRef">AsyncAPI词汇(<code>urn:aauth:vocabulary:asyncapi</code>)</a>
+<a href="#section-4.3.5" class="section-number selfRef">4.3.5. </a><a href="#name-asyncapi-vocabulary-urnaaut" class="section-name selfRef">AsyncAPI 词汇表（<code>urn:aauth:vocabulary:asyncapi</code>）</a>
           </h4>
-<p id="section-4.3.5-1">对于发出 AsyncAPI 描述的事件的资源。发现端点是AsyncAPI规范URL。<a href="#section-4.3.5-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.5-1">适用于发布 AsyncAPI 所描述事件的资源。发现端点就是 AsyncAPI 规范 URL。<a href="#section-4.3.5-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.5-2">每个操作条目包含：<a href="#section-4.3.5-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.5-3.1"><code>operationId</code>（必需（REQUIRED））。 <code>operationId</code>如AsyncAPI规范中所定义。<a href="#section-4.3.5-3.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-4.3.5-3.2"><code>action</code>（可选（OPTIONAL））。 AsyncAPI 操作类型：<code>send</code>或<code>receive</code>。订阅事件的智能体使用<code>receive</code>。<a href="#section-4.3.5-3.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.5-3.1"><strong><code>operationId</code></strong>（必需）。AsyncAPI 规范中定义的 <code>operationId</code>。<a href="#section-4.3.5-3.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-4.3.5-3.2"><strong><code>action</code></strong>（可选）。AsyncAPI 动作类型：<code>send</code> 或 <code>receive</code>。订阅事件的智能体使用 <code>receive</code>。<a href="#section-4.3.5-3.2" class="pilcrow">¶</a>
+</li>
           </ul>
-<p id="section-4.3.5-4">当资源通过 R3 向智能体授予 AsyncAPI 订阅操作时，实际的订阅注册和事件传递使用 AAuth 事件协议（<span>[<a href="#I-D.hardt-aauth-events" class="cite xref">I-D.hardt-aauth-events</a>]</span>）。资源发布订阅票 URL 以响应经过身份验证的请求；然后，智能体使用每个 AAuth 事件的订阅令牌完成订阅注册。<a href="#section-4.3.5-4" class="pilcrow">¶</a></p>
+<p id="section-4.3.5-4">当资源通过 R3 将一个 AsyncAPI 订阅操作授予智能体时，实际的订阅登记和事件投递使用 AAuth Events 协议（<span>[<a href="#I-D.hardt-aauth-events" class="cite xref">I-D.hardt-aauth-events</a>]</span>）。资源会在对已认证请求的响应中发出一个订阅票据 URL；随后智能体按 AAuth Events 的规定，使用订阅令牌完成订阅登记。<a href="#section-4.3.5-4" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-4.3.5-5">
 <pre>{
   "vocabulary": "urn:aauth:vocabulary:asyncapi",
@@ -541,13 +558,15 @@
 <div id="wsdl-vocabulary">
 <section id="section-4.3.6">
           <h4 id="name-wsdl-vocabulary-urnaauthvoc">
-<a href="#section-4.3.6" class="section-number selfRef">4.3.6. </a><a href="#name-wsdl-vocabulary-urnaauthvoc" class="section-name selfRef">WSDL词汇（<code>urn:aauth:vocabulary:wsdl</code>）</a>
+<a href="#section-4.3.6" class="section-number selfRef">4.3.6. </a><a href="#name-wsdl-vocabulary-urnaauthvoc" class="section-name selfRef">WSDL 词汇表（<code>urn:aauth:vocabulary:wsdl</code>）</a>
           </h4>
-<p id="section-4.3.6-1">用于公开 SOAP/WSDL 描述的 Web 服务的资源。发现端点是 WSDL 文档 URL。<a href="#section-4.3.6-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.6-1">适用于公开 SOAP/WSDL 描述的 Web 服务的资源。发现端点就是 WSDL 文档 URL。<a href="#section-4.3.6-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.6-2">每个操作条目包含：<a href="#section-4.3.6-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.6-3.1"><code>operation</code>（必需（REQUIRED））。 WSDL <code>portType</code>或<code>binding</code>中定义的操作名称。<a href="#section-4.3.6-3.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-4.3.6-3.2"><code>service</code>（可选（OPTIONAL））。 WSDL服务名称，用于在多个服务公开相同操作名称时消除歧义。<a href="#section-4.3.6-3.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.6-3.1"><strong><code>operation</code></strong>（必填）。WSDL 的 <code>portType</code> 或 <code>binding</code> 中定义的操作名称。<a href="#section-4.3.6-3.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-4.3.6-3.2"><strong><code>service</code></strong>（可选）。WSDL 服务名称；当多个服务公开了同一个操作名称时，用于消歧。<a href="#section-4.3.6-3.2" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.6-4">
 <pre>{
@@ -564,13 +583,15 @@
 <div id="odata-vocabulary">
 <section id="section-4.3.7">
           <h4 id="name-odata-vocabulary-urnaauthvo">
-<a href="#section-4.3.7" class="section-number selfRef">4.3.7. </a><a href="#name-odata-vocabulary-urnaauthvo" class="section-name selfRef">OData词汇表（<code>urn:aauth:vocabulary:odata</code>）</a>
+<a href="#section-4.3.7" class="section-number selfRef">4.3.7. </a><a href="#name-odata-vocabulary-urnaauthvo" class="section-name selfRef">OData 词汇表（<code>urn:aauth:vocabulary:odata</code>）</a>
           </h4>
-<p id="section-4.3.7-1">用于公开 OData 服务的资源。发现端点是 OData 服务根 URL。智能体通过<code>$metadata</code>文档发现实体集、功能和动作。<a href="#section-4.3.7-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.7-1">适用于公开 OData 服务的资源。发现端点是 OData 服务根 URL。智能体通过 <code>$metadata</code> 文档发现实体集、函数和操作。<a href="#section-4.3.7-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.7-2">每个操作条目包含：<a href="#section-4.3.7-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4.3.7-3.1"><code>operation</code>（必需（REQUIRED））。实体集名称、绑定函数（<code>EntitySet/FunctionName</code>）或绑定动作（<code>EntitySet/ActionName</code>）。<a href="#section-4.3.7-3.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-4.3.7-3.2"><code>methods</code>（可选（OPTIONAL））。实体集 CRUD 的 HTTP 方法数组（例如，<code>["GET", "POST"]</code>）。绑定函数和动作省略。<a href="#section-4.3.7-3.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-4.3.7-3.1"><strong><code>operation</code></strong>（必填）。实体集名称、绑定函数（<code>EntitySet/FunctionName</code>）或绑定操作（<code>EntitySet/ActionName</code>）。<a href="#section-4.3.7-3.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-4.3.7-3.2"><strong><code>methods</code></strong>（可选）。一个 HTTP 方法数组，用于实体集的 CRUD（例如 <code>["GET", "POST"]</code>）。对于绑定函数和绑定操作，此项省略。<a href="#section-4.3.7-3.2" class="pilcrow">¶</a>
+</li>
           </ul>
 <div class="lang-json sourcecode" id="section-4.3.7-4">
 <pre>{
@@ -595,21 +616,21 @@
       <h2 id="name-operation-access-annotation">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-operation-access-annotation" class="section-name selfRef">操作访问注解</a>
       </h2>
-<p id="section-5-1">智能体无法读取 R3 文档<a href="#r3-document-access-restriction" class="auto internal xref">Section 11.1</a>，因此 R3 本身不会告诉它任何一项操作需要什么。智能体可以读取的是词汇表 — OpenAPI 规范、MCP 服务器工具列表、AsyncAPI 规范、OData <code>$metadata</code> 文档 — 因为它必须解析这些词汇才能进行调用。<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">操作访问注释在该文档及其描述的操作旁边说明了操作需要哪些凭证以及是否消耗预算。智能体在第一次呼叫之前阅读词汇表，然后可以知道它所持有的凭证已经涵盖了哪些操作，哪些操作需要授权往返，以及哪些操作将停下来等待一个人。<a href="#section-5-2" class="pilcrow">¶</a></p>
-<p id="section-5-3">注释带有凭证要求，而不是结果。操作的作用（其含义、涉及的数据、无法撤消的操作）保留在 R3 文档中，只有 PS 和 AS 获取。发布操作所需的凭证不会削弱智能体的不透明性<a href="#r3-document-access-restriction" class="auto internal xref">Section 11.1</a>。<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-1">智能体不能读取 R3 文档<a href="#r3-document-access-restriction" class="auto internal xref">第 11.1 节</a>，因此仅靠 R3 本身，并不能告诉它任何一个操作需要什么。智能体能读取的是词汇表——OpenAPI 规范、MCP 服务器的工具列表、AsyncAPI 规范、OData <code>$metadata</code> 文档——因为它无论如何都必须解析这些内容才能发起调用。<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2"><strong>操作访问注解</strong>在该文档中、并在其所描述的操作旁边，说明该操作需要哪一种凭证，以及它是否消耗预算。这样，智能体在首次调用前读取词汇表时，就能判断自己持有的凭证已经覆盖了哪些操作，哪些操作会带来一次授权往返，哪些操作会停下来等待用户。<a href="#section-5-2" class="pilcrow">¶</a></p>
+<p id="section-5-3">注解承载的是凭证要求，而不是后果。一个操作<em>做什么</em>——它的影响、它会触及的数据、哪些事情无法撤销——仍然保留在 R3 文档中，而只有 PS 和 AS 才会获取该文档。公布一个操作所需的凭证，不会削弱智能体不透明性<a href="#r3-document-access-restriction" class="auto internal xref">第 11.1 节</a>。<a href="#section-5-3" class="pilcrow">¶</a></p>
 <div id="access-mode-annotation">
 <section id="section-5.1">
         <h3 id="name-access-mode-annotation">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-access-mode-annotation" class="section-name selfRef">访问模式注释</a>
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-access-mode-annotation" class="section-name selfRef">访问模式注解</a>
         </h3>
-<p id="section-5.1-1">访问模式注释携带AAuth协议中定义的<code>access_mode</code>值之一（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源元数据）并通过<a href="#resource-metadata-extensions" class="auto internal xref">Section 4.1</a>：<a href="#section-5.1-1" class="pilcrow">¶</a>扩展</p>
+<p id="section-5.1-1">访问模式注解携带 <code>access_mode</code> 的一个取值；这些取值由 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源元数据）定义，并由 <a href="#resource-metadata-extensions" class="auto internal xref">第 4.1 节</a> 扩展：<a href="#section-5.1-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-1">
           <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
 <thead>
             <tr>
-              <th class="text-left" rowspan="1" colspan="1">价值</th>
-              <th class="text-left" rowspan="1" colspan="1">智能体提供什么</th>
+              <th class="text-left" rowspan="1" colspan="1">值</th>
+              <th class="text-left" rowspan="1" colspan="1">智能体出示的内容</th>
             </tr>
           </thead>
           <tbody>
@@ -617,13 +638,13 @@
               <td class="text-left" rowspan="1" colspan="1">
                 <code>agent-token</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">它的智能体令牌——仅身份</td>
+              <td class="text-left" rowspan="1" colspan="1">其智能体令牌——仅用于表明身份</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>person-token</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">来自 PS 的用户身份令牌</td>
+              <td class="text-left" rowspan="1" colspan="1">来自其 PS 的用户身份令牌</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
@@ -635,49 +656,49 @@
               <td class="text-left" rowspan="1" colspan="1">
                 <code>per-call</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">从每次调用提案中为该一次调用获得的授权令牌<a href="#per-call-proposals" class="auto internal xref">Section 10</a></td>
+              <td class="text-left" rowspan="1" colspan="1">为该次调用获取的授权令牌，来自单次调用提案<a href="#per-call-proposals" class="auto internal xref">第 10 节</a></td>
             </tr>
           </tbody>
         </table></div>
-<p id="section-5.1-3"><code>session-token</code>不得（MUST NOT）出现在注释中。 R3 在授权令牌中授予旅行权限，而会话令牌是资源自己的凭证并且不携带任何凭证（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，AAuth-Access 响应标头），因此 R3 对于此类操作没有任何注释。<a href="#section-5.1-3" class="pilcrow">¶</a></p>
-<p id="section-5.1-4">前三个值按要求递增排序，满足后一个值的凭证也满足前一个值。持有资源的授权令牌的智能体会在每次请求时都会提供该授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权令牌使用），并且资源仅在验证用户身份令牌或较早的授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌）后才发出获取授权令牌的资源令牌，因此每个授权令牌都来自已验证的资源的用户身份令牌。 因此，持有授权令牌的智能体可以调用​​该资源的<code>person-token</code>和<code>agent-token</code>操作，而无需进一步获取任何内容。仅当资源不决定智能体标识符（没有用户身份令牌或授权令牌携带该标识符）时，才能以这种方式满足<code>agent-token</code>操作（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，为什么没有智能体标识符到达资源）。如果出现这种情况，资源会回答<code>requirement=agent-token</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，需要智能体令牌），并且智能体会为该呼叫提供其智能体令牌。<a href="#section-5.1-4" class="pilcrow">¶</a></p>
-<p id="section-5.1-5"><code>per-call</code>不是梯子上的第四级。它表示，预先持有的任何凭证都是不够的：资源对每次调用提出质疑，根据该调用的参数构建提案，并且所产生的授权由该一次调用消耗。规划无人值守工作的智能体使用<code>per-call</code>来识别会阻碍人员的操作。<a href="#section-5.1-5" class="pilcrow">¶</a></p>
+<p id="section-5.1-3"><code>session-token</code>不得出现在注解中。R3 中，授权令牌承载访问能力，而会话令牌是资源自身的凭据，不承载任何此类信息（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，AAuth-Access Response Header），因此对于这类操作，R3 没有可注解的内容。<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1-4">前三个取值按要求从低到高排列。满足后一项要求的凭证也满足前一项。智能体持有某资源的授权令牌时，会在向该资源发送的每个请求中出示该令牌（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“授权令牌的使用”一节）。资源端在验证用户身份令牌或先前的授权令牌之后，才会签发用于换取授权令牌的资源令牌（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“资源令牌”一节）。因此，每个授权令牌都可以追溯到资源端已验证过的用户身份令牌。持有授权令牌的智能体无需另行取得凭证，即可调用该资源的 <code>person-token</code> 和 <code>agent-token</code> 操作。但如果资源端依据智能体标识符作出决定，授权令牌就无法满足 <code>agent-token</code> 操作的要求，因为用户身份令牌和授权令牌都不携带该标识符（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“资源端为何收不到智能体标识符”一节）。在这种情况下，资源端返回 <code>requirement=agent-token</code>（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“需要智能体令牌”一节），智能体在该次调用中出示自己的智能体令牌。<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<p id="section-5.1-5"><code>per-call</code>不是这架梯子上的第四级。它表示，任何预先持有的凭据都不足以满足要求：资源会对每次调用都发起质询，根据该次调用的参数构建提案，而由此产生的授权仅供该次调用消耗。计划执行无人值守任务的智能体会使用 <code>per-call</code> 来识别哪些操作会因需要用户参与而被阻塞。<a href="#section-5.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="budget-annotation">
 <section id="section-5.2">
         <h3 id="name-budget-annotation">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-budget-annotation" class="section-name selfRef">预算注释</a>
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-budget-annotation" class="section-name selfRef">预算注解</a>
         </h3>
-<p id="section-5.2-1">预算注释是一个布尔值。 <code>true</code>意味着调用此操作会减少预算（<span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>），并且打算调用它的智能体在其授权端点请求中说明上限。<a href="#section-5.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2-2">注释没有指定单位和金额。资源在铸造资源令牌时设置<code>unit</code>和<code>decimals</code>，此时它已看到智能体的<code>r3_operations</code>请求并知道其正在执行哪些操作。智能体提议的任何金额依次由资源、PS 和 AS 缩小。<a href="#section-5.2-2" class="pilcrow">¶</a></p>
-<p id="section-5.2-3">预算包含在授权令牌的<code>budget</code>声明中，因此带注释的操作至少需要一个授权令牌。在缺少访问模式注释的情况下，预算注释<code>true</code>意味着<code>auth-token</code>而不是资源范围<code>access_mode</code>。资源不得（MUST NOT）将预算注释<code>true</code>与访问方式<code>agent-token</code>或<code>person-token</code>结合起来；遇到该组合必须（MUST）的智能体将操作视为<code>auth-token</code>。<a href="#section-5.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.2-1">预算注解是布尔值。<code>true</code> 表示调用此操作会消耗预算（<span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>），而打算调用该操作的智能体要在其授权端点请求中声明一个上限。<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">该注解不指明任何计量单位，也不指明任何数量。资源在签发资源令牌时设置 <code>unit</code> 和 <code>decimals</code>；到那时，它已经看过智能体的 <code>r3_operations</code> 请求，并且知道其哪些操作会被涉及。智能体提出的任何数量，都会依次被资源、PS 和 AS 收紧。<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2-3">预算通过授权令牌的 <code>budget</code> 声明承载，因此带有该注解的操作至少需要授权令牌。如果访问模式注解缺失，则预算注解为 <code>true</code> 意味着 <code>auth-token</code>，而不是资源范围的 <code>access_mode</code>。资源不得将值为 <code>true</code> 的预算注解与 <code>agent-token</code> 或 <code>person-token</code> 访问模式组合使用；智能体遇到这种组合时，必须将该操作视为 <code>auth-token</code>。<a href="#section-5.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="applying-annotations">
 <section id="section-5.3">
         <h3 id="name-applying-annotations">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-applying-annotations" class="section-name selfRef">应用注释</a>
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-applying-annotations" class="section-name selfRef">应用注解</a>
         </h3>
-<p id="section-5.3-1">注释很少。没有访问模式注释的操作采用资源的<code>access_mode</code>。其操作都以相同方式工作的资源没有任何注释。<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">注释会替换默认值，而不是与其相交。声明<code>access_mode: auth-token</code>的资源上的<code>person-token</code>注释降低了该操作的要求。这就是让计量资源无需授权往返即可服务余额和历史调用的原因。<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">注释是建议性的。与<code>access_mode</code>本身（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源元数据）一样，资源可以（MAY）在运行时返回任何<code>AAuth-Requirement</code>，无论它发布了什么。智能体必须（MUST）准备好进行任何操作，用<code>AAuth-Requirement</code>回答<code>401</code>或<code>202</code>，包括一个注释为需要的不超过智能体已经持有的。注释让智能体可以进行计划；运行时要求具有权威性。<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">注释不是执行表面。资源根据授权令牌 <a href="#resource-enforcement" class="auto internal xref">Section 9.1</a> 强制执行 <code>r3_granted</code> 和 <code>r3_per_call</code>。注释是对操作需要什么的已发布的期望，而资源不得（MUST NOT）依赖于已阅读资源的智能体。<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-1"><strong>注解是稀疏的。</strong> 没有访问模式注解的操作采用资源的 <code>access_mode</code>。如果某资源的所有操作工作方式都相同，则无需添加任何注解。<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-2"><strong>注解会替换默认值，而不是与默认值求交。</strong> 在声明 <code>access_mode: auth-token</code> 的资源上，<code>person-token</code> 注解会降低该操作的要求。正因如此，按量计费的资源才能在不经过一次授权往返的情况下提供余额和历史记录调用。<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.3-3"><strong>注解仅起提示作用。</strong> 与 <code>access_mode</code> 本身一样（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Resource Metadata），无论资源已公布了什么，它在运行时都可以返回任何 <code>AAuth-Requirement</code>。智能体必须准备好让任何操作都可能以带有 <code>AAuth-Requirement</code> 的 <code>401</code> 或 <code>202</code> 进行响应，包括那些被注解为所需不超过智能体已持有凭据的操作。注解让智能体能够进行规划；运行时要求才是权威依据。<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.3-4"><strong>注解不是一个强制执行面。</strong> 资源依据授权令牌中的 <code>r3_granted</code> 和 <code>r3_per_call</code> 执行访问控制<a href="#resource-enforcement" class="auto internal xref">第 9.1 节</a>。注解只是公开说明某个操作预期需要什么，资源不得依赖智能体已经读过该注解。<a href="#section-5.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="vocabulary-encodings">
 <section id="section-5.4">
         <h3 id="name-vocabulary-encodings">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-vocabulary-encodings" class="section-name selfRef">词汇编码</a>
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-vocabulary-encodings" class="section-name selfRef">操作词汇表的编码</a>
         </h3>
-<p id="section-5.4-1">每个词汇表使用自己格式的扩展机制对两个注释进行编码，在操作的定义上：<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4-1">每种词汇表都会在操作定义中，使用其自身格式的扩展机制编码这两项注解：<a href="#section-5.4-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-2">
           <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
             <tr>
-              <th class="text-left" rowspan="1" colspan="1">词汇</th>
-              <th class="text-left" rowspan="1" colspan="1">地点</th>
-              <th class="text-left" rowspan="1" colspan="1">接入方式</th>
+              <th class="text-left" rowspan="1" colspan="1">词汇表</th>
+              <th class="text-left" rowspan="1" colspan="1">位置</th>
+              <th class="text-left" rowspan="1" colspan="1">访问模式</th>
               <th class="text-left" rowspan="1" colspan="1">预算</th>
             </tr>
           </thead>
@@ -693,8 +714,8 @@
 </td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">开放API</td>
-              <td class="text-left" rowspan="1" colspan="1">操作对象</td>
+              <td class="text-left" rowspan="1" colspan="1">OpenAPI</td>
+              <td class="text-left" rowspan="1" colspan="1">Operation Object</td>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>x-aauth-access-mode</code>
 </td>
@@ -703,8 +724,8 @@
 </td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">异步API</td>
-              <td class="text-left" rowspan="1" colspan="1">操作对象</td>
+              <td class="text-left" rowspan="1" colspan="1">AsyncAPI</td>
+              <td class="text-left" rowspan="1" colspan="1">Operation Object</td>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>x-aauth-access-mode</code>
 </td>
@@ -713,8 +734,8 @@
 </td>
             </tr>
             <tr>
-              <td class="text-left" rowspan="1" colspan="1">开放数据</td>
-              <td class="text-left" rowspan="1" colspan="1"><code>$metadata</code>中的<code>Annotation</code></td>
+              <td class="text-left" rowspan="1" colspan="1">OData</td>
+              <td class="text-left" rowspan="1" colspan="1"><code>Annotation</code> 在 <code>$metadata</code> 中</td>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>AAuth.AccessMode</code>
 </td>
@@ -724,8 +745,8 @@
             </tr>
           </tbody>
         </table></div>
-<p id="section-5.4-3">对于 OData，注释应用于实体集或绑定操作的 R3 操作标识符名称<a href="#odata-vocabulary" class="auto internal xref">Section 4.3.7</a>。<a href="#section-5.4-3" class="pilcrow">¶</a></p>
-<p id="section-5.4-4">OpenAPI，在操作对象上使用规范扩展：<a href="#section-5.4-4" class="pilcrow">¶</a></p>
+<p id="section-5.4-3">对于 OData，这项注解应用于 R3 操作标识符 <a href="#odata-vocabulary" class="auto internal xref">第 4.3.7 节</a> 所命名的实体集或绑定操作。<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+<p id="section-5.4-4">OpenAPI，使用 Operation Object 上的一个规范扩展：<a href="#section-5.4-4" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5.4-5">
 <pre>"/datasets/{id}/purchase": {
   "post": {
@@ -737,7 +758,7 @@
 
 </pre><a href="#section-5.4-5" class="pilcrow">¶</a>
 </div>
-<p id="section-5.4-6">MCP，在工具上使用<code>_meta</code>，并根据该规范的约定添加前缀：<a href="#section-5.4-6" class="pilcrow">¶</a></p>
+<p id="section-5.4-6">MCP，按照该规范的约定，在工具上使用带前缀的 <code>_meta</code>：<a href="#section-5.4-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-5.4-7">
 <pre>{
   "name": "purchase_dataset",
@@ -749,21 +770,24 @@
 
 </pre><a href="#section-5.4-7" class="pilcrow">¶</a>
 </div>
-<p id="section-5.4-8">OpenAPI 编码故意不使用操作对象的<code>security</code>字段。 AAuth 不对应于任何 OpenAPI 安全方案类型，作用于错误声明的方案的工具会做错误的事情，其中无法识别的扩展名将被忽略 <code>x-</code>。 <a href="#section-5.4-8" class="pilcrow">¶</a></p>
+<p id="section-5.4-8">OpenAPI 编码有意不使用 Operation Object 的 <code>security</code> 字段。AAuth 不对应任何 OpenAPI 安全方案类型，而对错误声明的方案进行操作的工具会做出错误行为；未识别的 <code>x-</code> 扩展会被忽略。<a href="#section-5.4-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="no-annotation-encoding">
 <section id="section-5.5">
         <h3 id="name-vocabularies-without-an-enc">
-<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-vocabularies-without-an-enc" class="section-name selfRef">没有编码的词汇</a>
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-vocabularies-without-an-enc" class="section-name selfRef">无编码的词汇表</a>
         </h3>
-<p id="section-5.5-1">本文档没有定义三个词汇的编码：<a href="#section-5.5-1" class="pilcrow">¶</a></p>
+<p id="section-5.5-1">本文档未为以下三个词汇表定义任何编码：<a href="#section-5.5-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.5-2.1">gRPC。自定义选项保留在描述符中，但只能由已经拥有扩展定义的调用者解释，因此服务器反射不会将它们传递给通用智能体。<a href="#section-5.5-2.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-5.5-2.2">GraphQL。标准内省返回指令定义，而不是应用于模式元素的指令，因此使用发现机制的智能体无法看到作为指令放置的注释。<a href="#section-5.5-2.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-5.5-2.3">WSDL。未定义编码。<a href="#section-5.5-2.3" class="pilcrow">¶</a></li>
+<li class="compact" id="section-5.5-2.1"><strong>gRPC.</strong> 自定义选项会保留在描述符中，但只有已经持有扩展定义的调用方才能理解它们，因此服务器反射不会把它们提供给通用智能体。<a href="#section-5.5-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.5-2.2"><strong>GraphQL.</strong> 标准自省返回的是指令<em>定义</em>，而不是应用到模式元素上的那些指令，因此使用发现机制的智能体看不到作为指令放置的注解。<a href="#section-5.5-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.5-2.3"><strong>WSDL.</strong> 未定义编码。<a href="#section-5.5-2.3" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-5.5-3">使用其中之一的资源通过整个资源范围<code>access_mode</code>来宣传它所期望的内容，并依赖于<code>AAuth-Requirement</code>来获得更具体的信息。 R3 中的任何其他内容都不依赖于注释的存在。<a href="#section-5.5-3" class="pilcrow">¶</a></p>
+<p id="section-5.5-3">使用这些词汇表中的一种的资源，会通过资源级的 <code>access_mode</code> 公布其期望，并依赖 <code>AAuth-Requirement</code> 处理任何更具体的内容。R3 中没有其他内容依赖于注解是否存在。<a href="#section-5.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -774,13 +798,13 @@
       <h2 id="name-authorization-endpoint-exte">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-authorization-endpoint-exte" class="section-name selfRef">授权端点扩展</a>
       </h2>
-<p id="section-6-1">R3 使用<code>r3_operations</code>请求参数扩展了 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的授权端点。当智能体想要使用资源词汇声明预期操作时，它会在授权端点请求主体中包含<code>r3_operations</code>。<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">R3 通过一个 <code>r3_operations</code> 请求参数扩展了 AAuth Protocol（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的授权端点。当智能体想要使用资源的词汇表声明预期操作时，它会在授权端点请求正文中包含 <code>r3_operations</code>。<a href="#section-6-1" class="pilcrow">¶</a></p>
 <div id="request">
 <section id="section-6.1">
         <h3 id="name-request">
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-request" class="section-name selfRef">请求</a>
         </h3>
-<p id="section-6.1-1">智能体在授权端点请求中发送<code>r3_operations</code>，并按照协议要求在<code>Signature-Key</code>中呈现用户身份令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权端点）：<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">智能体在授权端点请求中发送 <code>r3_operations</code>，并按协议在 <code>Signature-Key</code> 中出示用户身份令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Authorization Endpoint）：<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <div class="lang-http sourcecode" id="section-6.1-2">
 <pre>POST /authorize HTTP/1.1
 Host: calendar.example.com
@@ -801,21 +825,23 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 
 </pre><a href="#section-6.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-6.1-3"><code>r3_operations</code>（可选（OPTIONAL））。一个物体包含：<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-3"><strong><code>r3_operations</code></strong>（可选）。一个包含以下内容的对象：<a href="#section-6.1-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.1-4.1"><code>vocabulary</code>（必需（REQUIRED））。标识词汇表的 URI。 必须（MUST）由<code>r3_vocabularies</code>中所宣传的资源支持。<a href="#section-6.1-4.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.1-4.2"><code>operations</code>（必需（REQUIRED））。操作请求的数组。结构是特定于词汇的；见<a href="#mcp-vocabulary" class="auto internal xref">Section 4.3.1</a>至<a href="#odata-vocabulary" class="auto internal xref">Section 4.3.7</a>。<a href="#section-6.1-4.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-6.1-4.1"><strong><code>vocabulary</code></strong>（必填）。标识该词汇表的 URI。资源必须按照 <code>r3_vocabularies</code> 中的公布内容支持它。<a href="#section-6.1-4.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.1-4.2"><strong><code>operations</code></strong>（必填）。操作请求数组。其结构取决于具体词汇表；见 <a href="#mcp-vocabulary" class="auto internal xref">第 4.3.1 节</a> 到 <a href="#odata-vocabulary" class="auto internal xref">第 4.3.7 节</a>。<a href="#section-6.1-4.2" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-6.1-5">智能体可以（MAY）在授权端点发送<code>r3_operations</code>代替<code>scope</code>，正如R3声称可以替换资源令牌中的<code>scope</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌结构）。<a href="#section-6.1-5" class="pilcrow">¶</a></p>
-<p id="section-6.1-6">当存在<code>r3_operations</code>时，资源将声明的操作映射到适当的R3文档，并在资源令牌中包含<code>r3_uri</code>和<code>r3_s256</code>。当<code>r3_operations</code>不存在时，资源可以（MAY）仍然根据自己的策略将R3声明包含在资源令牌中。<a href="#section-6.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.1-5">智能体可以在授权端点用 <code>r3_operations</code> 代替 <code>scope</code>，因为在资源令牌中，R3 声明可以取代 <code>scope</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌结构）。<a href="#section-6.1-5" class="pilcrow">¶</a></p>
+<p id="section-6.1-6">当 <code>r3_operations</code> 存在时，资源会把所声明的操作映射到合适的 R3 文档，并在资源令牌中包含 <code>r3_uri</code> 和 <code>r3_s256</code>。当 <code>r3_operations</code> 不存在时，资源仍可以根据自身策略在资源令牌中包含 R3 声明。<a href="#section-6.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="response">
 <section id="section-6.2">
         <h3 id="name-response">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-response" class="section-name selfRef">回应</a>
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-response" class="section-name selfRef">响应</a>
         </h3>
-<p id="section-6.2-1">资源返回 AAuth 协议 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) 中定义的资源令牌，并使用 R3 声明进行扩展：<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<p id="section-6.2-1">资源返回一个按 AAuth Protocol（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）定义的资源令牌，并扩展了 R3 声明：<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-6.2-2">
 <pre>{
   "resource_token": "eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcmVzb3VyY2Urand0In0..."
@@ -823,7 +849,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 
 </pre><a href="#section-6.2-2" class="pilcrow">¶</a>
 </div>
-<p id="section-6.2-3">资源令牌包含<code>r3_uri</code>和<code>r3_s256</code>，标识涵盖所请求操作的R3文档。资源从操作到R3文档的内部映射对于智能体来说是不透明的。<a href="#section-6.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2-3">资源令牌包含 <code>r3_uri</code> 和 <code>r3_s256</code>，用于标识覆盖所请求操作的 R3 文档。资源内部从操作到 R3 文档的映射对智能体是不透明的。<a href="#section-6.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="operations-spanning-definitions">
@@ -831,14 +857,16 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-operations-spanning-multipl">
 <a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-operations-spanning-multipl" class="section-name selfRef">跨越多个定义的操作</a>
         </h3>
-<p id="section-6.3-1">资源可以（MAY）在内部将其授权定义组织到多个 R3 文档中 — 例如，每个范围或操作组一个文档。单个资源令牌恰好携带一对<code>r3_uri</code>/<code>r3_s256</code>，因此生成的授权令牌恰好固定一个 R3 文档。<a href="#section-6.3-1" class="pilcrow">¶</a></p>
-<p id="section-6.3-2">当智能体的<code>r3_operations</code>请求包括资源映射到多个其内部定义的操作时，资源必须（MUST）组成一个单一的R3文档，该文档涵盖了资源令牌中组成文档的所有请求的操作和引用：<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<p id="section-6.3-1">资源可以在内部将其授权定义组织为多个 R3 文档——例如，每个权限范围或每个操作组一个文档。单个资源令牌只携带一对 <code>r3_uri</code>/<code>r3_s256</code>，因此生成的授权令牌也只固定到一个 R3 文档。<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">当智能体的 <code>r3_operations</code> 请求包含的操作被资源映射到多个内部定义时，资源必须构造一个覆盖全部所请求操作的单一 R3 文档，并在资源令牌中引用该组合文档：<a href="#section-6.3-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6.3-3.1"><code>operations</code>是所请求操作的并集，以请求的词汇表表示。<a href="#section-6.3-3.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-6.3-3.2"><code>display</code>描述了组合访问。资源可以（MAY）合并基础定义的<code>display</code>部分（例如，连接<code>implications</code>和联合<code>data_accessed</code>）或为组合编写专门的摘要。<a href="#section-6.3-3.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-6.3-3.1"><strong><code>operations</code></strong> 是所请求操作的并集，并以请求所使用的词汇表来表达。<a href="#section-6.3-3.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.3-3.2"><strong><code>display</code></strong> 描述组合后的访问。资源可以合并底层定义中的 <code>display</code> 部分（例如，拼接 <code>implications</code> 并对 <code>data_accessed</code> 取并集），或者为该组合编写专门的摘要。<a href="#section-6.3-3.2" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-6.3-4">编写的文件以新内容为地址传递<code>r3_uri</code>与任何其他R3文件一样 (见<a href="#content-addressing" class="auto internal xref">Section 7.2</a>由于R3文档是内容地址的,所以相同的操作组合将降低到相同的哈希和可以（MAY）在请求中将存储并重复使用。<a href="#section-6.3-4" class="pilcrow">¶</a></p>
-<p id="section-6.3-5">该组合物对于试剂来说是不透明的。无论请求的操作来自多少个内部定义，智能体都会在资源令牌中看到<code>r3_uri</code>/<code>r3_s256</code>，并且授权令牌的<code>r3_granted</code>和<code>r3_per_call</code>声明表达了针对该单个组合文档的授权操作。<a href="#section-6.3-5" class="pilcrow">¶</a></p>
+<p id="section-6.3-4">该组合文档像任何其他 R3 文档一样，以新的内容寻址 <code>r3_uri</code> 提供（见 <a href="#content-addressing" class="auto internal xref">第 7.2 节</a>）：资源即时构造它，并持久化序列化后的字节，以便哈希值在 AS 和 PS 的获取之间保持稳定。由于 R3 文档是内容寻址的，相同的操作组合会归结为相同的哈希，因此可以被缓存，并在请求之间复用。<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-5">这种组合对智能体是不透明的。无论所请求的操作来自多少个内部定义，智能体在资源令牌中都只会看到一个 <code>r3_uri</code>/<code>r3_s256</code>；而授权令牌的 <code>r3_granted</code> 和 <code>r3_per_call</code> 声明则表达了针对这一个组合文档所授予的操作。<a href="#section-6.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -847,10 +875,10 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="r3-document">
 <section id="section-7">
       <h2 id="name-r3-document">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-r3-document" class="section-name selfRef">R3文件</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-r3-document" class="section-name selfRef">R3 文档</a>
       </h2>
-<p id="section-7-1">R3 文档是由资源在 URI 处发布的 JSON 对象。它描述了一类访问的授权语义：涵盖哪些操作（以词汇格式）、访问在人类术语中意味着什么以及它带来什么后果。<a href="#section-7-1" class="pilcrow">¶</a></p>
-<p id="section-7-2">文档必须（MUST）通过 HTTPS 提供。资源必须（MUST）要求对 R3 文档 URI 的请求提供有效的 HTTP 消息签名，并且必须（MUST）拒绝未经有权访问该文档<a href="#r3-document-access-restriction" class="auto internal xref">Section 11.1</a>的 AS 或 PS 签名的请求。智能体无法获取R3文档。<a href="#section-7-2" class="pilcrow">¶</a></p>
+<p id="section-7-1">R3 文档是资源在某个 URI 上发布的 JSON 对象。它描述了一类访问的授权语义：覆盖哪些操作（以词汇表格式表示）、访问在人工语义上意味着什么，以及它带来哪些后果。<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">该文档必须通过 HTTPS 提供。资源必须要求对 R3 文档 URI 的请求带有有效的 HTTP 消息签名，并且必须拒绝那些未由有权获得该文档的 AS 或 PS 签名的请求 <a href="#r3-document-access-restriction" class="auto internal xref">第 11.1 节</a>。智能体不能获取 R3 文档。<a href="#section-7-2" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-7-3">
 <pre>{
   "vocabulary": "urn:aauth:vocabulary:mcp",
@@ -872,18 +900,22 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="fields">
 <section id="section-7.1">
         <h3 id="name-fields">
-<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-fields" class="section-name selfRef">领域</a>
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-fields" class="section-name selfRef">字段</a>
         </h3>
-<p id="section-7.1-1"><code>vocabulary</code>（必需（REQUIRED））。标识操作如何表达的词汇 URI。 必须（MUST）匹配资源在<code>r3_vocabularies</code>中宣传的词汇之一。<a href="#section-7.1-1" class="pilcrow">¶</a></p>
-<p id="section-7.1-2"><code>operations</code>（必需（REQUIRED））。该 R3 文档涵盖的一系列操作，使用<a href="#mcp-vocabulary" class="auto internal xref">Section 4.3.1</a>至<a href="#odata-vocabulary" class="auto internal xref">Section 4.3.7</a>中定义的词汇特定结构。这与智能体的<code>r3_operations</code>请求以及授权令牌的<code>r3_granted</code>和<code>r3_per_call</code>声明中使用的格式相同。<a href="#section-7.1-2" class="pilcrow">¶</a></p>
-<p id="section-7.1-3"><code>account</code>（可选（OPTIONAL））。当授权端点请求携带<code>account</code>参数（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，帐户绑定）时出现，携带相同的值。它标识了该授权涵盖的资源中的哪个帐户。<a href="#section-7.1-3" class="pilcrow">¶</a></p>
-<p id="section-7.1-4">当存在<code>account</code>时，<code>display</code>部分应当（SHOULD）以该人识别的术语命名该帐户。该值本身是资源命名空间中的标识符，并且可能是不透明的（数字公司 ID、工作区密钥），因此逐字呈现该值的同意屏幕不会告诉用户他们的哪个帐户正在被授权。该资源拥有人类可读的名称，并且<code>display</code>是它所属的位置； PS 渲染<code>display</code>，预计不会解释<code>account</code>。<a href="#section-7.1-4" class="pilcrow">¶</a></p>
-<p id="section-7.1-5"><code>display</code>（建议（RECOMMENDED））。授予此访问权限的后果的人类可读的描述。资源描述了它的作用，而不是智能体的意图：<a href="#section-7.1-5" class="pilcrow">¶</a></p>
+<p id="section-7.1-1"><strong><code>vocabulary</code></strong>（必填）。用于标识操作表达方式的词汇表 URI。其值必须与资源在 <code>r3_vocabularies</code> 中公布的某个词汇表一致。<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-2"><strong><code>operations</code></strong>（必填）。一个数组，列出此 R3 文档所涵盖的操作，使用 <a href="#mcp-vocabulary" class="auto internal xref">第 4.3.1 节</a> 至 <a href="#odata-vocabulary" class="auto internal xref">第 4.3.7 节</a> 中定义的特定于词汇表的结构。这与智能体在 <code>r3_operations</code> 请求中使用的格式，以及授权令牌中 <code>r3_granted</code> 和 <code>r3_per_call</code> 声明所用的格式相同。<a href="#section-7.1-2" class="pilcrow">¶</a></p>
+<p id="section-7.1-3"><strong><code>account</code></strong>（可选）。当发往授权端点的请求携带了 <code>account</code> 参数时出现（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，账户绑定），并带有该参数的相同取值。它标识此授权覆盖的是该资源中的哪个账户。<a href="#section-7.1-3" class="pilcrow">¶</a></p>
+<p id="section-7.1-4">当存在 <code>account</code> 时，<code>display</code> 部分应当以用户能够识别的表述来命名该账户。该值本身是资源命名空间中的一个标识符，并且可以是不透明的——例如数字公司 id、workspace key——因此，如果授权同意界面原样显示它，用户并不能知道被授权的是自己的哪个账户。资源持有人类可读的名称，而 <code>display</code> 才是放置该名称的位置；PS 会呈现 <code>display</code>，不应期望其解释 <code>account</code>。<a href="#section-7.1-4" class="pilcrow">¶</a></p>
+<p id="section-7.1-5"><strong><code>display</code></strong>（建议）。对授予此访问权限后果的人类可读说明。资源描述的是<em>它</em>会做什么，而不是智能体打算做什么：<a href="#section-7.1-5" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-7.1-6.1"><code>summary</code>（如果存在<code>display</code>则为必需（REQUIRED））。适合同意屏幕的简短平实语言描述。<a href="#section-7.1-6.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-7.1-6.2"><code>implications</code>（可选（OPTIONAL））。授予此访问权限的副作用：发送电子邮件、修改记录、产生费用。<a href="#section-7.1-6.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-7.1-6.3"><code>data_accessed</code>（可选（OPTIONAL））。哪些数据对调用者可见。<a href="#section-7.1-6.3" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-7.1-6.4"><code>irreversible</code>（可选（OPTIONAL））。对无法撤消的操作的简单语言描述。<a href="#section-7.1-6.4" class="pilcrow">¶</a></li>
+<li class="compact" id="section-7.1-6.1"><code>summary</code>（若存在 <code>display</code> 则为必填）。适合在用户同意界面上显示的简短、通俗描述。<a href="#section-7.1-6.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.1-6.2"><code>implications</code>（可选）。授予此访问可能带来的副作用：发送电子邮件、修改记录、产生费用<a href="#section-7.1-6.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.1-6.3"><code>data_accessed</code>（可选）。调用方将能够看到哪些数据<a href="#section-7.1-6.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.1-6.4"><code>irreversible</code>（可选）。对无法撤销的操作的通俗描述<a href="#section-7.1-6.4" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
@@ -892,12 +924,14 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-content-addressing">
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-content-addressing" class="section-name selfRef">内容寻址</a>
         </h3>
-<p id="section-7.2-1">R3 哈希 (<code>r3_s256</code>) 计算为资源所服务的 R3 文档字节的 SHA-256 哈希，base64url 编码，无填充。<a href="#section-7.2-1" class="pilcrow">¶</a></p>
-<p id="section-7.2-2">资源的序列化就是文档。没有规范化步骤——验证者对通过网络接收到的字节进行哈希处理，而不是标准化形式。资源必须（MUST）将 R3 文档序列化一次，并在每次请求相同<code>r3_uri</code>时逐字提供这些确切的字节。哈希计算和服务之间的重新序列化（例如解析和重新字符串化 JSON、CDN 压缩、重新排序密钥的响应框架助手的中间件）将产生不同的字节并破坏哈希验证。 动态构建 R3 文档的资源应当（SHOULD）保留序列化字节（例如，在由<code>r3_uri</code>或<code>r3_s256</code>键入的键值存储中），而不是根据请求重新构建文档。<a href="#section-7.2-2" class="pilcrow">¶</a></p>
-<p id="section-7.2-3"><code>r3_s256</code>散列是文档的身份，而不是 URI。 AS通过hash来缓存文档。如果资源在同一 URI 处更新文档，现有的授权令牌仍引用先前的哈希（AS 已缓存）。新的资源令牌引用新的哈希值。这使得：<a href="#section-7.2-3" class="pilcrow">¶</a></p>
+<p id="section-7.2-1">R3 哈希（<code>r3_s256</code>）计算方式如下：对资源提供的 R3 文档字节串计算 SHA-256 哈希，并以不带填充的 base64url 编码表示<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-2">资源的序列化结果就是该文档。不存在规范化步骤——验证方哈希的是通过线路接收到的字节，而不是某种归一化形式。对于同一个 <code>r3_uri</code>，资源必须将 R3 文档序列化一次，并在每次请求时都逐字节原样返回这些确切字节。在计算哈希与提供内容之间重新序列化（例如：解析后再将 JSON 重新转成字符串的中间件、CDN 压缩、会重排键顺序的响应框架辅助函数）会产生不同的字节，从而破坏哈希验证。对于动态构建 R3 文档的资源，应当持久化保存序列化后的字节（例如保存在以 <code>r3_uri</code> 或 <code>r3_s256</code> 为键的键值存储中），而不是对每个请求重新构建文档<a href="#section-7.2-2" class="pilcrow">¶</a></p>
+<p id="section-7.2-3"><code>r3_s256</code> 哈希是文档的身份标识，而不是 URI。AS 按哈希缓存文档。如果资源在同一 URI 处更新了文档，现有授权令牌仍然引用先前的哈希（AS 已缓存该文档）。新的资源令牌则引用新的哈希。这使得以下特性成为可能：<a href="#section-7.2-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-7.2-4.1">AS 无限缓存。验证其哈希值的文档永远不需要重新获取。<a href="#section-7.2-4.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-7.2-4.2">永久审核记录。携带 <code>r3_s256</code> 的授权令牌标识已批准的确切授权语义，无论同一 URI 的后续更改如何。<a href="#section-7.2-4.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-7.2-4.1"><strong>AS 可进行无限期缓存。</strong>只要某个文档能够对照其哈希验证通过，就永远无须重新获取<a href="#section-7.2-4.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.2-4.2"><strong>永久审计记录。</strong>携带 <code>r3_s256</code> 的授权令牌能够标识出被批准的精确授权语义，而不受同一 URI 后续变更的影响<a href="#section-7.2-4.2" class="pilcrow">¶</a>
+</li>
         </ul>
 </section>
 </div>
@@ -906,9 +940,9 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-resource-token-extensions">
 <a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-resource-token-extensions" class="section-name selfRef">资源令牌扩展</a>
         </h3>
-<p id="section-7.3-1">R3 通过两个额外的有效负载声明扩展了 AAuth 协议 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>)（带有<code>typ: aa-resource+jwt</code>的 JWT）中定义的资源令牌。当资源包含R3信息时，它必须（MUST）包括两者。<a href="#section-7.3-1" class="pilcrow">¶</a></p>
-<p id="section-7.3-2">基本声明是AAuth协议中的资源令牌结构（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>），这里不再重述。请注意，<code>aud</code>是三方访问中的 PS URL 和四方访问中的 AS URL，并且在每次调用挑战中<code>presented_jti</code>命名了请求携带的授权令牌。<a href="#section-7.3-2" class="pilcrow">¶</a></p>
-<p id="section-7.3-3">R3 扩展声明： - <code>r3_uri</code>（R3 的必需（REQUIRED））：AS 和 PS 获取 R3 文档的 URI，带有签名的请求<a href="#r3-document-access-restriction" class="auto internal xref">Section 11.1</a>。 - <code>r3_s256</code>（对于 R3 为必需（REQUIRED））：<code>r3_uri</code>处 R3 文档的 SHA-256 哈希，base64url 编码，无填充。<a href="#section-7.3-3" class="pilcrow">¶</a></p>
+<p id="section-7.3-1">R3 对 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的资源令牌（带有 <code>typ: aa-resource+jwt</code> 的 JWT）扩展了两个额外的载荷声明。当资源包含 R3 信息时，必须同时包含这两个声明<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+<p id="section-7.3-2">基础声明沿用 AAuth 协议中“资源令牌结构” (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) 的定义，此处不再重复。注意，在三方访问中 <code>aud</code> 是 PS URL，在四方访问中是 AS URL；并且在单次调用质询中，<code>presented_jti</code> 指明该请求所携带的授权令牌<a href="#section-7.3-2" class="pilcrow">¶</a></p>
+<p id="section-7.3-3">R3 扩展声明：- <strong><code>r3_uri</code></strong>（R3 必填）：AS 和 PS 使用带签名的请求 <a href="#r3-document-access-restriction" class="auto internal xref">第 11.1 节</a>获取 R3 文档的 URI。- <strong><code>r3_s256</code></strong>（R3 必填）：位于 <code>r3_uri</code> 的 R3 文档的 SHA-256 哈希，采用 base64url 编码且不带填充<a href="#section-7.3-3" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-7.3-4">
 <pre>{
   "typ": "aa-resource+jwt",
@@ -936,7 +970,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 
 </pre><a href="#section-7.3-5" class="pilcrow">¶</a>
 </div>
-<p id="section-7.3-6">资源令牌可以（MAY）包括<code>scope</code>（如AAuth协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义）和R3声明。当两者都存在时，授权令牌的签发方必须（MUST）独立地执行两者。<a href="#section-7.3-6" class="pilcrow">¶</a></p>
+<p id="section-7.3-6">资源令牌可以同时包含 <code>scope</code>（定义见 AAuth 协议 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）和 R3 声明。当两者同时出现时，授权令牌的签发方必须分别独立强制执行这两者。<a href="#section-7.3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -945,45 +979,53 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="r3-processing">
 <section id="section-8">
       <h2 id="name-r3-processing">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-r3-processing" class="section-name selfRef">R3处理</a>
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-r3-processing" class="section-name selfRef">R3 处理</a>
       </h2>
-<p id="section-8-1">PS和auth token的签发方获取R3文档，用于不同的目的：<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-1">PS 和授权令牌的签发方都会获取 R3 文档，但用途不同：<a href="#section-8-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-8-2.1">PS 获取 R3 以在同意期间向用户呈现<code>display</code>部分——摘要、含义、访问的数据、不可逆转性。 PS 使用此信息来确定请求是否符合任务范围并获得知情的用户同意。 <code>display</code>是资源断言的内容，PS在视觉上将其与智能体的<code>justification</code>区分开来（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，同意表示）。<a href="#section-8-2.1" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-8-2.2">签发方获取 R3 来评估政策决策的<code>operations</code>，并在授权令牌中填充<code>r3_granted</code>和<code>r3_per_call</code>。<a href="#section-8-2.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-8-2.1"><strong>PS</strong>在用户授权同意过程中获取 R3，以向用户展示 <code>display</code> 部分——摘要、影响、已访问的数据、不可逆性。PS 使用这些信息来判断该请求是否符合任务范围，并获取经过充分告知的用户同意。<code>display</code> 是资源断言内容，PS 会在视觉上将其与智能体的 <code>justification</code> 区分开来（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“Consent Presentation”）。<a href="#section-8-2.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-8-2.2"><strong>签发方</strong>获取 R3，以便对 <code>operations</code> 做出策略决定，并在授权令牌中填入 <code>r3_granted</code> 和 <code>r3_per_call</code>。<a href="#section-8-2.2" class="pilcrow">¶</a>
+</li>
       </ul>
-<p id="section-8-3">签发方在四方接入中为AS，在三方接入中为PS（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS授权接入（三方）），PS为两种目的进行取指。每个都独立地针对获取的文档进行验证<code>r3_s256</code>，并且由于R3文档是内容寻址的，因此每个都可以通过哈希积极地缓存。<a href="#section-8-3" class="pilcrow">¶</a></p>
+<p id="section-8-3">签发方在四方访问中是 AS，在三方访问中是 PS（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“PS Authorization Access (Three-Party)”）；在三方访问中，PS 会为这两个目的获取 R3。各方都会将 <code>r3_s256</code> 与获取到的文档独立核验，而且由于 R3 文档采用内容寻址，各方都可以按哈希积极缓存。<a href="#section-8-3" class="pilcrow">¶</a></p>
 <div id="issuer-processing">
 <section id="section-8.1">
         <h3 id="name-issuer-processing">
 <a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-issuer-processing" class="section-name selfRef">签发方处理</a>
         </h3>
-<p id="section-8.1-1">当认证令牌的签发方收到包含<code>r3_uri</code>和<code>r3_s256</code>的资源令牌时，它必须（MUST）：<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-1">当授权令牌的签发方收到一个包含 <code>r3_uri</code> 和 <code>r3_s256</code> 的资源令牌时，它必须：<a href="#section-8.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-8.1-2">
-<li id="section-8.1-2.1">验证资源令牌以及随其发送的<code>presented_token</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌验证）。<a href="#section-8.1-2.1" class="pilcrow">¶</a></li>
-          <li id="section-8.1-2.2">获取<code>r3_uri</code>处的R3文档。如果缓存条目以相同的<code>r3_s256</code>值存储，则签发方可以（MAY）使用缓存副本。<a href="#section-8.1-2.2" class="pilcrow">¶</a></li>
-          <li id="section-8.1-2.3">计算接收到的字节的 SHA-256 哈希值并将其与<code>r3_s256</code>进行比较。如果哈希值不匹配，则签发方必须（MUST）拒绝该资源令牌。<a href="#section-8.1-2.3" class="pilcrow">¶</a></li>
-          <li id="section-8.1-2.4">在其审计日志中记录<code>r3_uri</code>和<code>r3_s256</code>以及令牌发行事件、时间戳、来自资源令牌的<code>ps</code>和<code>sub</code>、来自资源令牌的<code>agent_jkt</code>以及智能体标识符。<a href="#section-8.1-2.4" class="pilcrow">¶</a></li>
-          <li id="section-8.1-2.5">使用<code>operations</code>部分进行政策评估。<a href="#section-8.1-2.5" class="pilcrow">¶</a></li>
-          <li id="section-8.1-2.6">在已颁发的授权令牌中包含<code>r3_uri</code>、<code>r3_s256</code>、<code>r3_granted</code>和（如果适用）<code>r3_per_call</code>。<a href="#section-8.1-2.6" class="pilcrow">¶</a></li>
+<li id="section-8.1-2.1">根据（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，“资源令牌 Verification”）验证资源令牌，以及随令牌一并发送的 <code>presented_token</code>。<a href="#section-8.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-8.1-2.2">在 <code>r3_uri</code> 处获取 R3 文档。若缓存条目是以相同的 <code>r3_s256</code> 值存储的，签发方可以使用缓存副本。<a href="#section-8.1-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-8.1-2.3">计算所接收字节的 SHA-256 哈希，并将其与 <code>r3_s256</code> 比较。若哈希不匹配，签发方必须拒绝该资源令牌。<a href="#section-8.1-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-8.1-2.4">在审计日志中记录 <code>r3_uri</code> 和 <code>r3_s256</code>，并同时记录令牌签发事件、时间戳、资源令牌中的 <code>ps</code> 与 <code>sub</code>、资源令牌中的 <code>agent_jkt</code>，以及智能体标识符。<a href="#section-8.1-2.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-8.1-2.5">使用 <code>operations</code> 部分进行策略评估。<a href="#section-8.1-2.5" class="pilcrow">¶</a>
+</li>
+          <li id="section-8.1-2.6">在所签发的授权令牌中包含 <code>r3_uri</code>、<code>r3_s256</code>、<code>r3_granted</code>，以及（如适用）<code>r3_per_call</code>。<a href="#section-8.1-2.6" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-8.1-3">步骤4中的智能体标识符不是来自资源令牌。资源发出的令牌没有携带一（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，为什么没有智能体标识符到达资源）：资源令牌通过<code>agent_jkt</code>绑定到智能体的密钥，并通过<code>ps</code>和<code>sub</code>命名人员。签发方从智能体令牌的<code>sub</code>中获取智能体标识符。在三方访问中，这是签署令牌请求的智能体令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Auth Token Request）。 在四方访问中，<code>agent_token</code>PS 必需（REQUIRED）与资源令牌一起发送（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS-to-AS 令牌请求）； PS 是 AS 令牌端点（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，PS-AS Federation）的唯一调用者，因此 AS 始终有一个。如果请求中还携带<code>subagent_token</code>，则该token的<code>sub</code>是auth token绑定的智能体，是签发方记录的标识符；另一个智能体令牌的<code>sub</code>是其父代，区分它们的签发方应当（SHOULD）记录两者。<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">第 4 步使用的智能体标识符并非来自资源令牌。资源端签发的令牌都不携带这个标识符（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“资源端为何收不到智能体标识符”一节）。资源令牌通过 <code>agent_jkt</code> 绑定到智能体的密钥，并通过 <code>ps</code> 和 <code>sub</code> 标识用户。签发方从智能体令牌的 <code>sub</code> 中取得智能体标识符。在三方访问中，该智能体令牌用于签署令牌请求（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“授权令牌请求”一节）。在四方访问中，PS 必须随资源令牌一并发送 <code>agent_token</code>（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“PS 向 AS 请求令牌”一节）。PS 是 AS 令牌端点的唯一调用方（参见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“PS 与 AS 联合”一节），所以 AS 总能拿到这个令牌。如果请求还携带 <code>subagent_token</code>，该令牌的 <code>sub</code> 就是要绑定到授权令牌、由签发方记录的智能体标识符。另一枚智能体令牌的 <code>sub</code> 标识其父智能体。能够区分这两种身份的签发方应当同时记录二者。<a href="#section-8.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="r3-auth-token-delivery">
 <section id="section-8.2">
         <h3 id="name-auth-token-delivery">
-<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-auth-token-delivery" class="section-name selfRef">授权令牌传送</a>
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-auth-token-delivery" class="section-name selfRef">授权令牌交付</a>
         </h3>
-<p id="section-8.2-1">In four-party access the PS verifies the AS's auth token before returning it to the agent (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>, Auth Token Delivery).当令牌携带R3声明时，PS还会验证其<code>r3_uri</code>和<code>r3_s256</code>是否等于PS发送的资源令牌，并且<code>r3_granted</code>和<code>r3_per_call</code>中的每个操作都出现在该R3文档的<code>operations</code>中。未通过任一检查的授权令牌将无法传递验证，并且 PS 返回<code>as_unreachable</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，令牌端点错误代码）。<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-1">在四方访问中，PS 在把 AS 的 授权令牌 返回给智能体之前，会先验证它（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权令牌 Delivery）。当该令牌携带 R3 声明时，PS 还要验证其 <code>r3_uri</code> 和 <code>r3_s256</code> 是否分别等于 PS 所发送资源令牌的对应值，并且 <code>r3_granted</code> 和 <code>r3_per_call</code> 中的每一项操作都出现在该 R3 文档的 <code>operations</code> 中。若 授权令牌 未通过任一项检查，就说明投递验证失败，PS 返回 <code>as_unreachable</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，Token Endpoint Error Codes）。<a href="#section-8.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="caching">
 <section id="section-8.3">
         <h3 id="name-caching">
-<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-caching" class="section-name selfRef">缓存</a>
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-caching" class="section-name selfRef">Caching</a>
         </h3>
-<p id="section-8.3-1">The issuer is not required to retain R3 documents beyond their immediate use in token issuance.其审核日志记录<code>r3_uri</code>和<code>r3_s256</code>，足以供以后重新获取和验证文档。<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-1">签发方不必在 token 签发完成后继续保留 R3 文档。其审计日志记录了 <code>r3_uri</code> 和 <code>r3_s256</code>，这就足以在之后重新获取并验证该文档。<a href="#section-8.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -994,9 +1036,9 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
       <h2 id="name-auth-token-extensions">
 <a href="#section-9" class="section-number selfRef">9. </a><a href="#name-auth-token-extensions" class="section-name selfRef">授权令牌扩展</a>
       </h2>
-<p id="section-9-1">R3 扩展了 AAuth 协议 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>)（带有<code>typ: aa-auth+jwt</code>的 JWT）中定义的授权令牌，其中包含审计来源和基于词汇的授权的声明。资源可以直接从这些声明中强制执行授权。<a href="#section-9-1" class="pilcrow">¶</a></p>
-<p id="section-9-2">The base claims are those of Auth Token Structure in AAuth Protocol (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) and are not restated here. The issuer is the AS in four-party access and the PS in three-party access <a href="#r3-processing" class="auto internal xref">Section 8</a>。授权令牌不携带智能体标识符； <code>cnf</code> binds it to one key, and the resource enforces against <code>sub</code> and the R3 claims below.<a href="#section-9-2" class="pilcrow">¶</a></p>
-<p id="section-9-3">R3 扩展声明： - <code>r3_uri</code>（对于 R3 为必需（REQUIRED））：批准时有效的 R3 文档的 URI。 - <code>r3_s256</code>（对于 R3 为必需（REQUIRED））：该 R3 文档的 SHA-256 哈希值。 - <code>r3_granted</code>（必需（REQUIRED）为R3）：签发方完全授权的操作。该资源立即为这些服务提供服务。 - <code>r3_per_call</code>（可选（OPTIONAL））：原则上授权的操作，但需要根据智能体提供的具体参数进行每次呼叫批准。<a href="#section-9-3" class="pilcrow">¶</a></p>
+<p id="section-9-1">R3 在 AAuth Protocol（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中定义的 授权令牌（一个带有 <code>typ: aa-auth+jwt</code> 的 JWT）之上扩展了用于审计来源和基于词汇表的授权的声明。资源可以直接依据这些声明执行授权。<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-9-2">基础声明与 AAuth Protocol（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）中的 授权令牌 Structure 相同，这里不再重复说明。四方访问中的签发方是 AS，三方访问中的签发方是 PS <a href="#r3-processing" class="auto internal xref">第 8 节</a>。授权令牌 不携带智能体标识符；<code>cnf</code> 将它与某个密钥绑定，资源则依据 <code>sub</code> 以及下面的 R3 声明进行强制执行。<a href="#section-9-2" class="pilcrow">¶</a></p>
+<p id="section-9-3">R3 扩展声明：- <strong><code>r3_uri</code></strong>（R3 必需）：审批时生效的 R3 文档的 URI。- <strong><code>r3_s256</code></strong>（R3 必需）：该 R3 文档的 SHA-256 哈希值。- <strong><code>r3_granted</code></strong>（R3 必需）：签发方已完全授权的操作。资源立即提供这些操作。- <strong><code>r3_per_call</code></strong>（可选）：原则上已授权、但在智能体提供具体参数后还需要逐次审批的操作。<a href="#section-9-3" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-9-4">
 <pre>{
   "typ": "aa-auth+jwt",
@@ -1037,26 +1079,31 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 
 </pre><a href="#section-9-5" class="pilcrow">¶</a>
 </div>
-<p id="section-9-6"><code>r3_uri</code>并且<code>r3_s256</code>提供审计来源:在批准时有效的R3文件的永久可验证记录。签发方可以通过获取R3文件来验证<code>r3_uri</code>和检查<code>r3_s256</code>.<a href="#section-9-6" class="pilcrow">¶</a></p>
-<p id="section-9-7"><code>r3_granted</code>和<code>r3_per_call</code>使用与R3文档的<code>operations</code>字段和智能体的<code>r3_operations</code>请求相同的词汇特定操作格式：<a href="#section-9-7" class="pilcrow">¶</a></p>
+<p id="section-9-6"><strong><code>r3_uri</code></strong> 和 <strong><code>r3_s256</code></strong> 提供审计来源：它们为审批时生效的是哪一份 R3 文档留下了永久、可验证的记录。签发方可以通过获取 <code>r3_uri</code> 并检查 <code>r3_s256</code> 来验证该 R3 文档。<a href="#section-9-6" class="pilcrow">¶</a></p>
+<p id="section-9-7"><strong><code>r3_granted</code></strong> 和 <strong><code>r3_per_call</code></strong> 使用与 R3 文档的 <code>operations</code> 字段以及智能体的 <code>r3_operations</code> 请求相同的基于词汇表的操作格式：<a href="#section-9-7" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-9-8.1"><code>vocabulary</code>（必需（REQUIRED））。词汇URI.<a href="#section-9-8.1" class="pilcrow">¶</a></li>
-        <li class="compact" id="section-9-8.2"><code>operations</code>（必需（REQUIRED））。使用特定于词汇表的结构的一系列操作。签发方可以（MAY）将授权范围缩小到比R3文件中定义的更少的操作。<a href="#section-9-8.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-9-8.1"><strong><code>vocabulary</code></strong>（必需）。词汇表 URI。<a href="#section-9-8.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-9-8.2"><strong><code>operations</code></strong>（必需）。使用该词汇表特定结构的操作数组。签发方可以将授权额度收紧到少于 R3 文档中定义的操作数。<a href="#section-9-8.2" class="pilcrow">¶</a>
+</li>
       </ul>
-<p id="section-9-9">分别: <code>r3_granted</code>操作是完全授权的,资源服务于它们。 <code>r3_per_call</code>操作需要资源在智能体实际调用时挑战。 在挑战上,资源构建了每次调用的建议。 <a href="#per-call-proposals" class="auto internal xref">Section 10</a>  — 包含了调用的具体参数的内容地址文档,发行商在发行每次调用 auth token之前评估这些具体参数。<a href="#section-9-9" class="pilcrow">¶</a></p>
+<p id="section-9-9">区别在于：<code>r3_granted</code> 操作已被完全授权，资源会直接提供。<code>r3_per_call</code> 操作要求资源在智能体实际调用时发起质询。收到质询后，资源构建一个 <strong>per-call proposal</strong> <a href="#per-call-proposals" class="auto internal xref">第 10 节</a> —— 也就是一份按内容寻址的文档，载明该次调用的具体参数 —— 然后签发方在签发逐次调用的 授权令牌 之前，先评估这些具体参数。<a href="#section-9-9" class="pilcrow">¶</a></p>
 <div id="resource-enforcement">
 <section id="section-9.1">
         <h3 id="name-resource-enforcement">
-<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-resource-enforcement" class="section-name selfRef">资源端执行</a>
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-resource-enforcement" class="section-name selfRef">由资源端执行授权</a>
         </h3>
-<p id="section-9.1-1">该资源将每个传入的 API 调用与授权令牌声明进行匹配：<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-1">资源端依据授权令牌的声明，逐一核对收到的 API 调用：<a href="#section-9.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-9.1-2">
-<li id="section-9.1-2.1">匹配<code>r3_granted</code>：满足请求。<a href="#section-9.1-2.1" class="pilcrow">¶</a></li>
-          <li id="section-9.1-2.2">Match in <code>r3_per_call</code>: build a per-call proposal <a href="#per-call-proposals" class="auto internal xref">Section 10</a> and return <code>AAuth-Requirement</code> with a resource token referencing it.签发方根据建议的参数评估具体的赎回。<a href="#section-9.1-2.2" class="pilcrow">¶</a></li>
-          <li id="section-9.1-2.3">不匹配：拒绝请求。<a href="#section-9.1-2.3" class="pilcrow">¶</a></li>
+<li id="section-9.1-2.1"><strong>与 <code>r3_granted</code> 匹配</strong>：处理该请求。<a href="#section-9.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.1-2.2"><strong>与 <code>r3_per_call</code> 匹配</strong>：按<a href="#per-call-proposals" class="auto internal xref">第 10 节</a>生成单次调用提案，返回 <code>AAuth-Requirement</code>，同时附上引用该提案的资源令牌。签发方按提案中的参数评估这一次具体调用。<a href="#section-9.1-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-9.1-2.3"><strong>不匹配</strong>：拒绝该请求。<a href="#section-9.1-2.3" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-9.1-3">执行时不需要令牌自省或 R3 文档获取。 The resource uses the vocabulary it already understands.<a href="#section-9.1-3" class="pilcrow">¶</a></p>
-<p id="section-9.1-4">当未使用<code>r3_operations</code>时（智能体在质询中而不是从授权端点接收资源令牌），签发方根据 R3 文档中定义的操作及其自己的策略填充<code>r3_granted</code>和<code>r3_per_call</code>。签发方决定哪些操作要直接授予，哪些操作要每次调用。<a href="#section-9.1-4" class="pilcrow">¶</a></p>
+<p id="section-9.1-3">资源端在执行访问控制时无需查询令牌状态，也无需获取 R3 文档。它直接使用自己已支持的操作词汇表。<a href="#section-9.1-3" class="pilcrow">¶</a></p>
+<p id="section-9.1-4">当未使用 <code>r3_operations</code> 时（即智能体是从质询而不是从授权端点收到资源令牌），签发方会根据 R3 文档中定义的操作以及自身策略填充 <code>r3_granted</code> 和 <code>r3_per_call</code>。签发方决定哪些操作直接授权，哪些操作改为逐次调用。<a href="#section-9.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1065,26 +1112,29 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="per-call-proposals">
 <section id="section-10">
       <h2 id="name-per-call-proposals">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-per-call-proposals" class="section-name selfRef">每次通话提案</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-per-call-proposals" class="section-name selfRef">单次调用提案</a>
       </h2>
-<p id="section-10-1">原则上授权<code>r3_per_call</code>操作，但不针对任何特定呼叫：结果取决于智能体提供的具体参数（电子邮件发给谁、付款金额有多大、删除哪条记录）。当智能体调用此类操作时，资源会质疑该调用，并且颁发者会在发出每次调用的授权令牌之前根据这些参数重新评估它。<a href="#section-10-1" class="pilcrow">¶</a></p>
-<p id="section-10-2">每次呼叫提案是包含该一次待处理呼叫的详细信息的文档。它是一个仅限于单次调用的 R3 文档：与 R3 类文档相同的结构、相同的内容寻址<a href="#content-addressing" class="auto internal xref">Section 7.2</a>以及相同的仅 AS/PS 获取限制。重用内容寻址可以保持令牌很小——它们只携带<code>r3_uri</code>/<code>r3_s256</code>引用，而不携带参数——并将最终批准与所提议的确切调用绑定在一起。<a href="#section-10-2" class="pilcrow">¶</a></p>
+<p id="section-10-1"><code>r3_per_call</code> 操作在原则上已获授权，但并不针对任何具体调用：其后果取决于智能体提供的具体参数（电子邮件发给谁、付款金额多大、删除哪条记录）。当智能体调用这类操作时，资源会对该调用发起质询，而签发方会在签发逐次调用的 授权令牌 之前，先根据这些参数重新评估。<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-2">A <strong>单次调用提案</strong>是承载那一次待处理调用具体细节的文档。它是一个限定于单次调用的 R3 文档：结构相同、内容寻址方式相同 <a href="#content-addressing" class="auto internal xref">第 7.2 节</a>，并且与类别 R3 文档一样，仅允许 AS/PS 获取。复用内容寻址可以让令牌保持较小——它们只携带 <code>r3_uri</code>/<code>r3_s256</code> 引用，绝不携带参数——并将最终审批绑定到所提议的那次精确调用上。<a href="#section-10-2" class="pilcrow">¶</a></p>
 <div id="proposal-document">
 <section id="section-10.1">
         <h3 id="name-proposal-document">
-<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-proposal-document" class="section-name selfRef">提案文件</a>
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-proposal-document" class="section-name selfRef">Proposal Document</a>
         </h3>
-<p id="section-10.1-1">除了 R3 文档字段<a href="#r3-document" class="auto internal xref">Section 7</a>之外，每次调用提案还包含：<a href="#section-10.1-1" class="pilcrow">¶</a></p>
-<p id="section-10.1-2"><code>operations</code>（必需（REQUIRED））。资源词汇表中被调用的单个<code>r3_per_call</code>操作。<a href="#section-10.1-2" class="pilcrow">¶</a></p>
-<p id="section-10.1-3"><code>parameters</code>（必需（REQUIRED））。调用的具体参数，机器可读，供发布者评估和绑定资源。 A large or sensitive value 可以（MAY） be represented by a digest object in place of the inline value:<a href="#section-10.1-3" class="pilcrow">¶</a></p>
+<p id="section-10.1-1">除了 R3 文档字段 <a href="#r3-document" class="auto internal xref">第 7 节</a> 之外，逐次调用提案还携带：<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<p id="section-10.1-2"><strong><code>operations</code></strong>（必需）。正在调用的单个 <code>r3_per_call</code> 操作，使用资源的词汇表表示。<a href="#section-10.1-2" class="pilcrow">¶</a></p>
+<p id="section-10.1-3"><strong><code>parameters</code></strong>（必需）。该次调用的具体参数，采用机器可读格式，供签发方评估、供资源绑定。较大或敏感的值可以用摘要对象代替内联值：<a href="#section-10.1-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-10.1-4.1"><code>s256</code>（必需（REQUIRED））。参数值的<code>BASE64URL(SHA-256(value-bytes))</code>将在调用时显示。<a href="#section-10.1-4.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-10.1-4.2"><code>excerpt</code>（可选（OPTIONAL））。用于显示的值的简短的、人类可读的摘录。<a href="#section-10.1-4.2" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-10.1-4.3"><code>media_type</code>（可选（OPTIONAL））。值的媒体类型。<a href="#section-10.1-4.3" class="pilcrow">¶</a></li>
+<li class="compact" id="section-10.1-4.1"><code>s256</code>（必需）。调用时将被呈现的参数值的 <code>BASE64URL(SHA-256(value-bytes))</code>。<a href="#section-10.1-4.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.1-4.2"><code>excerpt</code>（可选）。供显示用的、简短且可读的人类可读摘录。<a href="#section-10.1-4.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.1-4.3"><code>media_type</code>（可选）。该值的媒体类型。<a href="#section-10.1-4.3" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-10.1-5"><code>result</code>（可选（OPTIONAL））。仅当资源已运行操作并寻求批准以将结果发布给智能体<a href="#release-gating" class="auto internal xref">Section 10.4</a>时，资源所持有的内容才会出现。不存在表示调用尚未运行，批准执行。<a href="#section-10.1-5" class="pilcrow">¶</a></p>
-<p id="section-10.1-6">其成员是资源定义的。它们用签发方可以评估且 PS 可以采取行动的术语来描述结果 - 有多少记录返回，它们持有哪些类别的数据 - 并且它们是对同一智能体稍后提出的请求进行判断的依据<a href="#release-gating" class="auto internal xref">Section 10.4</a>。结果本身不被携带，一个人阅读的散文属于<code>display</code>，就像任何其他提案一样。<a href="#section-10.1-6" class="pilcrow">¶</a></p>
-<p id="section-10.1-7"><code>display</code>（建议（RECOMMENDED））。用于用户批准决策的每次调用的人类上下文。除了<a href="#r3-document" class="auto internal xref">Section 7</a>中定义的结构化字段之外，提案的<code>display</code>可以（MAY）还包括<code>detail</code>Markdown 字符串。以下章节为建议（RECOMMENDED）作为约定（非规范性要求）：<code>## Action</code>、<code>## To</code>/<code>## Recipient</code>、<code>## Details</code>、<code>## Content</code>（摘录）、<code>## Irreversible</code>。<a href="#section-10.1-7" class="pilcrow">¶</a></p>
+<p id="section-10.1-5"><strong><code>result</code></strong>（可选）。资源所持有的内容；仅当资源已经运行了该操作，并且正寻求批准将结果向智能体 <a href="#release-gating" class="auto internal xref">第 10.4 节</a> 释放时才出现。若缺少这一内容，则表示该调用尚未运行，而此批准针对的是执行。<a href="#section-10.1-5" class="pilcrow">¶</a></p>
+<p id="section-10.1-6">其成员由资源定义。它们以签发方可以评估、个人服务器（PS）可以据以采取行动的方式描述结果——例如返回了多少条记录、包含哪些类别的数据——而且它们也是后来同一智能体发来的请求被据以判断 <a href="#release-gating" class="auto internal xref">第 10.4 节</a> 的依据。结果本身不随之携带，供人阅读的正文属于 <code>display</code>，与其他任何提案一样。<a href="#section-10.1-6" class="pilcrow">¶</a></p>
+<p id="section-10.1-7"><strong><code>display</code></strong>（建议）。供用户作出批准决定时使用的逐次调用人类上下文。除了 <a href="#r3-document" class="auto internal xref">第 7 节</a> 中定义的结构化字段外，提案的 <code>display</code> 还可以包含一个 <code>detail</code> Markdown 字符串。以下各节作为惯例（而非规范性要求）是建议的：<code>## Action</code>、<code>## To</code> / <code>## Recipient</code>、<code>## Details</code>、<code>## Content</code>（摘录）、<code>## Irreversible</code>。<a href="#section-10.1-7" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-10.1-8">
 <pre>{
   "vocabulary": "urn:aauth:vocabulary:mcp",
@@ -1107,38 +1157,42 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="per-call-flow">
 <section id="section-10.2">
         <h3 id="name-flow">
-<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-flow" class="section-name selfRef">流量</a>
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-flow" class="section-name selfRef">流程</a>
         </h3>
 <ol start="1" type="1" class="compact type-1" id="section-10.2-1">
-<li id="section-10.2-1.1">每次通话挑战。智能体调用<code>r3_per_call</code>操作。资源构建提案，将其持久化为<code>r3_s256</code>，并返回<code>AAuth-Requirement</code>和一个资源令牌，该资源令牌的<code>r3_uri</code>/<code>r3_s256</code>引用该提案——或者作为<code>401</code>智能体重试，或者作为<code>202 Accepted</code>保存调用的延迟交付（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，延迟交付）。可以容纳调用应当（SHOULD）的资源使用<code>202</code>：参数永远不会离开它的手，因此步骤3中的验证消失，智能体永远不会重建调用。令牌只携带引用，不携带参数。<a href="#section-10.2-1.1" class="pilcrow">¶</a></li>
-          <li id="section-10.2-1.2">批准。对于任何质询，智能体将资源令牌发送到其 PS，其在调用中显示的授权令牌为<code>presented_token</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权令牌请求）。签发方获取提案并按保单评估<code>parameters</code>； PS渲染<code>display</code>以征得用户同意。批准后，签发方返回的每次调用授权令牌与提案的<code>r3_uri</code>/<code>r3_s256</code>相呼应，并在<code>r3_granted</code>中列出现已批准的操作。它的过期时间不晚于调用时显示的授权令牌（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，授权令牌结构）。<a href="#section-10.2-1.2" class="pilcrow">¶</a></li>
-          <li id="section-10.2-1.3">强制完成。在<code>202</code>下，当有效的每次调用授权令牌到达挂起的 URL 时，资源执行保留的调用；没有需要验证的参数，因为智能体绝不会重新发送呼叫。 在<code>401</code>下，智能体使用每次调用的授权令牌重试实际调用，资源通过<code>r3_s256</code>和必须（MUST）从其存储中恢复提案，验证智能体的实际参数是否与批准的提案匹配：内联参数值必须（MUST）进行结构比较（JSON值相等 - 成员顺序和无关紧要的空格不会影响结果），并且对于表示为摘要的任何参数，资源必须（MUST）验证<code>BASE64URL(SHA-256(presented-value))</code>等于存储的<code>s256</code>，因此智能体必须（MUST）以相同的字节方式呈现这些值。 如果有任何不同，资源必须（MUST）将拒绝呼叫。向一位收件人发送电子邮件的批准不能针对另一收件人重审。<a href="#section-10.2-1.3" class="pilcrow">¶</a></li>
-          <li id="section-10.2-1.4">一次性使用。补助金在任何一次交付时都会被其批准的调用所消耗。资源不得（MUST NOT）在一个每次调用授权令牌下执行多个调用：在<code>202</code>下，完成会消耗待处理记录；在<code>401</code>下，资源必须（MUST）标记执行调用时消耗的存储提案。根据 AAuth 协议 (<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>) 的延迟交付规则，从保留的结果中回答相同每次调用授权令牌的重复呈现，该结果由授权令牌的 <code>jti</code> 键入。 在<code>202</code>下，待处理的 URL 从该记录中回答，而不是与<code>410 Gone</code>一起，直到保留结束（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，待处理的 URL 安全）。<a href="#section-10.2-1.4" class="pilcrow">¶</a></li>
+<li id="section-10.2-1.1"><strong>单次调用质询。</strong> 智能体调用一项 <code>r3_per_call</code> 操作时，资源端生成提案，以提案的 <code>r3_s256</code> 为键持久化，再返回 <code>AAuth-Requirement</code>，并附上通过 <code>r3_uri</code> 和 <code>r3_s256</code> 引用该提案的资源令牌。资源端可以返回 <code>401</code>，由智能体重试；也可以保留调用并返回 <code>202 Accepted</code>，以便稍后交付（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“延迟交付”一节）。能保留调用的资源端应当使用 <code>202</code>：参数一直留在资源端，因此无需执行第 3 步的参数核验，智能体也不必重新构造调用。令牌中只有对提案的引用，参数并不随令牌传递。<a href="#section-10.2-1.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.2-1.2"><strong>审批。</strong> 智能体按通常的质询处理流程将资源令牌发给自己的 PS，并把本次调用中出示的授权令牌作为 <code>presented_token</code> 一并发送（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“授权令牌请求”一节）。签发方获取提案，按策略评估 <code>parameters</code>；PS 将 <code>display</code> 的内容呈现给用户，以征得同意。获批后，签发方返回单次调用授权令牌，其中原样带回提案的 <code>r3_uri</code> 和 <code>r3_s256</code>，并在 <code>r3_granted</code> 中列出本次批准的操作。此令牌的到期时间不得晚于原调用中出示的授权令牌的到期时间（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“授权令牌结构”一节）。<a href="#section-10.2-1.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.2-1.3"><strong>核验并完成调用。</strong> 采用 <code>202</code> 时，有效的单次调用授权令牌送达待处理 URL 后，资源端执行此前保留的调用。智能体无需重新发送调用，因此也没有参数需要核验。采用 <code>401</code> 时，智能体携带单次调用授权令牌重试实际调用。资源端用 <code>r3_s256</code> 从存储中找回提案，必须验证智能体实际提交的参数与获批提案一致：内联参数值必须按结构比较，即检验 JSON 值是否相等，成员顺序与无意义空白不影响结果；对用摘要表示的参数，资源端必须验证 <code>BASE64URL(SHA-256(presented-value))</code> 等于存储的 <code>s256</code>，因此智能体必须提交字节完全一致的值。任何一处不一致，资源端都必须拒绝调用。向某位收件人发邮件的批准不能重复用于另一位收件人。<a href="#section-10.2-1.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-10.2-1.4"><strong>一次性使用。</strong> 无论采用哪种交付方式，执行获批的调用都会用掉这次授权。资源端不得凭同一枚单次调用授权令牌执行两次或更多次调用。采用 <code>202</code> 时，调用完成即消耗对应的待处理记录。采用 <code>401</code> 时，资源端必须在执行调用时将存储的提案标记为已使用。再次出示同一枚单次调用授权令牌时，按 AAuth 协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）的“延迟交付”规则，以该令牌的 <code>jti</code> 为键查找留存结果，并用这一结果应答。采用 <code>202</code> 时，在留存期结束前，待处理 URL 都从这个结果记录中应答，不返回 <code>410 Gone</code>（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“待处理 URL 的安全性”一节）。<a href="#section-10.2-1.4" class="pilcrow">¶</a>
+</li>
         </ol>
-<p id="section-10.2-2">每次呼叫批准所需的时间可能比客服在呼叫中提供的授权令牌的生存时间更长，并且每次呼叫授权令牌的生存时间不能超过它（步骤 2）。如果该授权令牌在用户批准之前过期，PS 会回答<code>expired_presented_token</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，令牌端点错误代码）。然后，智能体自上而下刷新（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>、到期和刷新裕度）并重新提交调用，资源再次针对智能体的新授权令牌进行质询。 PS应当（SHOULD）应用已经记录的批准，而不是再次询问该人（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌结构）。 在<code>202</code>传送下，保留的调用被重新请求：智能体再次发送呼叫，而不是轮询原始待处理的 URL。<a href="#section-10.2-2" class="pilcrow">¶</a></p>
+<p id="section-10.2-2">单次调用审批所需的时间可能长于智能体在调用时出示的授权令牌的剩余有效期。按第 2 步，单次调用授权令牌的有效期不得超过原令牌。如果原令牌在用户批准前到期，PS 返回 <code>expired_presented_token</code>（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“令牌端点错误代码”一节）。智能体随后自上而下刷新令牌（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“到期与刷新裕度”一节），再重新提交调用。资源端根据智能体新出示的授权令牌再次发出质询。PS 应当沿用已记录的批准，无须再次征求用户同意（见 <span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span> 的“资源令牌结构”一节）。采用 <code>202</code> 交付方式时，智能体须重新请求先前保留的调用，也就是再发一次调用，无须继续轮询原先的待处理 URL。<a href="#section-10.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="large-and-sensitive-payloads">
 <section id="section-10.3">
         <h3 id="name-large-and-sensitive-payload">
-<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-large-and-sensitive-payload" class="section-name selfRef">大型且敏感的有效负载</a>
+<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-large-and-sensitive-payload" class="section-name selfRef">大规模与敏感载荷</a>
         </h3>
-<p id="section-10.3-1">将参数表示为摘要可以使大型或敏感的有效负载远离每个令牌并远离 PS：只有 <code>s256</code> 和一个简短的 <code>excerpt</code> 出现在提案中。完整字节在调用时直接从智能体传输到资源，资源将根据摘要验证它们。这也是一种隐私控制——资源选择 PS（以及通过它，面向用户的表面）看到的内容与智能体和资源之间保留的内容。<a href="#section-10.3-1" class="pilcrow">¶</a></p>
-<p id="section-10.3-2">AS 或 PS 是否另外进行机器评估<code>parameters</code>（例如，自动拒绝超过阈值的付款）或将提案视为仅显示以供人类同意是部署策略。参数以任何一种方式出现在提案中，因此机器策略可以在不改变格式的情况下分层。<a href="#section-10.3-2" class="pilcrow">¶</a></p>
+<p id="section-10.3-1">把参数表示为摘要，可以让大规模或敏感载荷不进入任何令牌，也不进入 PS：提案中只出现 <code>s256</code> 和一小段 <code>excerpt</code>。完整字节在调用时直接从智能体传输到资源，资源在此处根据摘要进行验证。这也是一种隐私控制——资源决定 PS（以及通过它，面向用户的界面）看见什么，而什么仍留在智能体与资源之间。<a href="#section-10.3-1" class="pilcrow">¶</a></p>
+<p id="section-10.3-2">AS 或 PS 是否另外 <em>机器评估</em> <code>parameters</code>（例如，对超过阈值的付款自动拒绝），还是把提案仅当作供人类同意的展示内容，属于部署策略。无论哪种方式，参数都存在于提案中，因此可以在不更改格式的情况下叠加机器策略。<a href="#section-10.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="release-gating">
 <section id="section-10.4">
         <h3 id="name-approving-release-rather-th">
-<a href="#section-10.4" class="section-number selfRef">10.4. </a><a href="#name-approving-release-rather-th" class="section-name selfRef">批准发布而不是执行</a>
+<a href="#section-10.4" class="section-number selfRef">10.4. </a><a href="#name-approving-release-rather-th" class="section-name selfRef">批准释放而非执行</a>
         </h3>
-<p id="section-10.4-1">对于没有副作用的操作，资源运行它时不会发生任何不可逆转的情况。需要授权的不是执行，而是将结果发布给智能体。当调用运行时，在<code>202</code>延迟交付下持有调用的资源已经在选择；在执行之后而不是之前持有它在线路上是不可见的，并且智能体的流程没有改变。 <code>access_mode</code>仍保留<code>per-call</code>。这是资源放入提案中的不同内容，而不是不同的模式。<a href="#section-10.4-1" class="pilcrow">¶</a></p>
-<p id="section-10.4-2">首先执行会产生两件事。<a href="#section-10.4-2" class="pilcrow">¶</a></p>
-<p id="section-10.4-3">该提案可以描述实际结果，而不是从参数推断结果。资源已经知道智能体不能做什么——无论表保存十条记录还是一千万条——并且执行将其从目标概括为该调用返回的结果。返回的行数、存在哪些类别的字段以及结果是否包含资源认为敏感的材料都无法从查询文本中得出。该人被告知实际要披露的内容。<a href="#section-10.4-3" class="pilcrow">¶</a></p>
-<p id="section-10.4-4">没有漂移。结果在执行时是固定的，因此批准覆盖已经存在的字节。在<code>401</code>下，流程<a href="#per-call-flow" class="auto internal xref">Section 10.2</a>的步骤3中的比较没有什么可比较的，并且不会出现该步骤存在要解决的参数替换问题。<a href="#section-10.4-4" class="pilcrow">¶</a></p>
-<p id="section-10.4-5">当资源在寻求批准之前执行了操作时，<code>display</code>必须（MUST）表明该操作已运行，正在批准的是其结果的发布。批准执行和批准披露计算结果是不同的决定，批准者相信自己正在控制执行，因此被误导了他们的批准控制的内容。<a href="#section-10.4-5" class="pilcrow">¶</a></p>
-<p id="section-10.4-6">资源不得（MUST NOT）在批准之前执行，其中执行本身就是审核、计量或计费事件。如果运行操作是访问记录制度记录的内容、速率限制或计量计数的内容、或者触发对另一方的呼叫的内容，则执行有其自身的后果，并且批准必须（MUST）先于其执行。测试是当调用运行时结果之外的任何内容是否发生变化。<a href="#section-10.4-6" class="pilcrow">¶</a></p>
-<p id="section-10.4-7">资源决定将哪些结果放入提案中以及发布哪些结果。它可能有自己的保留或编辑理由——结果包含个人数据，或者资源确定此人或此智能体不应该接收的材料——每次调用提案就是它所说的，通过它放入<code>result</code>和<code>display</code>的内容以及随后发布的内容。 PS 和 AS 只能看到资源选择放入提案中的内容。 这是参数摘要中已经规定的隐私控制<a href="#large-and-sensitive-payloads" class="auto internal xref">Section 10.3</a>，应用于输出端，这就是为什么发布决策属于资源而不是由发布者从参数中导出的原因。<a href="#section-10.4-7" class="pilcrow">¶</a></p>
+<p id="section-10.4-1">对于没有副作用的操作，资源运行它时并没有发生任何不可逆的事情。需要授权的不是执行，而是将结果释放给智能体。资源在 <code>202</code> 延迟交付下持有所执行的调用时，本来就已经在决定何时运行该调用；在执行之后再持有，而不是在执行之前持有，在报文线上是不可见的，而且智能体的流程不变。<code>access_mode</code> 仍然是 <code>per-call</code>。这对资源来说是要放入提案中的另一种内容，而不是另一种模式。<a href="#section-10.4-1" class="pilcrow">¶</a></p>
+<p id="section-10.4-2">先执行会带来两点后果。<a href="#section-10.4-2" class="pilcrow">¶</a></p>
+<p id="section-10.4-3">提案可以描述实际结果，而不是根据参数推断后果。资源已经知道智能体不知道的事情——表中是十条记录还是一千万条——而执行会把这一点从目标是什么扩展为这次调用返回什么。返回了多少行、包含哪些类别的字段，以及结果是否包含资源认为敏感的材料，无法从查询文本推导出来。个人会被告知实际将披露什么。<a href="#section-10.4-3" class="pilcrow">¶</a></p>
+<p id="section-10.4-4">不存在漂移。结果在执行时刻就已固定，因此批准涵盖的是已经存在的字节。在 <code>401</code> 下，第 3 步中的比较 <a href="#per-call-flow" class="auto internal xref">第 10.2 节</a> 没有任何可比对象，而该步骤旨在处理的参数替换问题也不会出现。<a href="#section-10.4-4" class="pilcrow">¶</a></p>
+<p id="section-10.4-5">当资源在寻求批准之前已经执行了该操作时，<code>display</code> 必须说明该操作已经运行，以及当前被批准的是将其结果释放出去。批准执行与批准披露一个已计算出的结果是不同的决定；如果某个人以为自己是在对执行设门，实际上却批准了其他内容，那么他就被误导了，因为他的批准所控制的并不是他以为的那个对象。<a href="#section-10.4-5" class="pilcrow">¶</a></p>
+<p id="section-10.4-6">如果执行本身就是被审计、计量或计费的事件，资源不得在批准之前执行。凡是运行该操作会被访问日志机制记录、会被速率限制或计量器计数、或会触发向另一方调用的场景，执行本身就有后果，因此批准必须先于执行。判断标准是：调用运行时，结果之外是否还有任何东西发生变化。<a href="#section-10.4-6" class="pilcrow">¶</a></p>
+<p id="section-10.4-7">资源决定把结果中的哪些内容放进提案，以及哪些内容释放出去。它可能有自己的理由来保留或删改内容——结果包含个人数据，或者包含资源已判定这名个人或这个智能体不应接收的材料——而单次调用提案就是它说明这一点的地方：通过它放入 <code>result</code> 和 <code>display</code> 的内容，以及随后实际释放的内容来体现。个人服务器（PS）和访问服务器（AS）只能看到资源选择放入提案中的内容。这正是第 10.3 节中已说明、应用在输出侧的参数摘要 <a href="#large-and-sensitive-payloads" class="auto internal xref">第 10.3 节</a> 的隐私控制，也因此释放决定应由资源负责，而不是签发方能够从参数推导出来。<a href="#section-10.4-7" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-10.4-8">
 <pre>{
   "vocabulary": "urn:aauth:vocabulary:openapi",
@@ -1157,8 +1211,8 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 
 </pre><a href="#section-10.4-8" class="pilcrow">¶</a>
 </div>
-<p id="section-10.4-9"><code>result</code>所说的内容也比发布决定更有效。批准发布的人知道智能体将要持有什么，PS 也是如此：授予携带国家标识符的结果的智能体是现在持有它们的智能体，PS 根据该知识评估其下一个令牌请求。 PS可以（MAY）批准释放到任务中，并拒绝智能体随后将相同数据发送到另一个资源的请求。 PS 是唯一能够做出判断的一方——它看到智能体跨资源发出的每个请求，而每个资源只能看到自己的请求——而<code>result</code>就是给它一些判断的东西。本文档没有为资源声明的成员定义词汇表，也不需要 PS 对其进行操作。该决定是治理，是针对使命（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）做出的，而不是在资源上执行。<a href="#section-10.4-9" class="pilcrow">¶</a></p>
-<p id="section-10.4-10">执行按计量或计费的调用不属于发布门控的候选者：上述规则需要先获得批准。如果资源计量执行以外的其他内容并且人员拒绝释放，则该调用是否减少预算是该资源的计量策略，就像失败的调用一样（AAuth Budgets <span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>，失败的调用）；无论它测量什么，它的记录和计数器必须（MUST）都会反映出来。<a href="#section-10.4-10" class="pilcrow">¶</a></p>
+<p id="section-10.4-9"><code>result</code> 所述内容也会延续到释放决定之后。批准释放的人会得知智能体即将持有什么，个人服务器（PS）也是如此：一旦智能体获准接收带有国家标识符的结果，它现在就持有这些标识符，而 PS 会在这一认知下评估其下一次令牌请求。PS 可以批准将结果释放到某个任务中，并拒绝智能体随后把同样数据发送给另一个资源的请求。PS 是唯一处在可以作出该判断的位置——它能看到智能体跨资源提出的每一项请求，而每个资源只能看到自己的请求——而 <code>result</code> 正是给了它可供判断的内容。本文档没有为资源在成员上声明的内容定义任何词汇，也不要求 PS 对这些内容采取行动。这个决定属于治理，是针对任务（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）作出的，而不是在资源处执行的强制措施。<a href="#section-10.4-9" class="pilcrow">¶</a></p>
+<p id="section-10.4-10">如果一次调用的执行是按量计费或计费的，那么它就不是释放门控的候选对象：上面的规则要求批准必须先于该执行。对于资源按除执行之外的其他事项计量的情况，以及个人拒绝释放的情况，这次调用是否会扣减预算，取决于资源的计量策略；对于失败的调用（AAuth Budgets <span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>，“Failed Calls”）也是如此。无论它计量什么，其记录和计数器都必须如实反映。<a href="#section-10.4-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1167,20 +1221,22 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="security-considerations">
 <section id="section-11">
       <h2 id="name-security-considerations">
-<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-security-considerations" class="section-name selfRef">安全考虑</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-security-considerations" class="section-name selfRef">安全注意事项</a>
       </h2>
 <div id="r3-document-access-restriction">
 <section id="section-11.1">
         <h3 id="name-r3-document-access-restrict">
 <a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-r3-document-access-restrict" class="section-name selfRef">R3 文档访问限制</a>
         </h3>
-<p id="section-11.1-1">获取<code>r3_uri</code>必须（MUST）的一方以自己的权利作为服务器，使用HTTP 消息签名对请求进行签名，在<code>jwks_uri</code>方案下，将<code>id</code>设置为其<code>issuer</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，密钥材料）。资源必须（MUST）验证签名，并必须（MUST）拒绝任何由<code>id</code>标识的签名者不是有权获得该文档的一方的请求。两方是：<a href="#section-11.1-1" class="pilcrow">¶</a></p>
+<p id="section-11.1-1">获取 <code>r3_uri</code> 的一方必须以其自身作为服务器，使用 HTTP 消息签名对请求进行签名，并在 <code>jwks_uri</code> 方案下，将 <code>id</code> 设为其 <code>issuer</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，密钥材料）。资源必须验证该签名，并且必须拒绝任何其签名方（由 <code>id</code> 标识）不是该文档授权持有方的请求。授权持有方有两类：<a href="#section-11.1-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-11.1-2.1">携带<code>r3_uri</code>的资源令牌的<code>aud</code>中命名的AS；及<a href="#section-11.1-2.1" class="pilcrow">¶</a></li>
-          <li class="compact" id="section-11.1-2.2">该资源令牌的<code>ps</code>声明中指定的PS：在发布资源之前验证资源的用户身份令牌的签发方，或者在逐步或每次调用挑战它验证的授权令牌的<code>ps</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌结构）。<a href="#section-11.1-2.2" class="pilcrow">¶</a></li>
+<li class="compact" id="section-11.1-2.1">资源令牌中 <code>aud</code> 所命名、并携带该 <code>r3_uri</code> 的访问服务器（AS）；以及<a href="#section-11.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-11.1-2.2">该资源令牌的 <code>ps</code> 声明中所命名的个人服务器（PS）：即资源在签发它之前所验证的用户身份令牌的签发方，或者在提升授权或单次调用质询中，经其验证的授权令牌的 <code>ps</code>（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>，资源令牌结构）。<a href="#section-11.1-2.2" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-11.1-3">在三方访问中，这些是同一方 — <code>aud</code>是 PS。在四方访问中都取，并且出于不同的原因：AS读取<code>operations</code>以评估策略，PS读取<code>display</code>以呈现同意<a href="#r3-processing" class="auto internal xref">Section 8</a>。任何其他签名者必须（MUST）将被拒绝。<a href="#section-11.1-3" class="pilcrow">¶</a></p>
-<p id="section-11.1-4">智能体不透明性（智能体携带其无法读取的文档的哈希值）完全取决于此限制。不需要签名或接受其他密钥签名的资源，让智能体遵循其资源令牌中的<code>r3_uri</code>并读取文档。实现应当（SHOULD）在部署测试期间验证限制。<a href="#section-11.1-4" class="pilcrow">¶</a></p>
+<p id="section-11.1-3">在三方访问中，这两者是同一方——<code>aud</code> 就是 PS。在四方访问中，两者都会获取，而且原因不同：AS 读取 <code>operations</code> 以评估策略，PS 读取 <code>display</code> 以呈现同意 <a href="#r3-processing" class="auto internal xref">第 8 节</a>。任何其他签名方都必须被拒绝。<a href="#section-11.1-3" class="pilcrow">¶</a></p>
+<p id="section-11.1-4">智能体透明性——即智能体携带它无法读取的文档哈希——完全取决于这一限制。如果资源不要求该签名，或者接受来自其他密钥的签名，智能体就可以沿着其资源令牌中的 <code>r3_uri</code> 去读取该文档。实现应当在部署测试期间验证这一限制。<a href="#section-11.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="hash-verification">
@@ -1188,15 +1244,15 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-hash-verification">
 <a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-hash-verification" class="section-name selfRef">哈希验证</a>
         </h3>
-<p id="section-11.2-1">获取 R3 文档必须（MUST）的一方在使用之前对其进行验证<code>r3_s256</code>。验证失败会导致资源提供与资源令牌中散列的内容不同的内容。<a href="#section-11.2-1" class="pilcrow">¶</a></p>
+<p id="section-11.2-1">获取 R3 文档的一方在使用它之前，必须针对该文档验证 <code>r3_s256</code>。未能验证会使资源能够提供与资源令牌中被哈希的内容不同的内容。<a href="#section-11.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="audit-log-integrity">
 <section id="section-11.3">
         <h3 id="name-audit-log-integrity">
-<a href="#section-11.3" class="section-number selfRef">11.3. </a><a href="#name-audit-log-integrity" class="section-name selfRef">审核日志完整性</a>
+<a href="#section-11.3" class="section-number selfRef">11.3. </a><a href="#name-audit-log-integrity" class="section-name selfRef">审计日志完整性</a>
         </h3>
-<p id="section-11.3-1">签发方必须（MUST）通过令牌发行原子地写入审核日志条目。在没有相应审核日志条目的情况下颁发的授权令牌会在可观察性记录中创建不可检测的间隙。实现方式应当（SHOULD）使用事务写入或等效机制。<a href="#section-11.3-1" class="pilcrow">¶</a></p>
+<p id="section-11.3-1">签发方必须在签发令牌的同时原子地写入审计日志条目。如果签发了授权令牌，却没有对应的审计日志条目，就会在可观测性记录中留下一个无法检测的缺口。实现应当使用事务写入或等效机制。<a href="#section-11.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="operation-validation">
@@ -1204,7 +1260,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-operation-validation">
 <a href="#section-11.4" class="section-number selfRef">11.4. </a><a href="#name-operation-validation" class="section-name selfRef">操作验证</a>
         </h3>
-<p id="section-11.4-1">对于所有词汇表，资源必须（MUST）在发出资源令牌之前，会根据其权威定义（MCP 工具列表、OpenAPI 规范、<code>.proto</code>文件、GraphQL 模式、AsyncAPI 规范、WSDL 文档或 OData <code>$metadata</code>）验证声明的操作。<a href="#section-11.4-1" class="pilcrow">¶</a></p>
+<p id="section-11.4-1">对于所有词汇表，资源在签发资源令牌之前，必须根据其权威定义验证所声明的操作（MCP 工具列表、OpenAPI 规范、<code>.proto</code> 文件、GraphQL schema、AsyncAPI 规范、WSDL 文档，或 OData <code>$metadata</code>）。<a href="#section-11.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="annotations-not-authorization">
@@ -1212,16 +1268,16 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         <h3 id="name-operation-access-annotations">
 <a href="#section-11.5" class="section-number selfRef">11.5. </a><a href="#name-operation-access-annotations" class="section-name selfRef">操作访问注解并非授权</a>
         </h3>
-<p id="section-11.5-1">操作访问注释<a href="#operation-access-annotations" class="auto internal xref">Section 5</a>任何智能体都可以收到的文件中发表,不得（MUST NOT）处理注释的存在作为有关呼叫者的任何证据,必须（MUST）一个经理阅读了注释的经理只知道资源预计要要求什么。<a href="#section-11.5-1" class="pilcrow">¶</a></p>
-<p id="section-11.5-2">反之亦成立。注释揭示了资源的哪些操作是门控的，哪些是计量的。这就是机制存在的要发布的信息，而不愿意公开其每个操作的授权状态的资源则会省略运行时的注释和挑战。<a href="#section-11.5-2" class="pilcrow">¶</a></p>
+<p id="section-11.5-1">操作访问注解 <a href="#operation-access-annotations" class="auto internal xref">第 5 节</a> 发布在任何智能体都可以获取的文档中，它是对预期的说明，而不是授权。资源不得把某个注解的存在视为关于调用方任何情况的证据，并且必须依据实际出示的凭据及其携带的声明，对每个请求实施访问控制。读过注解的智能体只知道资源预期会要求什么。<a href="#section-11.5-1" class="pilcrow">¶</a></p>
+<p id="section-11.5-2">反过来也成立。注解揭示了资源的哪些操作有门控，哪些操作按量计费。这正是该机制被设计用来公布的信息；如果某个资源不愿按操作披露其授权状态，它就应省略这些注解，并改为在运行时发出质询。<a href="#section-11.5-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="grant-enforcement">
 <section id="section-11.6">
         <h3 id="name-grant-enforcement">
-<a href="#section-11.6" class="section-number selfRef">11.6. </a><a href="#name-grant-enforcement" class="section-name selfRef">拨款执行</a>
+<a href="#section-11.6" class="section-number selfRef">11.6. </a><a href="#name-grant-enforcement" class="section-name selfRef">授权强制执行</a>
         </h3>
-<p id="section-11.6-1">资源必须（MUST）强制执行授权令牌中的<code>r3_granted</code>和<code>r3_per_call</code>声明。 <code>r3_granted</code>中的操作定义了完全授权的访问。 <code>r3_per_call</code>必须（MUST）中的操作在被送达之前触发<code>AAuth-Requirement</code>。资源必须（MUST）拒绝与任一声明中的操作不匹配的API调用。<a href="#section-11.6-1" class="pilcrow">¶</a></p>
+<p id="section-11.6-1">资源必须强制执行授权令牌中的 <code>r3_granted</code> 和 <code>r3_per_call</code> 声明。<code>r3_granted</code> 中的操作构成完全授权的访问。<code>r3_per_call</code> 中的操作在提供服务之前必须触发 <code>AAuth-Requirement</code>。资源必须拒绝那些与这两类声明中的任何操作都不匹配的 API 调用。<a href="#section-11.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1230,21 +1286,21 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="iana-considerations">
 <section id="section-12">
       <h2 id="name-iana-considerations">
-<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 事项</a>
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA 考量</a>
       </h2>
 <div id="jwt-claims-registration">
 <section id="section-12.1">
         <h3 id="name-jwt-claims-registration">
-<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-jwt-claims-registration" class="section-name selfRef">智威汤逊声明登记</a>
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-jwt-claims-registration" class="section-name selfRef">JWT 声明注册</a>
         </h3>
-<p id="section-12.1-1">本文档要求在 IANA JSON Web 令牌声明注册表中注册以下 JWT 声明：<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.1-1">本文请求在 IANA JSON Web Token Claims registry 中注册下列 JWT 声明：<a href="#section-12.1-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-3">
           <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">声明名称</th>
-              <th class="text-left" rowspan="1" colspan="1">声明说明</th>
-              <th class="text-left" rowspan="1" colspan="1">变更控制器</th>
+              <th class="text-left" rowspan="1" colspan="1">声明描述</th>
+              <th class="text-left" rowspan="1" colspan="1">变更控制方</th>
               <th class="text-left" rowspan="1" colspan="1">参考</th>
             </tr>
           </thead>
@@ -1255,31 +1311,31 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 </td>
               <td class="text-left" rowspan="1" colspan="1">R3 文档 URI</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>r3_s256</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">R3 文档 SHA-256 哈希值</td>
+              <td class="text-left" rowspan="1" colspan="1">R3 文档 SHA-256 哈希</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>r3_granted</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">词汇格式的完全授权操作</td>
+              <td class="text-left" rowspan="1" colspan="1">以词汇表格式表示的完全授权操作</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>r3_per_call</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">原则上授权的操作，需要每次调用的批准</td>
+              <td class="text-left" rowspan="1" colspan="1">原则上已授权、但每次调用都需要审批的操作</td>
               <td class="text-left" rowspan="1" colspan="1">IETF</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
           </tbody>
         </table></div>
@@ -1288,14 +1344,14 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="aauth-access-mode-value-registration">
 <section id="section-12.2">
         <h3 id="name-aauth-access-mode-value-reg">
-<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-aauth-access-mode-value-reg" class="section-name selfRef">AAuth访问模式值注册</a>
+<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-aauth-access-mode-value-reg" class="section-name selfRef">AAuth 访问模式值注册</a>
         </h3>
-<p id="section-12.2-1">本文档要求在AAuth协议（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）建立的AAuth访问模式值注册表中注册以下值：<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<p id="section-12.2-1">本文请求在 AAuth Protocol（<span>[<a href="#I-D.hardt-oauth-aauth-protocol" class="cite xref">I-D.hardt-oauth-aauth-protocol</a>]</span>）建立的 AAuth Access Mode Value Registry 中注册下列值：<a href="#section-12.2-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-4">
           <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
 <thead>
             <tr>
-              <th class="text-left" rowspan="1" colspan="1">价值</th>
+              <th class="text-left" rowspan="1" colspan="1">值</th>
               <th class="text-left" rowspan="1" colspan="1">描述</th>
               <th class="text-left" rowspan="1" colspan="1">参考</th>
             </tr>
@@ -1305,8 +1361,8 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
               <td class="text-left" rowspan="1" colspan="1">
                 <code>per-call</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">资源根据该调用的参数单独授权每个调用</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">资源针对该次调用的参数，逐次单独授权每次调用</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
           </tbody>
         </table></div>
@@ -1315,16 +1371,16 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="r3-vocabulary-registry">
 <section id="section-12.3">
         <h3 id="name-r3-vocabulary-registry">
-<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-r3-vocabulary-registry" class="section-name selfRef">R3 词汇注册表</a>
+<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-r3-vocabulary-registry" class="section-name selfRef">R3 词汇表注册</a>
         </h3>
-<p id="section-12.3-1">该规范建立了 AAuth R3 词汇注册表。初始内容为：<a href="#section-12.3-1" class="pilcrow">¶</a></p>
+<p id="section-12.3-1">本规范建立 AAuth R3 词汇注册表。其初始内容如下：<a href="#section-12.3-1" class="pilcrow">¶</a></p>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-5">
           <caption><a href="#table-5" class="selfRef">Table 5</a></caption>
 <thead>
             <tr>
-              <th class="text-left" rowspan="1" colspan="1">词汇URI</th>
+              <th class="text-left" rowspan="1" colspan="1">词汇 URI</th>
               <th class="text-left" rowspan="1" colspan="1">接口类型</th>
-              <th class="text-left" rowspan="1" colspan="1">参考</th>
+              <th class="text-left" rowspan="1" colspan="1">参考文献</th>
             </tr>
           </thead>
           <tbody>
@@ -1332,65 +1388,68 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:mcp</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">MCP服务器</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">MCP server</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:openapi</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">HTTP/休息</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">HTTP/REST</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:grpc</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">远程过程调用</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">gRPC</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:graphql</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">GraphQL</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:asyncapi</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">Event-driven</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">事件驱动</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:wsdl</code>
 </td>
               <td class="text-left" rowspan="1" colspan="1">SOAP/WSDL</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">
                 <code>urn:aauth:vocabulary:odata</code>
 </td>
-              <td class="text-left" rowspan="1" colspan="1">开放数据</td>
-              <td class="text-left" rowspan="1" colspan="1">本文件</td>
+              <td class="text-left" rowspan="1" colspan="1">OData</td>
+              <td class="text-left" rowspan="1" colspan="1">本文档</td>
             </tr>
           </tbody>
         </table></div>
-<p id="section-12.3-3">新值可以按照规范要求政策（<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>，第 4.6 节）注册。<a href="#section-12.3-3" class="pilcrow">¶</a></p>
+<p id="section-12.3-3">新的值可以按照 Specification Required 政策（<span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>，第 4.6 节）注册。<a href="#section-12.3-3" class="pilcrow">¶</a></p>
 <div id="designated-expert-instructions">
 <section id="section-12.3.1">
           <h4 id="name-designated-expert-instructi">
-<a href="#section-12.3.1" class="section-number selfRef">12.3.1. </a><a href="#name-designated-expert-instructi" class="section-name selfRef">指定专家指导</a>
+<a href="#section-12.3.1" class="section-number selfRef">12.3.1. </a><a href="#name-designated-expert-instructi" class="section-name selfRef">指定专家说明</a>
           </h4>
-<p id="section-12.3.1-1">AAuth R3 词汇注册表的注册请求由 IESG 任命的指定专家进行评估。注册请求应发送至 IANA，IANA 会将其转发给指定专家。预计专家将在两周内做出答复。拒绝应包括解释，如果适用，还应包括如何修改请求才能成功的建议。<a href="#section-12.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-12.3.1-2">注册请求必须包括建议的词汇 URI、它描述的接口类型以及对定义它的规范的引用。指定专家应核实：<a href="#section-12.3.1-2" class="pilcrow">¶</a></p>
+<p id="section-12.3.1-1">AAuth R3 词汇注册表的注册请求由 IESG 指派的一名指定专家评估。注册请求应发送给 IANA，由 IANA 转交给该指定专家。预计该专家会在两周内作出答复。拒绝时应给出解释，并在适用时提出如何修改请求以使其成功的建议。<a href="#section-12.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.3.1-2">注册请求必须包含所提议的词汇 URI、其所描述的接口类型，以及定义该接口的规范引用。指定专家应核实以下内容：<a href="#section-12.3.1-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-12.3.1-3.1">词汇 URI 遵循 <code>urn:aauth:vocabulary:&lt;name&gt;</code> 模式，其中 <code>&lt;name&gt;</code> 是仅使用小写字母、数字和连字符的小写标记，并且与现有条目不会混淆。 <a href="#section-12.3.1-3.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-12.3.1-3.2">所引用的规范是稳定且免费可用的，并足够详细地定义了如何从接口描述中导出操作标识符，以便独立的实现为同一接口生成相同的标识符。<a href="#section-12.3.1-3.2" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-12.3.1-3.3">该词汇表涵盖了现有条目尚未提供的接口类型，或者为现有接口类型的替代词汇提供了明确的理由。<a href="#section-12.3.1-3.3" class="pilcrow">¶</a></li>
+<li class="compact" id="section-12.3.1-3.1">词汇 URI 符合 <code>urn:aauth:vocabulary:&lt;name&gt;</code> 模式，其中 <code>&lt;name&gt;</code> 是一个小写标记，仅使用小写字母、数字和连字符，并且与现有条目不构成混淆性相似。<a href="#section-12.3.1-3.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-12.3.1-3.2">所引用的规范是稳定且可自由获取的，并且足够详细地定义了如何从接口描述导出操作标识符，以便独立实现针对同一接口生成相同的标识符。<a href="#section-12.3.1-3.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-12.3.1-3.3">该词汇覆盖了一个现有条目尚未提供的接口类型，或者为某个现有接口类型使用替代词汇给出了清晰的理由。<a href="#section-12.3.1-3.3" class="pilcrow">¶</a>
+</li>
           </ul>
 </section>
 </div>
@@ -1402,55 +1461,85 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="implementation-status">
 <section id="section-13">
       <h2 id="name-implementation-status">
-<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-implementation-status" class="section-name selfRef">实现现状</a>
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-implementation-status" class="section-name selfRef">实现状态</a>
       </h2>
-<p id="section-13-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-13-1" class="pilcrow">¶</a></p>
-<p id="section-13-2">本节记录了在发布本互联网草案时本规范定义的协议的已知实现的状态，并且基于<span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span>中描述的提案。本节中对实现的描述旨在协助 IETF 制定 RFC 草案的决策过程。<a href="#section-13-2" class="pilcrow">¶</a></p>
-<p id="section-13-3">目前还没有已知的实现。<a href="#section-13-3" class="pilcrow">¶</a></p>
+<p id="section-13-1"><em>注：本节将在作为 RFC 发布之前移除。</em><a href="#section-13-1" class="pilcrow">¶</a></p>
+<p id="section-13-2">本节记录本文档发布时，已知对本规范所定义协议的实现状态，并基于 <span>[<a href="#RFC7942" class="cite xref">RFC7942</a>]</span> 所述提案。本节对实现情况的描述旨在帮助 IETF 在将草案推进为 RFC 的决策过程中作出判断。<a href="#section-13-2" class="pilcrow">¶</a></p>
+<p id="section-13-3">目前没有已知实现。<a href="#section-13-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 
 <div id="document-history">
 <section id="section-14">
       <h2 id="name-document-history">
-<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-document-history" class="section-name selfRef">文档修订历史</a>
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-document-history" class="section-name selfRef">文档历史</a>
       </h2>
-<p id="section-14-1">注意：在作为 RFC 发布之前，应删除此部分。<a href="#section-14-1" class="pilcrow">¶</a></p>
-<p id="section-14-2">下面的所有内容都是对编辑器副本的更改，是在针对正在进行的实现探索设计时进行的。在确定整个作品成为首次提交之前，较早的条目被记录在<code>-01</code>和<code>-02</code>下；它们是这里的一个列表，即<code>draft-hardt-aauth-r3-00</code>。想要了解任何条目背后的详细信息的读者可以在存储库的历史记录和拉取请求中找到它。<a href="#section-14-2" class="pilcrow">¶</a></p>
+<p id="section-14-1"><em>注：本节将在作为 RFC 发布之前移除。</em><a href="#section-14-1" class="pilcrow">¶</a></p>
+<p id="section-14-2">下文全部内容都是对编辑副本的修改，这些修改是在围绕正在进行的实现探索设计时做出的。较早的条目原先记录在 <code>-01</code> 和 <code>-02</code> 下，之后才确定这项工作的整体将成为第一次提交；因此它们在这里合并为一个列表，即 <code>draft-hardt-aauth-r3-00</code>。想了解任何条目背后细节的读者，可以在仓库历史和拉取请求中找到。<a href="#section-14-2" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="section-14-3.1">
           <p id="section-14-3.1.1">draft-hardt-aauth-r3-00<a href="#section-14-3.1.1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-14-3.1.2.1">与已发布的 AAuth 协议 -11 保持一致。获取 R3 文档的一方在<code>jwks_uri</code>方案下作为服务器进行签名，并且标题 PS 是资源令牌的<code>ps</code>，在每次调用质询中，它来自请求携带的授权令牌，而不是用户身份令牌。 PS 将<code>display</code>渲染为根据同意陈述的资源断言内容。签发方处理验证资源令牌及其<code>presented_token</code>每个资源令牌验证，并且不再提供除通过PS到AS令牌请求之外到达的AS，因为PS是唯一的调用者。 每次调用的授权令牌的过期时间不晚于调用中显示的授权令牌，并且在<code>202</code>下，其保留结果是待处理的 URL 对<code>410 Gone</code>的例外。访问模式阶梯依赖于在发出资源令牌之前验证用户身份令牌或授权令牌的资源。运行时要求可能会到达<code>202</code>以及<code>401</code>。 JWT 声明注册指定了变更控制者。<a href="#section-14-3.1.2.1" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.2">仅当资源不决定智能体标识符时，用户身份令牌或授权令牌才满足<code>agent-token</code>操作。在这种情况下，资源会应答<code>requirement=agent-token</code>，并且智能体会针对该呼叫提供其智能体令牌。<a href="#section-14-3.1.2.2" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.3">每次呼叫的批准比所提供的授权令牌持续时间更长：PS 回答<code>expired_presented_token</code>，智能体自上而下刷新并重新提交呼叫，PS应当（SHOULD）应用其已记录的批准。在<code>202</code>交付下，重新请求所举行的调用。<a href="#section-14-3.1.2.3" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.4"><code>r3_operations</code>可以（MAY）在授权端点处代替<code>scope</code>发送。<a href="#section-14-3.1.2.4" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.5">R3处理、签发方处理（原AS处理）、Auth Token Extensions和Per-Call Proposals命名了Auth Token的签发方：三方访问中的PS，四方访问中的AS。<a href="#section-14-3.1.2.5" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.6"><code>session-token</code>由于明确的原因而没有加入注释：R3 授予授权令牌中的旅行，而会话令牌是资源自己的凭证并且不携带任何凭证。<a href="#section-14-3.1.2.6" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.7">新增Auth Token Delivery：四方访问时PS验证AS的auth token是否携带资源Token的<code>r3_uri</code>、<code>r3_s256</code>，且<code>r3_granted</code>、<code>r3_per_call</code>是否属于R3文档的<code>operations</code>。失败是<code>as_unreachable</code>。<a href="#section-14-3.1.2.7" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.8">针对 AAuth 协议 -11 的一致性通过。资源令牌扩展和授权令牌扩展中的基本声明叙述被指向协议的指针所取代，因为它们已经漂移了两次；他们还将签发方称为“验证服务器”，这不是一个术语。访问模式阶梯不再依赖于每个携带智能体令牌的请求，-11 删除了这一点。授权端点示例提供了一个用户身份令牌。一次性规则指向保留结果的协议延迟交付规则，而不是重述它。<a href="#section-14-3.1.2.8" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.9">资源令牌叙述：<code>presented_jti</code>是请求携带的令牌的<code>jti</code>，用户身份令牌，或者在每次调用质询时，授权令牌，并且<code>ps</code>和<code>sub</code>是从该令牌复制的。遵循 AAuth 协议 -11，第 152 期问题。<a href="#section-14-3.1.2.9" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.10">重写了 Why Not RAR 以及与 RAR 的比较表。争论以方向性为主导——RAR 客户端声明，R3 资源声明——这不再是实时的对立：OAuth 事务授权挑战 (<span>[<a href="#I-D.rosomakho-oauth-txn-challenge" class="cite xref">I-D.rosomakho-oauth-txn-challenge</a>]</span>) 在挑战中具有受保护的资源标志<code>authorization_details</code>，AS 从中导出授予的授权详细信息。现在的比较是针对资源声明的 RAR，并基于内容寻址、智能体不透明性和引用传输。补充立场保留并重申。<a href="#section-14-3.1.2.10" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.11">添加批准发布而不是执行：对于无副作用的操作，资源可以（MAY）运行调用并寻求批准以发布结果而不是执行。没有电汇变更 — <code>access_mode</code> 保留<code>per-call</code> 并且延迟交付的<code>202</code> 已经保留了调用。然后，该提案描述了实际结果，而不是从参数推断结果，并且没有任何东西可供比较步骤<code>401</code>进行比较。<a href="#section-14-3.1.2.11" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.12">在提案文件中添加了可选（OPTIONAL）<code>result</code>成员。它的存在表明该资源已运行该操作并正在寻求批准以发布结果；它的资源定义成员描述了结果所包含的内容，这是 PS 判断智能体的下一个请求的依据。结果本身不被携带，也没有它的摘要：该资源将仅对其保存的字节进行哈希处理，提案的读者无法对其进行检查。<a href="#section-14-3.1.2.12" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.13"><code>display</code>必须（MUST）指出操作已在资源在寻求批准之前执行的情况下运行，并且资源不得（MUST NOT）在批准之前执行，其中执行本身就是审核、计量或计费事件。还指出，资源决定它在提案中放入什么结果以及发布什么——与参数摘要相同的隐私控制，应用于输出端。<a href="#section-14-3.1.2.13" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.14">已执行但未发布的调用的预算会计：计量或计费执行不是发布门控的候选者，因为批准必须（MUST）先于它；否则，拒绝发布是否会减少预算是资源的计量策略，就像 AAuth 预算中的失败调用一样（<span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>）。<a href="#section-14-3.1.2.14" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.15">将资源令牌扩展和授权令牌扩展中的基本声明叙述提升至 AAuth 协议 -11。两个令牌中的<code>agent</code>声明都消失了：资源令牌现在带有<code>ps</code>、<code>sub</code>和<code>presented_jti</code>，认证令牌带有<code>ps</code>和必需（REQUIRED）定向<code>sub</code>，带有<code>mission_s256</code>可选（OPTIONAL）。这些示例已更新以匹配，包括授权令牌的<code>sub</code>，它显示了一个电子邮件地址，其中值是不透明的定向标识符。<a href="#section-14-3.1.2.15" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.16">AS 处理要求 AS 针对不再携带的资源令牌记录“智能体标识符”。该步骤现在命名 AS 实际持有的标识符 — 来自资源令牌的<code>ps</code>、<code>sub</code>和<code>agent_jkt</code>，并说明智能体标识符确实来自哪里：PS 的<code>agent_token</code>的<code>sub</code>是在 PS 到 AS 令牌请求上发送的必需（REQUIRED），或者是存在的<code>subagent_token</code>。任何其他方式到达的 AS 都没有智能体令牌，并推断智能体身份不得（MUST NOT）。<a href="#section-14-3.1.2.16" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.17">R3文档访问限制通过智能体令牌的<code>ps</code>声明来识别有权的PS。在 -11 下，智能体在授权端点处提供用户身份令牌来代替其智能体令牌，因此资源可能永远不会看到智能体令牌，并且在任何情况下该声明都是可选（OPTIONAL）。标题PS现在是资源验证的人令牌的签发方，即资源本身发行的资源令牌的必需（REQUIRED）<code>ps</code>声明。<a href="#section-14-3.1.2.17" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.18">添加了操作访问注释：资源在其自己的词汇表中对操作进行说明，该操作需要哪些凭证以及是否消耗预算。词汇表就是它们所在的地方，因为它是智能体可以读取的资源操作的唯一描述 - R3 文档仅适用于 PS 和 AS。注释相对于资源范围<code>access_mode</code>来说是稀疏的，替换它而不是与之相交，并保持建议性：运行时<code>AAuth-Requirement</code>仍然是权威的。 为 MCP、OpenAPI、AsyncAPI 和 OData 定义的编码；对于 gRPC、GraphQL 或 WSDL 没有，它们的发现机制不向通用调用者携带注释。<a href="#section-14-3.1.2.18" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.19">添加了<code>access_mode</code>值<code>per-call</code>，用于根据其参数单独授权每个调用的资源或操作，并将其注册在AAuth访问模式值注册表中。<a href="#section-14-3.1.2.19" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.20">将授权令牌声明<code>r3_conditional</code>重命名为<code>r3_per_call</code>，匹配<code>per-call</code>访问模式。 “有条件”没有说条件是什么。<a href="#section-14-3.1.2.20" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.21">删除了<code>version</code>字段。 R3 文档是内容寻址的，因此修订版是具有不同哈希值的不同文档； <code>version</code>没有命名任何哈希值，也没有任何东西阻止两个不同的文档携带相同的值。<a href="#section-14-3.1.2.21" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.22"><code>401</code>重新尝试获得了比较语义,它缺乏 — 内参数的结构性平等,<code>s256</code>参数的消化性平等,以及可以保留调用的资源。应当（SHOULD）使用了<code>202</code>推迟交付的AAuth协议定义,在此下,没有任何东西被重新发送,没有任何东西被比较。解决问题 #92.<a href="#section-14-3.1.2.22" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.23">遵循AAuth协议，将<code>person_token_jti</code>重命名为<code>presented_jti</code>。<a href="#section-14-3.1.2.23" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.24">添加了每次调用建议：在调用时挑战<code>r3_conditional</code>操作，并且资源构建携带具体参数的内容寻址建议，AS 评估该建议并在重试时资源绑定。参数可以（MAY）作为摘要携带，以便大的或敏感的值保留在智能体和资源之间。<a href="#section-14-3.1.2.24" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.25">新增可选（OPTIONAL）<code>account</code>字段，携带<code>account</code>值授权端点请求命名。 <code>display</code>应当（SHOULD）用人们可以识别的术语命名帐户，该值本身是资源名称空间中可能不透明的标识符。<a href="#section-14-3.1.2.25" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.26">内容寻址对所服务的字节进行哈希处理；移除规范化。<a href="#section-14-3.1.2.26" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.27">当请求的操作跨越多个其内部定义时，资源必须（MUST）组成单个 R3 文档。<a href="#section-14-3.1.2.27" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.28">添加了操作标识符范围规则，以及在一个资源标识符后面聚合多个后端服务的资源的作用。必须（MUST）。<a href="#section-14-3.1.2.28" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.29">与 AAuth 协议一致：资源元数据中的<code>issuer</code>，以及授权令牌中的<code>dwk</code>值<code>aauth-access.json</code>和<code>aauth-person.json</code>。<a href="#section-14-3.1.2.29" class="pilcrow">¶</a></li>
-            <li class="compact" id="section-14-3.1.2.30">初稿<a href="#section-14-3.1.2.30" class="pilcrow">¶</a></li>
+<li class="compact" id="section-14-3.1.2.1">与已发布的 AAuth Protocol -11 保持一致。获取 R3 文档的一方作为服务器按照 <code>jwks_uri</code> 方案签名，而有权使用的 PS 是资源令牌的 <code>ps</code>；在单次调用质询中，这个值来自请求携带的授权令牌，而不是用户身份令牌。PS 按 Consent Presentation 将 <code>display</code> 以资源断言内容的形式呈现。Issuer Processing 按 资源令牌 Verification 验证资源令牌及其 <code>presented_token</code>，并且不再规定通过 PS-to-AS 令牌请求以外的方式到达 AS，因为 PS 是唯一的调用方。单次调用授权令牌的失效时间不晚于调用中出示的授权令牌，而在 <code>202</code> 下，其留存结果是待处理 URL 对 <code>410 Gone</code> 的例外。访问模式阶梯建立在资源在签发资源令牌之前先验证用户身份令牌或授权令牌之上。运行时要求既可以通过 <code>202</code> 传达，也可以通过 <code>401</code> 传达。JWT 声明注册表中列出了一个变更控制方。<a href="#section-14-3.1.2.1" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.2">用户身份令牌或授权令牌仅在资源不决定智能体标识符时才满足 <code>agent-token</code> 操作。如果资源决定了该标识符，则资源返回 <code>requirement=agent-token</code>，而智能体在该次调用中出示其智能体令牌。<a href="#section-14-3.1.2.2" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.3">一种会持续到超过所出示授权令牌有效期的单次调用审批：PS 返回 <code>expired_presented_token</code>，智能体自上而下刷新并重新提交该调用，而 PS 应当应用其已经记录的审批。在 <code>202</code> 传递下，所持有的调用会被重新请求。<a href="#section-14-3.1.2.3" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.4">在授权端点，可以用 <code>r3_operations</code> 代替 <code>scope</code> 发送。<a href="#section-14-3.1.2.4" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.5">R3 Processing、Issuer Processing（原为 AS Processing）、授权令牌 Extensions 和 Per-Call Proposals 都说明了授权令牌的签发方：三方访问中是 PS，四方访问中是 AS。<a href="#section-14-3.1.2.5" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.6"><code>session-token</code> 不出现在注解中，原因已明确说明：R3 授权内容由授权令牌携带，而会话令牌是资源自身的凭证，不携带任何此类内容。<a href="#section-14-3.1.2.6" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.7">新增 授权令牌 Delivery：在四方访问中，PS 验证 AS 的授权令牌携带资源令牌的 <code>r3_uri</code> 和 <code>r3_s256</code>，并且 <code>r3_granted</code> 和 <code>r3_per_call</code> 落在 R3 文档的 <code>operations</code> 范围内。失败则为 <code>as_unreachable</code>。<a href="#section-14-3.1.2.7" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.8">与 AAuth Protocol -11 做了一轮一致性修订。资源令牌 Extensions 和 授权令牌 Extensions 中关于基础声明的说明已替换为指向该协议的引用，因为它们已经两次与之偏离；它们还把签发方称作“Auth server”，而这并不是一个术语。访问模式阶梯不再建立在每个请求都携带智能体令牌之上，因为 -11 已移除了这一点。授权端点示例出示的是用户身份令牌。一次性使用规则改为指向该协议关于留存结果的延迟交付规则，而不再重复表述。<a href="#section-14-3.1.2.8" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.9">资源令牌说明：<code>presented_jti</code> 是请求所携带令牌的 <code>jti</code>，该令牌可以是用户身份令牌，或者在单次调用质询中是授权令牌，而 <code>ps</code> 和 <code>sub</code> 则从该令牌复制而来。遵循 AAuth Protocol -11，见其 issue #152。<a href="#section-14-3.1.2.9" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.10">重写了 Why Not RAR 和与 RAR 的比较表。论证以方向性开篇——RAR 为客户端声明，R3 为资源声明——但这已不再是当前的对立方式：OAuth Transaction Authorization Challenge（<span>[<a href="#I-D.rosomakho-oauth-txn-challenge" class="cite xref">I-D.rosomakho-oauth-txn-challenge</a>]</span>）要求受保护资源在质询中签名 <code>authorization_details</code>，AS 再从中推导获授的授权细节。现在的比较对象是资源声明式 RAR，论据建立在内容寻址、智能体不透明性以及按引用传递之上。互补立场被保留并重新表述。<a href="#section-14-3.1.2.10" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.11">新增“批准释放结果而非批准执行”：对于没有副作用的操作，资源可以先执行该调用，再寻求批准以交付结果，而不是寻求批准后才执行。线上协议没有变化——<code>access_mode</code> 仍为 <code>per-call</code>，而 <code>202</code> 延迟交付已持有该调用。此后提案描述的是实际结果，而不是从参数推断后果，因此 <code>401</code> 比较步骤没有可比较的内容。<a href="#section-14-3.1.2.11" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.12">向提案文档中新增了可选的 <code>result</code> 成员。其存在表示资源已经运行该操作，并正在寻求批准以释放结果；其由资源定义的成员描述结果包含什么，而这正是 PS 判断智能体下一次请求的依据。结果本身不在文档中携带，也不携带其摘要：资源将只对自己持有的字节进行哈希，而提案的任何读者都无法获得这些字节去与之比对。<a href="#section-14-3.1.2.12" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.13"><code>display</code> 必须说明该操作是在资源先执行、随后寻求批准的情况下已运行；并且当执行本身就是被审计、计量或计费的事件时，资源不得在批准之前执行。还说明了资源决定把结果中的哪些内容放入提案，以及哪些内容释放出去——这与参数摘要相同的隐私控制，只是应用在输出一侧。<a href="#section-14-3.1.2.13" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.14">对一个已执行但未释放的调用进行预算核算：已计量或已计费的执行不可能成为释放门控的候选对象，因为批准必须先于它发生；否则，被拒绝的释放是否扣减预算，取决于资源的计量策略，就像 AAuth Budgets 中失败调用的情况一样（<span>[<a href="#I-D.hardt-aauth-budgets" class="cite xref">I-D.hardt-aauth-budgets</a>]</span>）。<a href="#section-14-3.1.2.14" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.15">将 资源令牌 Extensions 和 授权令牌 Extensions 中关于基础声明的说明更新到 AAuth Protocol -11。<code>agent</code> 声明已从这两种令牌中移除：资源令牌现在携带 <code>ps</code>、<code>sub</code> 和 <code>presented_jti</code>，授权令牌携带 <code>ps</code> 和一个必填的定向 <code>sub</code>，而 <code>mission_s256</code> 为可选。示例也已相应更新，包括授权令牌中的 <code>sub</code>；此前该值应为不透明的定向标识符，却示例成了电子邮件地址。<a href="#section-14-3.1.2.15" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.16">AS 处理此前要求 AS 将“智能体标识符”记录到一个已不再携带该标识符的资源令牌上。现在，该步骤改为点明 AS 实际持有的标识符——资源令牌中的 <code>ps</code>、<code>sub</code> 和 <code>agent_jkt</code>——并说明智能体标识符实际来自何处：来自 PS 按要求在 PS 到 AS 的令牌请求中发送的 <code>agent_token</code> 的 <code>sub</code>，或者在存在该令牌时，来自 <code>subagent_token</code> 为其主体的 `subagent_token`。以其他任何其他方式到达的 AS 都没有智能体令牌，且不得推断智能体身份。<a href="#section-14-3.1.2.16" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.17">R3 Document Access Restriction 通过智能体令牌的 <code>ps</code> 声明来识别有权的 PS。在 -11 版本中，智能体在授权端点处以用户身份令牌代替其智能体令牌出示，因此资源可能永远看不到智能体令牌，而无论如何该声明都是可选的。现在，有权的 PS 是资源所验证的用户身份令牌的签发方；这正是资源自己签发的资源令牌中必需的 <code>ps</code> 声明。<a href="#section-14-3.1.2.17" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.18">新增了操作访问注解：资源在其自身的操作词汇表中说明某项操作需要哪种凭据，以及该操作是否消耗预算。之所以放在词汇表里，是因为那是智能体可以读取的、关于资源操作的唯一说明——R3 文档仅供 PS 和 AS 使用。注解相对于资源范围的 <code>access_mode</code> 是稀疏的，会替代它而不是与之求交，并且只具建议性质：运行时的 <code>AAuth-Requirement</code> 仍然具有权威性。为 MCP、OpenAPI、AsyncAPI 和 OData 定义了编码；未为 gRPC、GraphQL 或 WSDL 定义，因为它们的发现机制不会把注解传递给通用调用方。<a href="#section-14-3.1.2.18" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.19">新增了 <code>access_mode</code> 值 <code>per-call</code>，适用于资源或某项操作在每次调用时都依据其参数单独授权的情况，并将其登记到 AAuth Access Mode Value Registry 中。<a href="#section-14-3.1.2.19" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.20">将授权令牌声明 <code>r3_conditional</code> 重命名为 <code>r3_per_call</code>，以匹配 <code>per-call</code> 访问模式。“Conditional” 并未说明条件是什么。<a href="#section-14-3.1.2.20" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.21">移除了 <code>version</code> 字段。R3 文档采用内容寻址，因此某次修订会是一个具有不同哈希的不同文档；<code>version</code> 并未命名哈希没有命名的任何内容，而且也没有任何机制阻止两个不同文档携带相同的值。<a href="#section-14-3.1.2.21" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.22">单次调用授权无论采用哪种交付方式，都是一次性使用的；而调用完成时，应依据留存的执行结果以幂等方式作答。<code>401</code> 重试补上了此前缺失的比较语义——对于内嵌参数，按结构相等比较；对于 <code>s256</code> 参数，按摘要相等比较——而能够暂存该调用的资源方应当使用 AAuth 协议定义的 <code>202</code> 延迟交付；在这种方式下，无需重新发送任何内容，也无需比较任何内容。处理了 issue #92。<a href="#section-14-3.1.2.22" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.23">按 AAuth Protocol 的写法，将 <code>person_token_jti</code> 重命名为 <code>presented_jti</code>。<a href="#section-14-3.1.2.23" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.24">新增了单次调用提案：对 <code>r3_conditional</code> 操作，会在调用时发起质询；资源方构建一个按内容寻址的提案，携带具体参数，由 AS 进行评估，并由资源方在重试时将其绑定。参数可以以摘要形式携带，这样较大或敏感的值就能保留在智能体与资源方之间<a href="#section-14-3.1.2.24" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.25">新增了可选的 <code>account</code> 字段，用于携带授权端点请求中指明的 <code>account</code> 值。<code>display</code> 应当使用用户能够识别的表述来标明该账户，而该值本身是资源方命名空间中的一个标识符，可能是不透明的<a href="#section-14-3.1.2.25" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.26">内容寻址对实际提供的字节进行哈希；已移除规范化<a href="#section-14-3.1.2.26" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.27">当请求的操作跨越其一个以上内部定义时，资源方必须组成一份单一的 R3 文档。<a href="#section-14-3.1.2.27" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.28">新增了操作标识符的权限范围规则，以及在一个资源标识符后聚合多个后端服务的资源方必须执行的要求<a href="#section-14-3.1.2.28" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.29">已与 AAuth 协议保持一致：资源元数据中的 <code>issuer</code>，以及授权令牌中的 <code>dwk</code> 值 <code>aauth-access.json</code> 和 <code>aauth-person.json</code><a href="#section-14-3.1.2.29" class="pilcrow">¶</a>
+</li>
+            <li class="compact" id="section-14-3.1.2.30">初始草案<a href="#section-14-3.1.2.30" class="pilcrow">¶</a>
+</li>
           </ul>
 </li>
       </ul>
@@ -1462,7 +1551,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
       <h2 id="name-acknowledgments">
 <a href="#section-15" class="section-number selfRef">15. </a><a href="#name-acknowledgments" class="section-name selfRef">致谢</a>
       </h2>
-<p id="section-15-1">作者要感谢审稿人的反馈，并感谢 Ben McAdams 提出拉取请求来更正本文档对 AAuth 协议规范的引用。<a href="#section-15-1" class="pilcrow">¶</a></p>
+<p id="section-15-1">作者感谢各位审阅者的反馈，并感谢 Ben McAdams 提交 pull request，纠正本文对 AAuth 协议规范的引用<a href="#section-15-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 
@@ -1476,10 +1565,10 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         </h3>
 <dl class="references">
 <dt id="I-D.hardt-oauth-aauth-protocol">[I-D.hardt-oauth-aauth-protocol]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>、“AAuth协议”、<time datetime="2026" class="refDate">2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Protocol"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/draft-hardt-oauth-aauth-protocol</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC8126">[RFC8126]</dt>
-      <dd><span class="refAuthor">Cotton, M.</span>、<span class="refAuthor">Leiba, B.</span>和<span class="refAuthor">T. Narten</span>，“在 RFC 中编写 IANA 注意事项部分的指南”，BCP 26、RFC 8126、DOI 10.17487/RFC8126、<time datetime="2017-06" class="refDate">June 2017</time>、<a href="https://www.rfc-editor.org/info/rfc8126">https://www.rfc-editor.org/info/rfc8126</a>&gt;。</dd>
+      <dd><span class="refAuthor">Cotton, M.</span>, <span class="refAuthor">Leiba, B.</span>, and <span class="refAuthor">T. Narten</span>, <span class="refTitle">"Guidelines for Writing an IANA Considerations Section in RFCs"</span>, <span class="seriesInfo">BCP 26</span>, <span class="seriesInfo">RFC 8126</span>, <span class="seriesInfo">DOI 10.17487/RFC8126</span>, <time datetime="2017-06" class="refDate">June 2017</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc8126">https://www.rfc-editor.org/info/rfc8126</a>&gt;.</dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1489,19 +1578,19 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
         </h3>
 <dl class="references">
 <dt id="I-D.hardt-aauth-budgets">[I-D.hardt-aauth-budgets]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>，《AAuth预算》，<time datetime="2026" class="refDate">2026</time>，&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-budgets">https://datatracker.ietf.org/doc/draft-hardt-aauth-budgets</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Budgets"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-budgets">https://datatracker.ietf.org/doc/draft-hardt-aauth-budgets</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="I-D.hardt-aauth-events">[I-D.hardt-aauth-events]</dt>
-        <dd><span class="refAuthor">Hardt, D.</span>、“AAuth 事件”、<time datetime="2026" class="refDate">2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-events">https://datatracker.ietf.org/doc/draft-hardt-aauth-events</a>&gt;。</dd>
+        <dd><span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Events"</span>, <time datetime="2026" class="refDate">2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-hardt-aauth-events">https://datatracker.ietf.org/doc/draft-hardt-aauth-events</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="I-D.rosomakho-oauth-txn-challenge">[I-D.rosomakho-oauth-txn-challenge]</dt>
-        <dd><span class="refAuthor">Rosomakho, Y.</span>、<span class="refAuthor">Campbell, B.</span>、<span class="refAuthor">McGuinness, K.</span>、<span class="refAuthor">P. Kasselman</span>、“OAuth交易授权挑战”、<time datetime="2026-06" class="refDate">June 2026</time>、&lt;<a href="https://datatracker.ietf.org/doc/draft-rosomakho-oauth-txn-challenge">https://datatracker.ietf.org/doc/draft-rosomakho-oauth-txn-challenge</a>&gt;。</dd>
+        <dd><span class="refAuthor">Rosomakho, Y.</span>, <span class="refAuthor">Campbell, B.</span>, <span class="refAuthor">McGuinness, K.</span>, and <span class="refAuthor">P. Kasselman</span>, <span class="refTitle">"OAuth Transaction Authorization Challenge"</span>, <time datetime="2026-06" class="refDate">June 2026</time>, &lt;<a href="https://datatracker.ietf.org/doc/draft-rosomakho-oauth-txn-challenge">https://datatracker.ietf.org/doc/draft-rosomakho-oauth-txn-challenge</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC7942">[RFC7942]</dt>
-        <dd><span class="refAuthor">Sheffer, Y.</span>和<span class="refAuthor">A. Farrel</span>，“提高运行代码的意识：实施状态部分”，BCP 205，RFC 7942，DOI 10.17487/RFC7942，<time datetime="2016-07" class="refDate">July 2016</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc7942">https://www.rfc-editor.org/info/rfc7942</a>&gt;。</dd>
+        <dd><span class="refAuthor">Sheffer, Y.</span> and <span class="refAuthor">A. Farrel</span>, <span class="refTitle">"Improving Awareness of Running Code: The Implementation Status Section"</span>, <span class="seriesInfo">BCP 205</span>, <span class="seriesInfo">RFC 7942</span>, <span class="seriesInfo">DOI 10.17487/RFC7942</span>, <time datetime="2016-07" class="refDate">July 2016</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc7942">https://www.rfc-editor.org/info/rfc7942</a>&gt;.</dd>
 <dd class="break"></dd>
 <dt id="RFC9396">[RFC9396]</dt>
-      <dd><span class="refAuthor">Lodderstedt, T.</span>、<span class="refAuthor">Richer, J.</span>和<span class="refAuthor">B. Campbell</span>，“OAuth 2.0 丰富授权请求”，RFC 9396，DOI 10.17487/RFC9396，<time datetime="2023-05" class="refDate">May 2023</time>，&lt;<a href="https://www.rfc-editor.org/info/rfc9396">https://www.rfc-editor.org/info/rfc9396</a>&gt;。</dd>
+      <dd><span class="refAuthor">Lodderstedt, T.</span>, <span class="refAuthor">Richer, J.</span>, and <span class="refAuthor">B. Campbell</span>, <span class="refTitle">"OAuth 2.0 Rich Authorization Requests"</span>, <span class="seriesInfo">RFC 9396</span>, <span class="seriesInfo">DOI 10.17487/RFC9396</span>, <time datetime="2023-05" class="refDate">May 2023</time>, &lt;<a href="https://www.rfc-editor.org/info/rfc9396">https://www.rfc-editor.org/info/rfc9396</a>&gt;.</dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -1515,14 +1604,14 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="why-not-rar">
 <section id="appendix-A.1">
         <h3 id="name-why-not-rar">
-<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-not-rar" class="section-name selfRef">为什么不是 RAR</a>
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-why-not-rar" class="section-name selfRef">为什么不用 RAR</a>
         </h3>
-<p id="appendix-A.1-1">OAuth 2.0 丰富授权请求（<span>[<a href="#RFC9396" class="cite xref">RFC9396</a>]</span>）将<code>authorization_details</code>定义为被授权访问的结构化描述。 RAR 是这项工作的自然参考点，R3 故意不使用或分析它。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-2">区别不在于方向性。 RAR 不要求客户端作者<code>authorization_details</code>，并且 OAuth 事务授权质询 (<span>[<a href="#I-D.rosomakho-oauth-txn-challenge" class="cite xref">I-D.rosomakho-oauth-txn-challenge</a>]</span>) 拥有资源作者：受保护的资源返回一个签名质询，其<code>authorization_details</code>描述未经批准它将不会执行的操作，AS 验证质询并获得该批准，并且它发出的访问令牌携带从质询派生的授权授权详细信息。这是资源声明的授权详细信息，以 RAR 形式表示。 R3 的三个特性在比较中得以保留。<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-3">内容寻址。 R3 文档由资源所服务的字节的哈希值来标识<a href="#content-addressing" class="auto internal xref">Section 7.2</a>。授权令牌中的 <code>r3_uri</code> 和 <code>r3_s256</code> 命名了在批准时有效的确切文档，稍后的读取器重新获取这些字节并验证哈希值，因此审计记录是可检查的而不是断言的。挑战带有其内联的<code>authorization_details</code>——在挑战中，并且再次在令牌中——并且没有任何版本或解决它们。同一操作的两次授权是两个独立的副本，没有相关的身份，并且没有任何东西可以重新获取。<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-4">智能体不透明度。中继交易授权质询的智能体可以读取它：质询是客户端需要验证的签名 JWT，其<code>reason</code>用于显示，其<code>reason_uri</code>可由客户端取消引用。 R3 智能体携带文档的哈希值，资源将拒绝为其提供服务<a href="#r3-document-access-restriction" class="auto internal xref">Section 11.1</a>。访问的作用、接触的数据以及无法撤消的操作只能到达 PS 和 AS，而绝不会到达智能体。<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-5">按参考尺寸。 R3 参数从不输入令牌。大的或敏感的值作为带有可选摘录<a href="#large-and-sensitive-payloads" class="auto internal xref">Section 10.3</a>的摘要进行携带，因此字节直接从智能体传输到资源，并且 PS 呈现的建议​​仅包含资源选择放在那里的内容。内联<code>authorization_details</code>将每个值放入挑战和令牌中，这限制了可以描述的调用量，并且使资源无法在不公开值的情况下描述该值。<a href="#appendix-A.1-5" class="pilcrow">¶</a></p>
-<p id="appendix-A.1-6">RAR 和 R3 仍然是互补的。 RAR 是表达结构化授权详细信息的 OAuth 原生方式，无论由哪一方编写，并且已经端到端承载 <code>authorization_details</code> 的部署具有用于授权操作的工作词汇表。 R3 解决了内联结构无法提供的问题：已批准的语义的固定标识、智能体无法读取的描述以及摘要携带的参数。<a href="#appendix-A.1-6" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-1">OAuth 2.0 Rich Authorization Requests（<span>[<a href="#RFC9396" class="cite xref">RFC9396</a>]</span>）将 <code>authorization_details</code> 定义为对所授权访问的结构化描述。RAR 是这项工作的一个自然参照点，而 R3 刻意不使用它，也不对它做约束性配置。<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-2">区别不在于方向性。RAR 并不要求由客户端编写 <code>authorization_details</code>，而 OAuth Transaction Authorization Challenge（<span>[<a href="#I-D.rosomakho-oauth-txn-challenge" class="cite xref">I-D.rosomakho-oauth-txn-challenge</a>]</span>）则由资源方来编写：受保护资源返回一个已签名的质询，其中的 <code>authorization_details</code> 描述的是未经批准它就不会执行的操作；AS 验证该质询并取得该批准，然后它签发的访问令牌携带根据该质询得出的、已授予的授权细节。这就是以 RAR 表达的、由资源方声明的授权细节。与此相比，R3 仍保留了三个特性。<a href="#appendix-A.1-2" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-3"><strong>内容寻址。</strong>R3 文档通过资源方所提供字节的哈希来标识<a href="#content-addressing" class="auto internal xref">第 7.2 节</a>。授权令牌中的 <code>r3_uri</code> 和 <code>r3_s256</code> 指明批准时生效的那个确切文档，后续读取者会重新获取这些字节并验证其哈希，因此审计记录是可核查的，而不是仅凭声称。质询则以内联方式携带它的 <code>authorization_details</code> —— 在质询里有一次，在令牌里又有一次——而且没有任何机制对它们做版本管理或寻址。对同一操作的两次授权，会形成两份彼此独立的副本，它们之间没有任何关联其身份的标识，而且也没有任何内容可供重新获取。<a href="#appendix-A.1-3" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-4"><strong>智能体不可见。</strong>转发交易授权质询的智能体可以读到它：该质询是一个客户端必须验证的已签名 JWT，其中的 <code>reason</code> 预期是给用户展示的，而它的 <code>reason_uri</code> 可由客户端解引用。R3 智能体携带的只是某个文档的哈希，而资源方会拒绝向它提供该文档<a href="#r3-document-access-restriction" class="auto internal xref">第 11.1 节</a>。访问会做什么、会接触哪些数据，以及哪些后果无法撤销，这些内容只会到达 PS 和 AS，而绝不会到达智能体。<a href="#appendix-A.1-4" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-5"><strong>按引用传递的大小优势。</strong>R3 参数绝不会进入令牌。较大或敏感的值会以摘要形式携带，并可附带一个可选摘录<a href="#large-and-sensitive-payloads" class="auto internal xref">第 10.3 节</a>，因此这些字节会直接从智能体传到资源方，而 PS 呈现的提案中只包含资源方选择放在那里的内容。内联 <code>authorization_details</code> 会把每个值都放进质询和令牌中，这既限制了对一次调用能描述多少内容，也使资源方无法在不泄露某个值的情况下描述它。<a href="#appendix-A.1-5" class="pilcrow">¶</a></p>
+<p id="appendix-A.1-6">RAR 与 R3 仍然是互补的。RAR 是 OAuth 原生的、用于表达结构化授权细节的方式，无论由哪一方来编写；而一个已经端到端传递 <code>authorization_details</code> 的部署，也已经具备了一套可用于表达所授权操作的有效词汇表。R3 解决的是内联结构无法提供的能力：为已获批准的语义赋予固定身份、提供智能体无法读取的描述，以及用摘要携带参数。<a href="#appendix-A.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1531,13 +1620,13 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="vocabulary-summary">
 <section id="appendix-B">
       <h2 id="name-vocabulary-summary">
-<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-vocabulary-summary" class="section-name selfRef">词汇总结</a>
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-vocabulary-summary" class="section-name selfRef">词汇表摘要</a>
       </h2>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-6">
         <caption><a href="#table-6" class="selfRef">Table 6</a></caption>
 <thead>
           <tr>
-            <th class="text-left" rowspan="1" colspan="1">词汇URI</th>
+            <th class="text-left" rowspan="1" colspan="1">词汇表 URI</th>
             <th class="text-left" rowspan="1" colspan="1">接口类型</th>
             <th class="text-left" rowspan="1" colspan="1">操作标识符</th>
             <th class="text-left" rowspan="1" colspan="1">发现机制</th>
@@ -1548,7 +1637,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
             <td class="text-left" rowspan="1" colspan="1">
               <code>urn:aauth:vocabulary:mcp</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">MCP服务器</td>
+            <td class="text-left" rowspan="1" colspan="1">MCP 服务器</td>
             <td class="text-left" rowspan="1" colspan="1">工具名称</td>
             <td class="text-left" rowspan="1" colspan="1">MCP 工具发现</td>
           </tr>
@@ -1556,7 +1645,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
             <td class="text-left" rowspan="1" colspan="1">
               <code>urn:aauth:vocabulary:openapi</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">HTTP/休息</td>
+            <td class="text-left" rowspan="1" colspan="1">HTTP/REST</td>
             <td class="text-left" rowspan="1" colspan="1">
               <code>operationId</code>
 </td>
@@ -1566,11 +1655,11 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
             <td class="text-left" rowspan="1" colspan="1">
               <code>urn:aauth:vocabulary:grpc</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">远程过程调用</td>
+            <td class="text-left" rowspan="1" colspan="1">gRPC</td>
             <td class="text-left" rowspan="1" colspan="1">
               <code>package.Service/Method</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">服务器反射或<code>.proto</code> URL</td>
+            <td class="text-left" rowspan="1" colspan="1">服务器反射或 <code>.proto</code> URL</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
@@ -1584,7 +1673,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
             <td class="text-left" rowspan="1" colspan="1">
               <code>urn:aauth:vocabulary:asyncapi</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">Event-driven</td>
+            <td class="text-left" rowspan="1" colspan="1">事件驱动</td>
             <td class="text-left" rowspan="1" colspan="1">
               <code>operationId</code>
 </td>
@@ -1602,7 +1691,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
             <td class="text-left" rowspan="1" colspan="1">
               <code>urn:aauth:vocabulary:odata</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">开放数据</td>
+            <td class="text-left" rowspan="1" colspan="1">OData</td>
             <td class="text-left" rowspan="1" colspan="1">实体集或绑定操作</td>
             <td class="text-left" rowspan="1" colspan="1">
               <code>$metadata</code> URL</td>
@@ -1615,52 +1704,52 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="comparison-with-rar">
 <section id="appendix-C">
       <h2 id="name-comparison-with-rar">
-<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-comparison-with-rar" class="section-name selfRef">与RAR的比较</a>
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-comparison-with-rar" class="section-name selfRef">与 RAR 的比较</a>
       </h2>
 <div class="draft-table-wrap" tabindex="0" role="region" aria-label="表格，可横向滚动"><table class="center" id="table-7">
         <caption><a href="#table-7" class="selfRef">Table 7</a></caption>
 <thead>
           <tr>
-            <th class="text-left" rowspan="1" colspan="1">财产</th>
-            <th class="text-left" rowspan="1" colspan="1">稀有 (<span>[<a href="#RFC9396" class="cite xref">RFC9396</a>]</span>)</th>
+            <th class="text-left" rowspan="1" colspan="1">属性</th>
+            <th class="text-left" rowspan="1" colspan="1">RAR（<span>[<a href="#RFC9396" class="cite xref">RFC9396</a>]</span>）</th>
             <th class="text-left" rowspan="1" colspan="1">R3</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">谁声明</td>
-            <td class="text-left" rowspan="1" colspan="1">客户或挑战中的资源</td>
+            <td class="text-left" rowspan="1" colspan="1">客户端，或质询中的资源</td>
             <td class="text-left" rowspan="1" colspan="1">资源</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">运输</td>
-            <td class="text-left" rowspan="1" colspan="1">内联，在挑战和令牌中</td>
+            <td class="text-left" rowspan="1" colspan="1">传递方式</td>
+            <td class="text-left" rowspan="1" colspan="1">内联，在质询和令牌中</td>
             <td class="text-left" rowspan="1" colspan="1">内容寻址文档</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">智能体可见性</td>
-            <td class="text-left" rowspan="1" colspan="1">读取它所中继的内容</td>
-            <td class="text-left" rowspan="1" colspan="1">携带无法解析的哈希值</td>
+            <td class="text-left" rowspan="1" colspan="1">读取其转发的内容</td>
+            <td class="text-left" rowspan="1" colspan="1">携带一个它无法解析的哈希值</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">版本控制</td>
+            <td class="text-left" rowspan="1" colspan="1">版本管理</td>
             <td class="text-left" rowspan="1" colspan="1">无</td>
-            <td class="text-left" rowspan="1" colspan="1">URI 加哈希值</td>
+            <td class="text-left" rowspan="1" colspan="1">URI 加哈希</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">审计追踪</td>
-            <td class="text-left" rowspan="1" colspan="1">行内复制</td>
-            <td class="text-left" rowspan="1" colspan="1"><code>r3_uri</code>和<code>r3_s256</code>，可重新获取</td>
+            <td class="text-left" rowspan="1" colspan="1">审计轨迹</td>
+            <td class="text-left" rowspan="1" colspan="1">内联副本</td>
+            <td class="text-left" rowspan="1" colspan="1"><code>r3_uri</code> 和 <code>r3_s256</code>，可重新获取</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">大值</td>
             <td class="text-left" rowspan="1" colspan="1">内联</td>
-            <td class="text-left" rowspan="1" colspan="1">带有可选摘录的摘要</td>
+            <td class="text-left" rowspan="1" colspan="1">带可选摘录的摘要</td>
           </tr>
           <tr>
-            <td class="text-left" rowspan="1" colspan="1">人性化展示</td>
-            <td class="text-left" rowspan="1" colspan="1"><code>reason</code> 挑战中</td>
-            <td class="text-left" rowspan="1" colspan="1"><code>display</code>节</td>
+            <td class="text-left" rowspan="1" colspan="1">人工显示</td>
+            <td class="text-left" rowspan="1" colspan="1">质询中的 <code>reason</code></td>
+            <td class="text-left" rowspan="1" colspan="1"><code>display</code> 节</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">不可逆性</td>
@@ -1677,7 +1766,7 @@ Signature-Key: sig=jwt;jwt="eyJhbGciOiJFZDI1NTE5IiwidHlwIjoiYWEtcGVyc29uK2p3dCJ9
 <div id="authors-addresses">
 <section id="appendix-D">
       <h2 id="name-authors-address">
-<a href="#name-authors-address" class="section-name selfRef">作者联系方式</a>
+<a href="#name-authors-address" class="section-name selfRef">作者地址</a>
       </h2>
 <address class="vcard">
         <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
