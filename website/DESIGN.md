@@ -434,13 +434,16 @@ the left and three product cards on the right, then a hairline legal bar.
 
 ### 7.2 Social row
 
-- Exactly speedle.io's four, in this order:
+- Use these five links, in this order:
   1. Email — `mailto:contact@speedle.io`
   2. Google Groups — <https://groups.google.com/forum/#!forum/speedle-users>
   3. GitHub — <https://github.com/teramoby/speedle-plus>
   4. Discord — <https://discord.gg/uaY2xVsbbT>
+  5. X — <https://x.com/teramoby>
 - Each is a 36 px × 36 px box, 1 px border, radius 10 px, 20 px icon, gap 8 px;
-  the same SVG icons, recoloured only; `aria-label`s as on speedle.io.
+  the same SVG icons, recoloured only; `aria-label`s as on speedle.io. The
+  [X Brand Toolkit](https://about.x.com/en/who-we-are/brand-toolkit) logo uses
+  the accessible name `X`, white on dark footers and black on light footers.
 
 ### 7.3 Colours
 
