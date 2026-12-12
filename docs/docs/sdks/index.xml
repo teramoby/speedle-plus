@@ -17,7 +17,7 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/java/</guid>
-      <description>Add io.speedle:speedle-sdk 1.9.0 with Maven or Gradle, then call isAllowed and check against a local Speedle.</description>
+      <description>Add io.speedle:speedle-sdk 1.10.0 with Maven or Gradle, then call isAllowed and check against a local Speedle.</description>
     </item>
     
     <item>
@@ -26,7 +26,7 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/python/</guid>
-      <description>Install speedle 1.9.0 with pip or uv, then call is_allowed and check against a local Speedle.</description>
+      <description>Install speedle 1.10.0 with pip or uv, then call is_allowed and check against a local Speedle.</description>
     </item>
     
     <item>
@@ -35,7 +35,7 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/go/</guid>
-      <description>Add github.com/teramoby/speedle-sdk/go v1.9.1 with go get, then call IsAllowed and Check against a local Speedle.</description>
+      <description>Add github.com/teramoby/speedle-sdk/go v1.10.0 with go get, then call IsAllowed and Check against a local Speedle.</description>
     </item>
     
     <item>
@@ -44,7 +44,7 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/dotnet/</guid>
-      <description>Add Speedle.Sdk 1.9.0 with dotnet add package, then call IsAllowedAsync and CheckAsync against a local Speedle.</description>
+      <description>Add Speedle.Sdk 1.10.0 with dotnet add package, then call IsAllowedAsync and CheckAsync against a local Speedle.</description>
     </item>
     
     <item>
@@ -53,7 +53,7 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/rust/</guid>
-      <description>Add the speedle 1.9.0 crate with cargo add, then call is_allowed and check against a local Speedle.</description>
+      <description>Add the speedle 1.10.0 crate with cargo add, then call is_allowed and check against a local Speedle.</description>
     </item>
     
     <item>

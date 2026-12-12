@@ -26,7 +26,7 @@ mkdir speedle-example
 cd speedle-example
 npm init -y
 npm pkg set type=module
-npm install @speedle/sdk@1.9.0
+npm install @speedle/sdk@1.10.0
 ```
 
 ## Call a local Speedle

@@ -16,7 +16,7 @@ Speedle SDK 是决策 API `POST /authz-check/v1/is-allowed` 的客户端库，�
 
 ## 软件包
 
-六个 SDK 均已发布：Go 模块为 v1.9.1，其余五个为 1.9.0。安装命令见各语言页面。
+六个 SDK 均已发布 1.10.0 版。安装命令见各语言页面。
 
 - [Java](/docs/sdks/java/)：Maven Central `io.speedle:speedle-sdk`，已发布。
 - [Python](/docs/sdks/python/)：PyPI `speedle`，已发布。
