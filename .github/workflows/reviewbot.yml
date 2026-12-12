@@ -2,18 +2,67 @@
 name: ReviewBot
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] reviewed: trusted workflow, static diff only, no PR code executes; see docs/REVIEWBOT.md
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: [ReviewBot PR]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: reviewbot-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
+  group: reviewbot-${{ github.event.workflow_run.head_sha || github.sha }}-${{ github.event.workflow_run.head_repository.id || github.run_id }}
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    name: Resolve review request
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      pull_number: ${{ steps.resolve.outputs.pull_number }}
+      head_sha: ${{ steps.resolve.outputs.head_sha }}
+      base_sha: ${{ steps.resolve.outputs.base_sha }}
+      local_author: ${{ steps.resolve.outputs.local_author }}
+      dependabot: ${{ steps.resolve.outputs.dependabot }}
+    steps:
+      - name: Resolve pull request from GitHub
+        id: resolve
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const {owner, repo} = context.repo;
+            const repository = owner + "/" + repo;
+            // Do not trust a name, PR-provided metadata, or a router artifact.
+            if (run.event !== "pull_request" || run.conclusion !== "success" ||
+                run.name !== "ReviewBot PR" || run.path !== ".github/workflows/reviewbot-pr.yml" ||
+                run.repository?.full_name !== repository || !run.head_repository?.id ||
+                !/^[0-9a-f]{40}$/.test(run.head_sha)) return;
+            const match = /^ReviewBot PR ([1-9][0-9]*)$/.exec(run.display_title);
+            if (!match || !Number.isSafeInteger(Number(match[1]))) return;
+            const pull_number = Number(match[1]);
+            const {data: pull} = await github.rest.pulls.get({owner, repo, pull_number});
+            // Fork events can have an empty pull_requests array. Always bind the
+            // run to the live source repository, branch and immutable head.
+            if (pull.number !== pull_number || pull.state !== "open" || pull.draft !== false ||
+                pull.base.repo.full_name !== repository || !/^[0-9a-f]{40}$/.test(pull.base.sha) ||
+                pull.head.repo?.id !== run.head_repository.id || pull.head.ref !== run.head_branch ||
+                pull.head.sha !== run.head_sha || (run.pull_requests?.length &&
+                  !run.pull_requests.some(p => p.number === pull_number && p.head.sha === run.head_sha))) {
+              core.notice("Skipping a stale or mismatched review request.");
+              return;
+            }
+            const local = pull.head.repo.full_name === repository && ["User", "Bot"].includes(pull.user?.type);
+            core.setOutput("local_author", String(local));
+            core.setOutput("dependabot", String(local && pull.user.login === "dependabot[bot]" && pull.user.type === "Bot"));
+            core.setOutput("head_sha", pull.head.sha);
+            core.setOutput("base_sha", pull.base.sha);
+            core.setOutput("pull_number", String(pull_number));
+
   runner-preflight:
     name: Validate ReviewBot runner override
     uses: ./.github/workflows/reviewbot-preflight.yml
@@ -122,15 +171,14 @@ jobs:
     # explicit result check keeps that gate if this condition later gains
     # always().
     if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.pull_request.draft == false &&
+      github.event_name == 'workflow_run' && needs.prepare.outputs.pull_number != '' &&
       needs.runner-preflight.result == 'success'
     # The model call receives provider credentials, so the override must pass
     # the hosted preflight first, and the run routes on the validated value
     # rather than re-reading the variable after validation.
-    needs: runner-preflight
+    needs: [prepare, runner-preflight]
     runs-on: >-
-      ${{ github.repository == 'teramoby/speedle-plus' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.user.type == 'User' || github.event.pull_request.user.type == 'Bot') && fromJSON(needs.runner-preflight.outputs.runs_on) || 'ubuntu-24.04' }}
+      ${{ github.repository == 'teramoby/speedle-plus' && needs.prepare.outputs.local_author == 'true' && fromJSON(needs.runner-preflight.outputs.runs_on) || 'ubuntu-24.04' }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -181,8 +229,9 @@ jobs:
         if: steps.configuration.outputs.enabled == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REVIEWED_COMMIT: ${{ github.event.pull_request.head.sha }}
-          REVIEWED_BASE: ${{ github.event.pull_request.base.sha }}
+          PULL_NUMBER: ${{ needs.prepare.outputs.pull_number }}
+          REVIEWED_COMMIT: ${{ needs.prepare.outputs.head_sha }}
+          REVIEWED_BASE: ${{ needs.prepare.outputs.base_sha }}
           REVIEWBOT_PROVIDER: ${{ vars.REVIEWBOT_PROVIDER || 'ark' }}
         with:
           github-token: ${{ github.token }}
@@ -192,7 +241,7 @@ jobs:
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: Number(process.env.PULL_NUMBER),
               per_page: 100,
             });
             const exists = reviews.some(
@@ -213,11 +262,11 @@ jobs:
               core.notice(`ReviewBot already reviewed ${commit}; skipping ${provider} analysis.`);
             }
 
-      - name: Check out pull request head ref for static diff
+      - name: Check out trusted review workflow revision
         if: steps.configuration.outputs.enabled == 'true' && steps.existing_review.outputs.should_review == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/head
+          ref: ${{ github.workflow_sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -225,25 +274,18 @@ jobs:
         if: steps.configuration.outputs.enabled == 'true' && steps.existing_review.outputs.should_review == 'true'
         shell: bash
         env:
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+          PULL_NUMBER: ${{ needs.prepare.outputs.pull_number }}
         run: |
           set -euo pipefail
-          if [[ "$(git rev-parse HEAD)" != "${HEAD_SHA}" ]]; then
-            echo 'Pull request head advanced before checkout; refusing stale analysis.' >&2
+          # Fetch the object for a static diff. Never populate the working
+          # tree or index with the PR's files or its .gitattributes.
+          [[ "$PULL_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          git fetch --no-tags --no-recurse-submodules origin "refs/pull/$PULL_NUMBER/head"
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]]; then
+            echo 'Pull request head advanced before fetch; refusing stale analysis.' >&2
             exit 1
           fi
-
-      # A pull request can commit `* -diff` (or a path-specific rule) and make
-      # `git diff` report "Binary files differ" instead of its changes. Drop
-      # the worktree attribute files so git's built-in detection applies.
-      - name: Ignore pull request diff attributes
-        if: steps.configuration.outputs.enabled == 'true' && steps.existing_review.outputs.should_review == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          while IFS= read -r -d '' path; do
-            rm -f -- "${path}"
-          done < <(git ls-files -z -- '*.gitattributes')
 
       - name: Run ReviewBot
         id: review
@@ -256,8 +298,8 @@ jobs:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           DEEPSEEK_MODEL: ${{ vars.DEEPSEEK_REVIEW_MODEL || 'deepseek-flash' }}
           TRUSTED_SHA: ${{ github.workflow_sha }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ needs.prepare.outputs.base_sha }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
         run: |
           set -euo pipefail
 
@@ -401,6 +443,26 @@ jobs:
               sleep "${backoff}"
             done
 
+            # Share the one reduced-context retry with the output-limit path.
+            # Switch both the credential and payload format on provider change.
+            if [[ "$http_code" == 429 && "$provider" == ark && "$attempt" == 1 ]]; then
+              if [[ -n "${DEEPSEEK_API_KEY:-}" ]]; then
+                echo '::notice::Ark HTTP 429. Retrying once with DeepSeek and unified=3.'
+                provider=deepseek
+                api_url='https://api.deepseek.com/chat/completions'
+                api_key="$DEEPSEEK_API_KEY"
+                request_model="${DEEPSEEK_MODEL:-deepseek-flash}"
+              elif (( request_deadline - SECONDS >= 90 )); then
+                echo '::notice::Ark HTTP 429. No DeepSeek credential available. Retrying with unified=3 in 60s.'
+                sleep 60
+              else
+                echo 'ReviewBot reason_code=request_timeout HTTP 429' >&2
+                exit 1
+              fi
+              build_review_input 3
+              continue
+            fi
+
             if [[ ! "${http_code}" =~ ^2[0-9][0-9]$ ]]; then
               if [[ "${http_code}" =~ ^[0-9][0-9][0-9]$ ]]; then
                 echo "ReviewBot reason_code=http_error HTTP ${http_code} (response body omitted)" >&2
@@ -443,7 +505,7 @@ jobs:
             echo "retried=false" >> "${GITHUB_OUTPUT}"
           fi
 
-      # The model step above sees only the active provider key. This guard sees
+      # The model step uses only the key for each destination. This guard sees
       # every secret. Values of 8 characters or more must not enter the artifact.
       - name: Validate and seal review handoff
         if: steps.configuration.outputs.enabled == 'true' && steps.existing_review.outputs.should_review == 'true'
@@ -452,13 +514,13 @@ jobs:
           REVIEWBOT_SECRETS: ${{ toJSON(secrets) }} # zizmor: ignore[overprovisioned-secrets] #366 scans every available secret before the artifact upload
           GH_TOKEN: ${{ github.token }}
           REVIEWBOT_RETRIED: ${{ steps.review.outputs.retried }}
-          PULL_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PULL_NUMBER: ${{ needs.prepare.outputs.pull_number }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
           TRUSTED_SHA: ${{ github.workflow_sha }}
           COMMAND: review
         run: |
           set -euo pipefail
-          # Leave the pull-request checkout. Execute only the guard from the
+          # Leave the checkout. Execute only the guard from the
           # immutable trusted workflow revision.
           cd "${RUNNER_TEMP}"
           handoff_guard="${RUNNER_TEMP}/reviewbot-handoff.py"
@@ -485,10 +547,10 @@ jobs:
 
   publish:
     name: Publish pull request review
-    needs: review
+    needs: [prepare, review]
     if: always() && !cancelled() && needs.review.result != 'skipped'
     runs-on: >-
-      ${{ github.repository == 'teramoby/speedle-plus' && github.event.pull_request.head.repo.full_name == github.repository && (github.event.pull_request.user.type == 'User' || github.event.pull_request.user.type == 'Bot') && fromJSON('["self-hosted","speedle-runner"]') || 'ubuntu-24.04' }}
+      ${{ github.repository == 'teramoby/speedle-plus' && needs.prepare.outputs.local_author == 'true' && fromJSON('["self-hosted","speedle-runner"]') || 'ubuntu-24.04' }}
     timeout-minutes: 5
     permissions:
       pull-requests: write
@@ -520,11 +582,11 @@ jobs:
         if: needs.review.result == 'success' && needs.review.outputs.enabled == 'true' && needs.review.outputs.should_review == 'true' && steps.handoff.outcome == 'success'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REVIEWED_COMMIT: ${{ github.event.pull_request.head.sha }}
-          REVIEWED_BASE: ${{ github.event.pull_request.base.sha }}
+          REVIEWED_COMMIT: ${{ needs.prepare.outputs.head_sha }}
+          REVIEWED_BASE: ${{ needs.prepare.outputs.base_sha }}
           SAFE_TO_MERGE: ${{ needs.review.outputs.safe_to_merge }}
-          PULL_NUMBER: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PULL_NUMBER: ${{ needs.prepare.outputs.pull_number }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
           COMMAND: review
         with:
           github-token: ${{ github.token }}
@@ -548,7 +610,7 @@ jobs:
                   report.run_id !== process.env.GITHUB_RUN_ID ||
                   report.run_attempt !== process.env.GITHUB_RUN_ATTEMPT ||
                   report.pull_number !== process.env.PULL_NUMBER ||
-                  String(context.issue.number) !== process.env.PULL_NUMBER ||
+                  !/^[1-9][0-9]*$/.test(process.env.PULL_NUMBER) ||
                   report.head_sha !== process.env.HEAD_SHA ||
                   report.head_sha !== process.env.REVIEWED_COMMIT ||
                   report.command !== process.env.COMMAND) throw new Error();
@@ -580,7 +642,7 @@ jobs:
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: Number(process.env.PULL_NUMBER),
               per_page: 100,
             });
             const existing = reviews.find(
@@ -598,7 +660,7 @@ jobs:
             await github.rest.pulls.createReview({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: Number(process.env.PULL_NUMBER),
               commit_id: commit,
               body,
               event: "COMMENT",
@@ -612,16 +674,15 @@ jobs:
     name: Auto-merge safe dependency update
     # Wait on a hosted runner so a dependency PR never occupies a Speedle host,
     # and group waiters per pull request so no other PR's run can displace one.
-    needs: [review, publish]
+    needs: [prepare, review, publish]
     if: >-
       always() && !cancelled() && needs.review.result == 'success' &&
       (needs.publish.result == 'success' || needs.publish.result == 'skipped') &&
-      github.event.pull_request.user.login == 'dependabot[bot]' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
+      needs.prepare.outputs.dependabot == 'true' &&
       needs.review.outputs.safe_to_merge == 'true'
     runs-on: ubuntu-24.04
     concurrency:
-      group: reviewbot-dependabot-automerge-${{ github.event.pull_request.number }}
+      group: reviewbot-dependabot-automerge-${{ needs.prepare.outputs.pull_number }}
       cancel-in-progress: false
     timeout-minutes: 20
     permissions:
@@ -631,28 +692,31 @@ jobs:
     steps:
       - name: Wait for required CI checks and merge
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        env:
+          PULL_NUMBER: ${{ needs.prepare.outputs.pull_number }}
+          HEAD_SHA: ${{ needs.prepare.outputs.head_sha }}
+          BASE_SHA: ${{ needs.prepare.outputs.base_sha }}
         with:
           github-token: ${{ github.token }}
           script: |
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const pull_number = context.issue.number;
-            const expectedHead = context.payload.pull_request.head.sha;
-            const expectedBase = context.payload.pull_request.base.sha;
+            const pull_number = Number(process.env.PULL_NUMBER);
+            const expectedHead = process.env.HEAD_SHA;
+            const expectedBase = process.env.BASE_SHA;
             const requiredNames = ["lint / execute", "test (file) / execute", "test (etcd) / execute", "build / execute"];
             const deadline = Date.now() + 15 * 60 * 1000;
-
-            if (context.payload.pull_request.user.login !== "dependabot[bot]" ||
-                context.payload.pull_request.head.repo.full_name !== `${owner}/${repo}`) {
-              core.setFailed("Only same-repository Dependabot pull requests may use this merge job.");
-              return;
-            }
 
             while (Date.now() < deadline) {
               const { data: pull } = await github.rest.pulls.get({ owner, repo, pull_number });
               if (pull.state !== "open" || pull.draft || pull.head.sha !== expectedHead ||
                   pull.base.sha !== expectedBase) {
                 core.setFailed("Pull request state, head or base changed while waiting for CI.");
+                return;
+              }
+
+              if (pull.user.login !== "dependabot[bot]" || pull.head.repo?.full_name !== owner + "/" + repo) {
+                core.setFailed("Only same-repository Dependabot pull requests may use this merge job.");
                 return;
               }
 
