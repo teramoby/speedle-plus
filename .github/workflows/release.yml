@@ -149,15 +149,21 @@ jobs:
       # binaries are static where the target allows it and are never installed
       # into a shared GOBIN.
       - name: Build release binaries
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
           rm -rf dist
           mkdir -p dist
+          go_version=$(go env GOVERSION)
+          ldflags="-X main.productVersion=${VERSION#v} -X main.gitCommit=${COMMIT} -X main.goVersion=${go_version}"
           for target in darwin/amd64 darwin/arm64 linux/amd64 linux/arm64; do
             goos=${target%/*}
             goarch=${target#*/}
             for command in spctl speedle-pms speedle-ads; do
-              CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath -o "dist/${command}_${goos}_${goarch}" "./cmd/${command}"
+              CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath -ldflags "${ldflags}" \
+                -o "dist/${command}_${goos}_${goarch}" "./cmd/${command}"
             done
             cp "dist/spctl_${goos}_${goarch}" "dist/speedle-spctl_${goos}_${goarch}"
           done
