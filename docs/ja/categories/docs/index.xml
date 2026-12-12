@@ -6,7 +6,7 @@
     <description>Recent content in Docs on Speedle</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>ja-jp</language>
-    <lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 15:14:11 +0000</lastBuildDate>
     
 	<atom:link href="https://engine.speedle.io/ja/categories/docs/index.xml" rel="self" type="application/rss+xml" />
     
@@ -174,12 +174,12 @@ curl --fail --silent --show-error -H &amp;#39;Content-Type: application/json&amp
       <guid>https://engine.speedle.io/ja/docs/deployment/docker/</guid>
       <description>Speedle は、speedle-pms、speedle-ads、および spctl を含む 1 つのイメージを公開しています。イメージは FROM scratch でビルドされ、UID 65532 として実行され、シェルは含まれていません。最初の引数でプログラムを選択します。
 両方のレジストリに同一のイメージインデックスがあります:
- Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  リリース 1.10.0 では、linux/amd64 および linux/arm64 向けに、両方のレジストリでタグ 1.10.0、1.10、および latest が公開されています。
-イメージのプル docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.io/teramoby/speedle:1.10.0 docker pull はインデックスダイジェストを出力します。1.10.0 の場合、そのダイジェストは両方のレジストリで sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 です。
-タグの選択 1.10.0 はこのリリースを指定します。より新しい 1.10 パッチが公開されると 1.10 が移動します。master の最新コミットから新しいリリースが公開されると latest が移動します。リリースの再試行で同じバージョンダグが再度公開される可能性があるため、タグは不変のビルドではありません。
+ Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  リリース 1.10.1 では、linux/amd64 および linux/arm64 向けに、両方のレジストリでタグ 1.10.1、1.10、および latest が公開されています。
+イメージのプル docker pull docker.io/speedle/speedle:1.10.1 docker pull ghcr.io/teramoby/speedle:1.10.1 docker pull はインデックスダイジェストを出力します。1.10.1 の場合、そのダイジェストは両方のレジストリで sha256:53cadfcaf489591c45c79633a67b0ed91cf60e6669a3822bdd5550b327741042 です。
+タグの選択 1.10.1 はこのリリースを指定します。より新しい 1.10 パッチが公開されると 1.10 が移動します。master の最新コミットから新しいリリースが公開されると latest が移動します。リリースの再試行で同じバージョンダグが再度公開される可能性があるため、タグは不変のビルドではありません。
 インデックスダイジェストを確認するには:
-docker buildx imagetools inspect docker.io/speedle/speedle:1.10.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.0 リリースの場合、両方のレジストリ上の 1.10.0、1.10、および latest はすべて以下を出力します:
-sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 1.10 または latest をデプロイする前に、ダイジェストを再度確認してください。単一のビルドに固定するには、イメージ名に @ とそのダイジェストを組み合わせて使用します（例: docker.</description>
+docker buildx imagetools inspect docker.io/speedle/speedle:1.10.1 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.1 リリースの場合、両方のレジストリ上の 1.10.1、1.10、および latest はすべて以下を出力します:
+sha256:53cadfcaf489591c45c79633a67b0ed91cf60e6669a3822bdd5550b327741042 1.10 または latest をデプロイする前に、ダイジェストを再度確認してください。単一のビルドに固定するには、イメージ名に @ とそのダイジェストを組み合わせて使用します（例: docker.</description>
     </item>
     
     <item>
@@ -450,7 +450,7 @@ TLS は接続を暗号化し、サーバーを認証します。認証された�
     <item>
       <title>デプロイ</title>
       <link>https://engine.speedle.io/ja/docs/deployment/</link>
-      <pubDate>Sat, 14 Nov 2026 10:30:00 +0800</pubDate>
+      <pubDate>Sat, 12 Dec 2026 15:14:11 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/deployment/</guid>
       <description>Speedle は Go アプリケーション内への組み込み、1 つの公開コンテナイメージからの実行、またはスタンドアロンの PMS および ADS サービスとして実行できます。

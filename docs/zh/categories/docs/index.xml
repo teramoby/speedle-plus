@@ -6,7 +6,7 @@
     <description>Recent content in Docs on Speedle</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 21 Nov 2026 00:00:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 15:14:11 +0000</lastBuildDate>
     
 	<atom:link href="https://engine.speedle.io/zh/categories/docs/index.xml" rel="self" type="application/rss+xml" />
     
@@ -180,12 +180,12 @@ curl --fail --silent --show-error -H &amp;#39;Content-Type: application/json&amp
       <guid>https://engine.speedle.io/zh/docs/deployment/docker/</guid>
       <description>Speedle 发布一个镜像，其中包含 speedle-pms、speedle-ads 和 spctl。镜像基于 scratch 构建，以 UID 65532 运行，里面没有 shell。第一个参数决定启动哪个程序。
 两个仓库上的镜像索引相同：
- Docker Hub：docker.io/speedle/speedle GHCR：ghcr.io/teramoby/speedle  1.10.0 在两个仓库都发布了标签 1.10.0、1.10 和 latest，架构为 linux/amd64 和 linux/arm64。
-拉取镜像 docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.io/teramoby/speedle:1.10.0 docker pull 会打印索引摘要。1.10.0 在两个仓库上的摘要都是 sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2。
-选择标签 1.10.0 指向这一次发布。更高的 1.10 补丁发布后，1.10 会跟着移动。从 master 最新提交发布更高版本时，latest 会跟着移动。同一次版本可以再次发布，因此标签不是不可变的构建。
+ Docker Hub：docker.io/speedle/speedle GHCR：ghcr.io/teramoby/speedle  1.10.1 在两个仓库都发布了标签 1.10.1、1.10 和 latest，架构为 linux/amd64 和 linux/arm64。
+拉取镜像 docker pull docker.io/speedle/speedle:1.10.1 docker pull ghcr.io/teramoby/speedle:1.10.1 docker pull 会打印索引摘要。1.10.1 在两个仓库上的摘要都是 sha256:53cadfcaf489591c45c79633a67b0ed91cf60e6669a3822bdd5550b327741042。
+选择标签 1.10.1 指向这一次发布。更高的 1.10 补丁发布后，1.10 会跟着移动。从 master 最新提交发布更高版本时，latest 会跟着移动。同一次版本可以再次发布，因此标签不是不可变的构建。
 查看索引摘要：
-docker buildx imagetools inspect docker.io/speedle/speedle:1.10.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.0 这次发布里，两个仓库上的 1.10.0、1.10 和 latest 都打印：
-sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 部署 1.10 或 latest 之前请再查一次摘要。要固定在同一次构建上，把镜像名写成带 @ 和该摘要的形式，例如 docker.io/speedle/speedle@sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2。</description>
+docker buildx imagetools inspect docker.io/speedle/speedle:1.10.1 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.1 这次发布里，两个仓库上的 1.10.1、1.10 和 latest 都打印：
+sha256:53cadfcaf489591c45c79633a67b0ed91cf60e6669a3822bdd5550b327741042 部署 1.10 或 latest 之前请再查一次摘要。要固定在同一次构建上，把镜像名写成带 @ 和该摘要的形式，例如 docker.io/speedle/speedle@sha256:53cadfcaf489591c45c79633a67b0ed91cf60e6669a3822bdd5550b327741042。</description>
     </item>
     
     <item>
@@ -549,7 +549,7 @@ Oracle Speedle 历史版本 0.1.0 是原项目首次开源的版本，包含策�
     <item>
       <title>部署</title>
       <link>https://engine.speedle.io/zh/docs/deployment/</link>
-      <pubDate>Sat, 14 Nov 2026 10:30:00 +0800</pubDate>
+      <pubDate>Sat, 12 Dec 2026 15:14:11 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/deployment/</guid>
       <description>Speedle 可以嵌入 Go 应用，也可以用一个已发布的容器镜像运行，或者作为独立的 PMS 和 ADS 服务运行。
