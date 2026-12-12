@@ -6,6 +6,13 @@ container image, publishes a GitHub release, and pushes that image. Dispatch it
 from `master`. The `release` environment used by the workflow accepts
 deployments from `master`.
 
+Before creating a new tag, merge the changelog and Helm chart update. Wait
+for **Speedle CI** and **Post-merge regression** to pass on that exact
+`master` commit. The Quick Start test compares the install command in the
+checkout with the highest release tag on GitHub. Publishing the new tag
+while the test is running can make the previous pin fail. Rerunning the
+same checkout still uses the old pin.
+
 ```sh
 gh workflow run release.yml --repo teramoby/speedle-plus \
   --ref master -f version=vX.Y.Z -f commit=<40-character lowercase SHA>
@@ -20,6 +27,13 @@ Re-dispatch the same version and commit to resume a failed run. An existing tag
 is left in place when it already points at that commit. Image tags are
 published again. Release assets are replaced. The workflow does not move a tag
 or create a second GitHub release.
+
+If the new tag is now the highest release version, review the
+[Homebrew updates](#homebrew) and the Quick Start pins. Check the image
+version and digest in every locale of the Deployment and Docker guides
+and regenerate the site after any edits. Merge the guide update before
+other changes land on `master`, then verify that `quick-start` passes in
+**Post-merge regression** on the updated commit.
 
 ## Order
 
