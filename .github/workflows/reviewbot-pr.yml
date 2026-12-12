@@ -1,0 +1,17 @@
+name: ReviewBot PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# This workflow runs at the PR revision. The receiver uses GitHub run metadata.
+permissions: {}
+
+jobs:
+  route:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Record review request
+        run: ':'
