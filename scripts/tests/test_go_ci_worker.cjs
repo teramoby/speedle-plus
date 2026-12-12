@@ -614,6 +614,7 @@ test('merge gate runs real wasm regressions and rejects HTTP/TLS dependencies', 
 // Run the worker step and scripts/ci/run-go-tests.sh against stub go,
 // python3 and node that record their calls and exit with fixture statuses.
 const repoRoot = path.resolve(__dirname, '../..');
+const latestToolchain = 'go1.27.5';
 const recorded = ['STORE_TYPE', 'SPEEDLE_CLI_COVERPROFILE', 'GOTOOLCHAIN', 'RESULTS_DIR', ...cleanKeys, 'PMS_ENDPOINT', 'ADS_ENDPOINT', 'GOPATH'];
 function runSuite(mode, {listExit = 0, failMatching = '', mysqlOnly = false, docker = 'reachable'} = {}) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'speedle-worker-go-'));
@@ -685,7 +686,7 @@ test('gate runs every package once, only store-dependent packages again with etc
     ['-I', 'scripts/ci/coverage.py', 'coverage.out', '--merge', 'coverage-cli.out', '--min-file', 'scripts/ci/coverage-min.txt']);
   assert.deepEqual(records.filter(r => r.tool === 'python3').slice(1).map(r => r.args), [
     ['-I', 'website/tests/check_quick_start.py', '--toolchain', 'go1.27.4'],
-    ['-I', 'website/tests/check_embedded.py', '--toolchain', 'go1.27.4', '--candidate'],
+    ['-I', 'website/tests/check_embedded.py', '--toolchain', latestToolchain, '--candidate'],
     ['-I', 'website/tests/check_docs.py'],
   ]);
   for (const record of allRecords) {
@@ -781,7 +782,7 @@ test('nightly refuses a dispatch whose event payload is missing', () => {
   } finally {fs.rmSync(directory, {recursive: true, force: true});}
 });
 test('nightly runs every suite even after a failure, records checks and fails at the end', () => {
-  const {result, records, checks} = runSuite('nightly', {failMatching: 'go1.27.4'});
+  const {result, records, checks} = runSuite('nightly', {failMatching: latestToolchain});
   assert.equal(result.status, 1);
   assert.equal(goTests(records).length, 0, 'every backend runs through the shared regression engine');
   const file = records.find(r => r.tool === 'python3' && r.args[0] === '-I' && r.args[1] === 'scripts/ci/run-store-tests.py');
@@ -793,12 +794,18 @@ test('nightly runs every suite even after a failure, records checks and fails at
   // The quick start runs on the declared minimum and on the latest release.
   const quickStarts = records.filter(r => r.tool === 'python3' && r.args.includes('website/tests/check_quick_start.py'));
   assert.ok(quickStarts.some(r => r.args.includes('go1.26.0')), 'quick start runs on the declared minimum');
-  assert.ok(quickStarts.some(r => r.args.includes('go1.27.4')), 'quick start runs on the latest release');
+  assert.ok(quickStarts.some(r => r.args.includes(latestToolchain)), 'quick start runs on the latest release');
   assert.match(checks, /^quick-start-go1\.26\.0=0:/m);
-  assert.match(checks, /quick-start-go1\.27\.4=7:/);
+  assert.ok(checks.includes(`quick-start-${latestToolchain}=7:`));
   const govulncheck = records.find(r => r.tool === 'go' && r.args.includes('golang.org/x/vuln/cmd/govulncheck@v1.9.0'));
   assert.ok(govulncheck, 'govulncheck runs in the nightly');
-  assert.equal(govulncheck.env.GOTOOLCHAIN, 'go1.27.4', 'govulncheck runs on the latest toolchain');
+  assert.equal(govulncheck.env.GOTOOLCHAIN, latestToolchain, 'govulncheck runs on the latest toolchain');
+  for (const workflow of ['release', 'image-smoke']) {
+    const yaml = fs.readFileSync(path.join(repoRoot, '.github/workflows', `${workflow}.yml`), 'utf8');
+    const version = yaml.match(/^ +go-version: '([0-9.]+)'$/m);
+    assert.ok(version, `${workflow} pins a Go release`);
+    assert.equal(`go${version[1]}`, govulncheck.env.GOTOOLCHAIN, `${workflow} builds with the scanned toolchain`);
+  }
   assert.match(checks, /mysql-full=0:mysql-full\.log/);
   assert.match(checks, /^etcd-docs=0:etcd-docs\.log$/m);
   assert.match(checks, /^mongodb-docs=0:mongodb-docs\.log$/m);
@@ -847,15 +854,15 @@ test('Docker guide checks use the account docker group the runner process lacks'
 });
 test('weekly tests the current supported Go release, compares benchmarks with the baseline and runs staticcheck', () => {
   const {result, records, checks} = runSuite('weekly'); assert.equal(result.status, 0, result.stderr);
-  assert.equal(goTests(records)[0].env.GOTOOLCHAIN, 'go1.27.4');
+  assert.equal(goTests(records)[0].env.GOTOOLCHAIN, latestToolchain);
   assert.ok(goTests(records).some(r => r.args.includes('feature_stress') && r.args.includes('^TestFeatureLargePolicyRoleSets$')));
   const bench = records.find(r => r.tool === 'python3' && r.args[0] === '-I' && r.args[1] === 'scripts/ci/benchmark.py');
   assert.ok(bench, 'the benchmark comparison runs');
   assert.equal(bench.args[2], '--results');
-  assert.equal(bench.env.GOTOOLCHAIN, 'go1.27.4', 'the benchmark measures the latest toolchain');
+  assert.equal(bench.env.GOTOOLCHAIN, latestToolchain, 'the benchmark measures the latest toolchain');
   const staticcheck = records.find(r => r.tool === 'go' && r.args.some(a => a.includes('staticcheck@v0.8.2')));
   assert.ok(staticcheck, 'staticcheck runs in the weekly job');
-  assert.equal(staticcheck.env.GOTOOLCHAIN, 'go1.27.4', 'staticcheck runs on the latest toolchain');
+  assert.equal(staticcheck.env.GOTOOLCHAIN, latestToolchain, 'staticcheck runs on the latest toolchain');
   assert.match(checks, /^performance=0:performance\.log$/m);
   assert.match(checks, /^staticcheck=0:staticcheck\.log$/m);
   // A performance regression fails the weekly run but not the checks after it.
@@ -1017,7 +1024,7 @@ test('quick content checks select documentation walkthroughs and propagate walkt
           // embedded guide builds published v1.9.0, which needs the latest
           // toolchain until a release declares the new minimum (#484).
           ['-I', commands[0], '--toolchain', 'go1.26.11'],
-          ['-I', commands[1], '--toolchain', 'go1.27.4', '--candidate'],
+          ['-I', commands[1], '--toolchain', latestToolchain, '--candidate'],
           ['test', '-count=1', commands[2]], ['-I', commands[3]],
         ]);
       }

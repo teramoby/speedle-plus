@@ -60,7 +60,7 @@ store_dependent=(./pkg/eval ./cmd/spctl/command)
 # go.mod toolchain; nightly also exercises the documentation guides on both
 # toolchains and weekly rebuilds every package on the latest release.
 minimum_toolchain=go1.26.0
-latest_toolchain=go1.27.4
+latest_toolchain=go1.27.5
 weekly_toolchains=("${latest_toolchain}")
 all_toolchains=("${minimum_toolchain}" "${latest_toolchain}")
 
