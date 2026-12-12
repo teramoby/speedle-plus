@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"maps"
 	"os"
 	"strings"
 	"time"
@@ -52,7 +53,9 @@ func NewMySQLFixture(initial *pms.PolicyStore, overrides ...map[string]interface
 	conf := &cfg.StoreConfig{StoreType: "mysql", StoreProps: map[string]interface{}{
 		mysqlstore.DSNKey: configuration.FormatDSN(), mysqlstore.PollIntervalKey: "20ms", mysqlstore.QueryTimeoutKey: "30s",
 	}}
+	var timeoutSet bool
 	if len(overrides) > 0 {
+		_, timeoutSet = overrides[0][mysqlstore.QueryTimeoutKey]
 		for key, value := range overrides[0] {
 			if key != mysqlstore.DSNKey {
 				conf.StoreProps[key] = value
@@ -67,12 +70,44 @@ func NewMySQLFixture(initial *pms.PolicyStore, overrides ...map[string]interface
 	}
 	f.Store = manager.(*mysqlstore.Store)
 	if initial != nil {
-		if err := f.Store.WritePolicyStore(initial); err != nil {
+		if err := f.seed(initial, timeoutSet); err != nil {
 			f.Close()
 			return nil, err
 		}
 	}
 	return f, nil
+}
+
+func (f *MySQLFixture) seed(initial *pms.PolicyStore, timeoutSet bool) error {
+	props := f.bulkSeedProps(initial, timeoutSet)
+	if props == nil {
+		return f.Store.WritePolicyStore(initial)
+	}
+	writer, err := store.NewStore("mysql", props)
+	if err != nil {
+		return err
+	}
+	defer writer.(*mysqlstore.Store).Close()
+	return writer.WritePolicyStore(initial)
+}
+
+func (f *MySQLFixture) bulkSeedProps(initial *pms.PolicyStore, timeoutSet bool) map[string]interface{} {
+	rows := 0
+	for _, service := range initial.Services {
+		if service != nil {
+			rows += len(service.Policies) + len(service.RolePolicies)
+		}
+	}
+	if timeoutSet || rows < 20_000 {
+		return nil
+	}
+
+	// The 10k policy/role stress fixture runs 20k INSERTs in one transaction.
+	// Give only that setup write extra time. The evaluator keeps its usual store.
+	props := maps.Clone(f.Config.StoreProps)
+	props[mysqlstore.QueryTimeoutKey] = "2m"
+	props[mysqlstore.InitSchemaKey] = false
+	return props
 }
 
 func (f *MySQLFixture) Close() {
