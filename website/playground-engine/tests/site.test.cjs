@@ -469,7 +469,13 @@ const homes = {
   const route = '/' + path.relative(docsRoot, file).split(path.sep).join('/').replace(/index\.html$/, '');
   if (/^\/[0-9a-f]{32}\//.test(route)) continue; // snapshot routes are outside the current-site metadata contract
   const html = fs.readFileSync(file, 'utf8');
-  const lang = route.match(/^\/(ja|ko|es|zh)(?=\/)/)?.[1] || 'en';
+  // The Chinese AAuth draft redirects use a -zh-cn suffix instead of a /zh/ prefix.
+  const draftRedirect = /^\/aauth\/draft-hardt-[a-z0-9-]+-zh-cn\/$/.test(route);
+  if (draftRedirect) {
+   assert.ok(html.includes(`<meta http-equiv="refresh" content="0; url=https://ai.speedle.io${route}">`),
+    `AAuth draft redirects to the matching Speedle AI page: ${route}`);
+  }
+  const lang = draftRedirect ? 'zh' : route.match(/^\/(ja|ko|es|zh)(?=\/)/)?.[1] || 'en';
   const htmlLang = lang === 'zh' ? 'zh-CN' : lang;
   const zh = lang === 'zh';
   assert.ok(html.includes(`<html lang="${htmlLang}">`), `One lang value per language: ${route}`);
