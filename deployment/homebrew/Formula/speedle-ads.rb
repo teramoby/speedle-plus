@@ -13,23 +13,23 @@ class SpeedleAds < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-ads_darwin_arm64"
-      sha256 "5f502780ff9ed2ce7775e434174fbe4234b2916c359ae06ca8c9bff49cc458c2"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-ads_darwin_arm64"
+      sha256 "23e44d6a9de7dbd2e7b03f3672a65900587ceef75bf440a89425c551bf050bfe"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-ads_darwin_amd64"
-      sha256 "39c32ada976cd4a0cef5fd927a460903c94d2f5d9569470d22ec0dcf98a4c630"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-ads_darwin_amd64"
+      sha256 "30a7c1ed13640875515cc33e6f32cd837701887f87ebec1a5207519e0c2925b3"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-ads_linux_arm64"
-      sha256 "97b846b1aa7ec0312efde2a6b8d4d11de023d0327dfeb7161c667e6a21185fc9"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-ads_linux_arm64"
+      sha256 "451f57800d70dc0c6667aa229cc8366d1443ca74eb66dfd85f17b9f100952860"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-ads_linux_amd64"
-      sha256 "3fcd23181c4efbde055c346c87e2914d1cda3dfaf6007f36c553c1e46f1b4282"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-ads_linux_amd64"
+      sha256 "5dbe6de2019d4b86b0c88c4a9e91fd822b27e07e6077d083d812be2f08dfda22"
     end
   end
 

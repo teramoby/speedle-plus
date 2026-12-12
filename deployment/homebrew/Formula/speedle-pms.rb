@@ -13,23 +13,23 @@ class SpeedlePms < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-pms_darwin_arm64"
-      sha256 "b0abbd4d55e58a1b003c79db01062afd8dc2186c07415812b4f7ebf425068123"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-pms_darwin_arm64"
+      sha256 "b828ee3699ec8e64262058d2354ba0ff64fda82766d7351a122accff153c5b70"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-pms_darwin_amd64"
-      sha256 "17d6c2889e2466b960551d040a6a5fe2457768284bf2727b1c5becc9799320e8"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-pms_darwin_amd64"
+      sha256 "25e4100965eeb35fff762ee6d1a982422f22c900722140c6a44d16d5cf4d196b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-pms_linux_arm64"
-      sha256 "909ccfb7924fb5ac996583f457d41b24e6199b6314b00cacebdee75a21d79d0b"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-pms_linux_arm64"
+      sha256 "3f6d43e1f690a308eeb9fe9cca155897c91c19b27c8a0fbf97448f18445d61ce"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/speedle-pms_linux_amd64"
-      sha256 "634c8ebc5ea7a265bc917126ecaff68fefd0aff8813181af84c8bf3dda4e1540"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/speedle-pms_linux_amd64"
+      sha256 "7ef6fb1fa9d74c3de9c577691a12ae3a3cbca935df16edc4d3337dbf4e3bc997"
     end
   end
 
