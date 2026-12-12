@@ -1024,7 +1024,7 @@ test('quick content checks select documentation walkthroughs and propagate walkt
           // embedded guide builds published v1.9.0, which needs the latest
           // toolchain until a release declares the new minimum (#484).
           ['-I', commands[0], '--toolchain', 'go1.26.11'],
-          ['-I', commands[1], '--toolchain', latestToolchain, '--candidate'],
+          ['-I', commands[1], '--toolchain', 'go1.27.4', '--candidate'],
           ['test', '-count=1', commands[2]], ['-I', commands[3]],
         ]);
       }
