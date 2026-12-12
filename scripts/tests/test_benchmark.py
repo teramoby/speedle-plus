@@ -119,6 +119,19 @@ class MainTest(unittest.TestCase):
         listed = subprocess.run(["git", "-C", str(self.repo), "worktree", "list"], capture_output=True, text=True).stdout
         self.assertEqual(len(listed.strip().splitlines()), 1)
 
+    def test_records_each_pair_without_changing_the_median_verdict(self):
+        samples = iter([100, 110, 90, 800, 120, 115])
+        def runner(directory):
+            return f"BenchmarkOne-8  100  {next(samples)} ns/op  10 B/op  1 allocs/op"
+
+        code = benchmark.main(["--results", str(self.results), "--repository", str(self.repo),
+                               "--baseline", self.baseline, "--rounds", "3"], runner=runner)
+        self.assertEqual(code, 0)
+        data = json.loads((self.results / "performance.json").read_text())
+        self.assertEqual([(s["baseline"]["BenchmarkOne"]["ns"], s["candidate"]["BenchmarkOne"]["ns"])
+                          for s in data["samples"]], [(100, 110), (90, 800), (120, 115)])
+        self.assertEqual(data["benchmarks"][0]["candidate"]["ns"], 115)
+
     def test_a_regression_fails(self):
         code, _ = self.run_main({"old": {"One": 100}, "new": {"One": 150}})
         self.assertEqual(code, 1)

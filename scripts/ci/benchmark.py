@@ -152,6 +152,9 @@ def main(argv=None, runner=run_benchmarks):
     (results / "performance.json").write_text(json.dumps({
         "baseline": args.baseline, "candidate": candidate, "runner": runner_name,
         "rounds": args.rounds, "threshold": args.threshold,
+        # Preserve the raw pairs so a noisy median can be investigated later.
+        "samples": [{"baseline": before, "candidate": after}
+                    for before, after in zip(base_runs, cand_runs)],
         "benchmarks": rows, "regressed": regressed, "missing": missing}, indent=2) + "\n")
     print(report)
     return 1 if regressed or missing or not rows else 0
