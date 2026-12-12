@@ -270,15 +270,22 @@ func (p *PolicyEvalImpl) populateContext(ctx *adsapi.RequestContext) (*internalR
 
 	var globalService *RuntimeService
 	if ctx.ServiceName != pms.GlobalService {
-		globalService, _ = p.getService(pms.GlobalService)
+		// A missing global service is normal. Avoid constructing a discarded error.
+		globalService = p.RuntimePolicyStore.RuntimeServices[pms.GlobalService]
 	}
 
+	// Every request has six time fields, resource and action. Even an empty
+	// subject adds groups, which would grow an initially small map.
+	attributeCount := 8 + len(ctx.Attributes)
+	if ctx.Subject != nil {
+		attributeCount++
+	}
 	newCtx := internalRequestContext{
 		Resource:      ctx.Resource,
 		Action:        ctx.Action,
 		Service:       service,
 		GlobalService: globalService,
-		Attributes:    make(map[string]interface{}),
+		Attributes:    make(map[string]interface{}, attributeCount),
 	}
 
 	now := time.Now()
@@ -739,6 +746,24 @@ func (p *PolicyEvalImpl) getGrantedRolesFromService(ctx *internalRequestContext,
 	return finalGrantedRoles, nil
 }
 
+func relatedRole(roles map[string]*Role, name string) *Role {
+	if node := roles[name]; node != nil {
+		return node
+	}
+	node := &Role{Name: name}
+	roles[name] = node
+	return node
+}
+
+// A direct grant typically uses only ParentPrincipals. Keep the other
+// relation sets nil until the first write. Reads and deletes work on nil maps.
+func addRoleRelation(set *map[string]bool, name string) {
+	if *set == nil {
+		*set = make(map[string]bool)
+	}
+	(*set)[name] = true
+}
+
 func updateRelatedRoleMapWithGrantRolePolicy(rolePolicy *pms.RolePolicy, relatedRolesMap map[string]*Role,
 	subjectPrincipalMap map[string]bool, directDeniedRoleMap map[string]bool, grantedRoleMap map[string]bool) []string {
 
@@ -759,24 +784,12 @@ func updateRelatedRoleMapWithGrantRolePolicy(rolePolicy *pms.RolePolicy, related
 
 	for _, role := range rolePolicy.Roles {
 		if _, ok := directDeniedRoleMap[role]; !ok {
-			roleNode, ok := relatedRolesMap[role]
-			if !ok {
-				roleNode = &Role{
-					Name:               role,
-					ParentPrincipals:   make(map[string]bool),
-					ParentRoles:        make(map[string]bool),
-					ChildRoles:         make(map[string]bool),
-					DeniedRoles:        make(map[string]bool),
-					DeniedByRoles:      make(map[string]bool),
-					DeniedByPrincipals: make(map[string]bool),
-				}
-				relatedRolesMap[role] = roleNode
-			}
+			roleNode := relatedRole(relatedRolesMap, role)
 			for _, proleName := range parentRoles {
-				roleNode.ParentRoles[proleName] = true
+				addRoleRelation(&roleNode.ParentRoles, proleName)
 			}
 			for _, pprincipalName := range parentPrincipals {
-				roleNode.ParentPrincipals[pprincipalName] = true
+				addRoleRelation(&roleNode.ParentPrincipals, pprincipalName)
 			}
 			if _, ok := grantedRoleMap[role]; !ok {
 				grantedRoleMap[role] = true
@@ -786,22 +799,10 @@ func updateRelatedRoleMapWithGrantRolePolicy(rolePolicy *pms.RolePolicy, related
 		}
 	}
 	for _, proleName := range parentRoles {
-		parentRoleNode, ok := relatedRolesMap[proleName]
-		if !ok {
-			parentRoleNode = &Role{
-				Name:               proleName,
-				ParentPrincipals:   make(map[string]bool),
-				ParentRoles:        make(map[string]bool),
-				ChildRoles:         make(map[string]bool),
-				DeniedRoles:        make(map[string]bool),
-				DeniedByRoles:      make(map[string]bool),
-				DeniedByPrincipals: make(map[string]bool),
-			}
-			relatedRolesMap[proleName] = parentRoleNode
-		}
+		parentRoleNode := relatedRole(relatedRolesMap, proleName)
 		for _, childRole := range rolePolicy.Roles {
 			if _, ok := directDeniedRoleMap[childRole]; !ok {
-				parentRoleNode.ChildRoles[childRole] = true
+				addRoleRelation(&parentRoleNode.ChildRoles, childRole)
 			}
 		}
 	}
@@ -827,42 +828,18 @@ func updateRelatedRoleMapWithDenyRolePolicy(rolePolicy *pms.RolePolicy, relatedR
 	}
 
 	for _, role := range deniedByRoles {
-		roleNode, ok := relatedRolesMap[role]
-		if !ok {
-			roleNode = &Role{
-				Name:               role,
-				ParentPrincipals:   make(map[string]bool),
-				ParentRoles:        make(map[string]bool),
-				ChildRoles:         make(map[string]bool),
-				DeniedRoles:        make(map[string]bool),
-				DeniedByRoles:      make(map[string]bool),
-				DeniedByPrincipals: make(map[string]bool),
-			}
-			relatedRolesMap[role] = roleNode
-		}
+		roleNode := relatedRole(relatedRolesMap, role)
 		for _, deniedRole := range rolePolicy.Roles {
-			roleNode.DeniedRoles[deniedRole] = true
+			addRoleRelation(&roleNode.DeniedRoles, deniedRole)
 		}
 	}
 	for _, role := range rolePolicy.Roles {
-		roleNode, ok := relatedRolesMap[role]
-		if !ok {
-			roleNode = &Role{
-				Name:               role,
-				ParentPrincipals:   make(map[string]bool),
-				ParentRoles:        make(map[string]bool),
-				ChildRoles:         make(map[string]bool),
-				DeniedRoles:        make(map[string]bool),
-				DeniedByRoles:      make(map[string]bool),
-				DeniedByPrincipals: make(map[string]bool),
-			}
-			relatedRolesMap[role] = roleNode
-		}
+		roleNode := relatedRole(relatedRolesMap, role)
 		for _, deniedByRole := range deniedByRoles {
-			roleNode.DeniedByRoles[deniedByRole] = true
+			addRoleRelation(&roleNode.DeniedByRoles, deniedByRole)
 		}
 		for _, deniedByPrincipal := range deniedByPrincipals {
-			roleNode.DeniedByPrincipals[deniedByPrincipal] = true
+			addRoleRelation(&roleNode.DeniedByPrincipals, deniedByPrincipal)
 		}
 
 		if len(deniedByPrincipals) > 0 {

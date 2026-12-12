@@ -28,7 +28,7 @@ BASELINE = "8fb1481d715e476242a991d391778b4334763afd"
 ROUNDS = 5
 THRESHOLD = 0.20
 PACKAGE = "./benchmarks/"
-LINE = re.compile(r"^(Benchmark\S+?)(?:-\d+)?\s+\d+\s+([\d.]+) ns/op(?:\s+([\d.]+) B/op)?(?:\s+([\d.]+) allocs/op)?")
+LINE = re.compile(r"^(Benchmark\S+?)(?:-\d+)?\s+(\d+)\s+([\d.]+) ns/op(?:\s+([\d.]+) B/op)?(?:\s+([\d.]+) allocs/op)?")
 
 
 def parse(output):
@@ -37,8 +37,9 @@ def parse(output):
     for line in output.splitlines():
         match = LINE.match(line.strip())
         if match:
-            name, ns, size, allocs = match.groups()
-            results[name] = {"ns": float(ns), "bytes": float(size or 0), "allocs": float(allocs or 0)}
+            name, iterations, ns, size, allocs = match.groups()
+            results[name] = {"ns": float(ns), "bytes": float(size or 0), "allocs": float(allocs or 0),
+                             "iterations": int(iterations)}
     return results
 
 
@@ -152,7 +153,7 @@ def main(argv=None, runner=run_benchmarks):
     (results / "performance.json").write_text(json.dumps({
         "baseline": args.baseline, "candidate": candidate, "runner": runner_name,
         "rounds": args.rounds, "threshold": args.threshold,
-        # Preserve the raw pairs so a noisy median can be investigated later.
+        # Include Go's calibrated iteration counts in the raw pairs only.
         "samples": [{"baseline": before, "candidate": after}
                     for before, after in zip(base_runs, cand_runs)],
         "benchmarks": rows, "regressed": regressed, "missing": missing}, indent=2) + "\n")

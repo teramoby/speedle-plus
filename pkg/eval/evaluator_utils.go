@@ -89,26 +89,18 @@ func denyOverwriteCombiner(grantedPolicies []*pms.Policy, deniedPolicies []*pms.
 }
 
 func updateSubjectWithBuiltInRoles(s *subject) {
-	principals := []string{"role:" + adsapi.BuiltIn_Role_Everyone}
-	if s == nil {
+	// Include the two built-ins and leave room for the first granted role.
+	count := len(s.Users) + len(s.Entities) + len(s.Groups)
+	principals := make([]string, 0, count+3)
+	principals = append(principals, "role:"+adsapi.BuiltIn_Role_Everyone)
+	if count == 0 {
 		principals = append(principals, "role:"+adsapi.BuiltIn_Role_Anonymous)
 	} else {
-		if len(s.Users) == 0 && len(s.Groups) == 0 && len(s.Entities) == 0 {
-			principals = append(principals, "role:"+adsapi.BuiltIn_Role_Anonymous)
-		} else {
-			if len(s.Users) != 0 {
-				principals = append(principals, s.Users...)
-			}
-			if len(s.Entities) != 0 {
-				principals = append(principals, s.Entities...)
-			}
-
-			principals = append(principals, "role:"+adsapi.BuiltIn_Role_Authenticated)
-		}
-
+		principals = append(principals, s.Users...)
+		principals = append(principals, s.Entities...)
+		principals = append(principals, "role:"+adsapi.BuiltIn_Role_Authenticated)
 		principals = append(principals, s.Groups...)
 	}
-
 	s.Principals = principals
 }
 
