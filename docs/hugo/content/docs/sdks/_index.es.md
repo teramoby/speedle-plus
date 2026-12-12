@@ -16,7 +16,7 @@ Los SDK de Speedle son bibliotecas cliente para la API de decisiones `POST /auth
 
 ## Paquetes
 
-Los seis SDK están publicados: el módulo de Go está en v1.9.1 y los otros cinco en 1.9.0. Cada página de lenguaje muestra el comando de instalación correspondiente.
+La versión 1.10.0 de los seis SDK ya está disponible. Cada página de lenguaje muestra el comando de instalación correspondiente.
 
 - [Java](/es/docs/sdks/java/): Maven Central `io.speedle:speedle-sdk`, publicado.
 - [Python](/es/docs/sdks/python/): PyPI `speedle`, publicado.

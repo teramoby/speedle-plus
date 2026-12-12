@@ -118,7 +118,7 @@ curl --fail --silent --show-error -H &amp;#39;Content-Type: application/json&amp
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/sdks/java/</guid>
-      <description>Maven または Gradle で io.speedle:speedle-sdk 1.9.0 を追加し、ローカルの Speedle に対して isAllowed と check を呼び出します。</description>
+      <description>Maven または Gradle で io.speedle:speedle-sdk 1.10.0 を追加し、ローカルの Speedle に対して isAllowed と check を呼び出します。</description>
     </item>
     
     <item>
@@ -199,7 +199,7 @@ XACML モデルに詳しい方であれば、ポリシー管理サービス (PMS
 公式インストール手順 に従って Go をインストールし、バージョンを確認します:
 go version Go は GOROOT とデフォルトの GOPATH を自動的に構成します。カスタム値は不要です。以下のどちらの手順でも、3つの実行可能ファイルが bin ディレクトリに配置されます。
 Speedle のインストール どちらか1つのルートを選択してください: ルート A は最新リリースをインストールし、ルート B は現在のソースコードからビルドします。ガイドの残りの部分では ./bin/... を使用し、どちらのルートでも同様に動作します。
-ルート A: 最新リリースのインストール GOBIN=&amp;#34;$PWD/bin&amp;#34; go install github.com/teramoby/speedle-plus/cmd/...@v1.9.0 ls bin GOBIN により、実行可能ファイルがこのディレクトリの bin フォルダー内に保持されます。指定しない場合、Go は $(go env GOPATH)/bin に書き込みます。v1.9.0 は執筆時点での最新リリースタグです。go install はタグ付けされたソースからビルドし、Go チェックサムデータベースと照合して検証します。</description>
+ルート A: 最新リリースのインストール GOBIN=&amp;#34;$PWD/bin&amp;#34; go install github.com/teramoby/speedle-plus/cmd/...@v1.10.0 ls bin GOBIN により、実行可能ファイルがこのディレクトリの bin フォルダー内に保持されます。指定しない場合、Go は $(go env GOPATH)/bin に書き込みます。v1.10.0 は執筆時点での最新リリースタグです。go install はタグ付けされたソースからビルドし、Go チェックサムデータベースと照合して検証します。</description>
     </item>
     
     <item>
@@ -267,12 +267,12 @@ API キーを作成する API キー を開き、前後の空白を除いて 1�
       <guid>https://engine.speedle.io/ja/docs/deployment/docker/</guid>
       <description>Speedle は、speedle-pms、speedle-ads、および spctl を含む 1 つのイメージを公開しています。イメージは FROM scratch でビルドされ、UID 65532 として実行され、シェルは含まれていません。最初の引数でプログラムを選択します。
 両方のレジストリに同一のイメージインデックスがあります:
- Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  リリース 1.9.0 では、linux/amd64 および linux/arm64 向けに、両方のレジストリでタグ 1.9.0、1.9、および latest が公開されています。
-イメージのプル docker pull docker.io/speedle/speedle:1.9.0 docker pull ghcr.io/teramoby/speedle:1.9.0 docker pull はインデックスダイジェストを出力します。1.9.0 の場合、そのダイジェストは両方のレジストリで sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c です。
-タグの選択 1.9.0 はこのリリースを指定します。より新しい 1.9 パッチが公開されると 1.9 が移動します。master の最新コミットから新しいリリースが公開されると latest が移動します。リリースの再試行で同じバージョンダグが再度公開される可能性があるため、タグは不変のビルドではありません。
+ Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  リリース 1.10.0 では、linux/amd64 および linux/arm64 向けに、両方のレジストリでタグ 1.10.0、1.10、および latest が公開されています。
+イメージのプル docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.io/teramoby/speedle:1.10.0 docker pull はインデックスダイジェストを出力します。1.10.0 の場合、そのダイジェストは両方のレジストリで sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 です。
+タグの選択 1.10.0 はこのリリースを指定します。より新しい 1.10 パッチが公開されると 1.10 が移動します。master の最新コミットから新しいリリースが公開されると latest が移動します。リリースの再試行で同じバージョンダグが再度公開される可能性があるため、タグは不変のビルドではありません。
 インデックスダイジェストを確認するには:
-docker buildx imagetools inspect docker.io/speedle/speedle:1.9.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.9.0 リリースの場合、両方のレジストリ上の 1.9.0、1.9、および latest はすべて以下を出力します:
-sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c 1.9 または latest をデプロイする前に、ダイジェストを再度確認してください。単一のビルドに固定するには、イメージ名に @ とそのダイジェストを組み合わせて使用します（例: docker.</description>
+docker buildx imagetools inspect docker.io/speedle/speedle:1.10.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.0 リリースの場合、両方のレジストリ上の 1.10.0、1.10、および latest はすべて以下を出力します:
+sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 1.10 または latest をデプロイする前に、ダイジェストを再度確認してください。単一のビルドに固定するには、イメージ名に @ とそのダイジェストを組み合わせて使用します（例: docker.</description>
     </item>
     
     <item>
@@ -281,7 +281,7 @@ sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c 1.9 ま�
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/sdks/python/</guid>
-      <description>pip または uv で speedle 1.9.0 をインストールし、ローカルの Speedle に対して is_allowed と check を呼び出します。</description>
+      <description>pip または uv で speedle 1.10.0 をインストールし、ローカルの Speedle に対して is_allowed と check を呼び出します。</description>
     </item>
     
     <item>
@@ -322,7 +322,7 @@ grant role AdminRole borrow books この操作を許可する各サービスで�
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/sdks/go/</guid>
-      <description>go get で github.com/teramoby/speedle-sdk/go v1.9.1 を追加し、ローカルの Speedle に対して IsAllowed と Check を呼び出します。</description>
+      <description>go get で github.com/teramoby/speedle-sdk/go v1.10.0 を追加し、ローカルの Speedle に対して IsAllowed と Check を呼び出します。</description>
     </item>
     
     <item>
@@ -413,7 +413,7 @@ grant user user1 read book 上記の認可は、from github、from IDCS.tenant01
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/sdks/dotnet/</guid>
-      <description>dotnet add package で Speedle.Sdk 1.9.0 を追加し、ローカルの Speedle に対して IsAllowedAsync と CheckAsync を呼び出します。</description>
+      <description>dotnet add package で Speedle.Sdk 1.10.0 を追加し、ローカルの Speedle に対して IsAllowedAsync と CheckAsync を呼び出します。</description>
     </item>
     
     <item>
@@ -433,7 +433,7 @@ grant user user1 read book 上記の認可は、from github、from IDCS.tenant01
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/ja/docs/sdks/rust/</guid>
-      <description>cargo add で speedle 1.9.0 クレートを追加し、ローカルの Speedle に対して is_allowed と check を呼び出します。</description>
+      <description>cargo add で speedle 1.10.0 クレートを追加し、ローカルの Speedle に対して is_allowed と check を呼び出します。</description>
     </item>
     
     <item>

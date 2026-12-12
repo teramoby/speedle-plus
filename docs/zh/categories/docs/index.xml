@@ -101,7 +101,7 @@ printf &amp;#39;{}\n&amp;#39; &amp;gt; docs-policies.json 终端一启动 PMS，
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/sdks/java/</guid>
-      <description>用 Maven 或 Gradle 添加 io.speedle:speedle-sdk 1.9.0，再向本地 Speedle 调用 isAllowed 与 check。</description>
+      <description>用 Maven 或 Gradle 添加 io.speedle:speedle-sdk 1.10.0，再向本地 Speedle 调用 isAllowed 与 check。</description>
     </item>
     
     <item>
@@ -180,12 +180,12 @@ curl --fail --silent --show-error -H &amp;#39;Content-Type: application/json&amp
       <guid>https://engine.speedle.io/zh/docs/deployment/docker/</guid>
       <description>Speedle 发布一个镜像，其中包含 speedle-pms、speedle-ads 和 spctl。镜像基于 scratch 构建，以 UID 65532 运行，里面没有 shell。第一个参数决定启动哪个程序。
 两个仓库上的镜像索引相同：
- Docker Hub：docker.io/speedle/speedle GHCR：ghcr.io/teramoby/speedle  1.9.0 在两个仓库都发布了标签 1.9.0、1.9 和 latest，架构为 linux/amd64 和 linux/arm64。
-拉取镜像 docker pull docker.io/speedle/speedle:1.9.0 docker pull ghcr.io/teramoby/speedle:1.9.0 docker pull 会打印索引摘要。1.9.0 在两个仓库上的摘要都是 sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c。
-选择标签 1.9.0 指向这一次发布。更高的 1.9 补丁发布后，1.9 会跟着移动。从 master 最新提交发布更高版本时，latest 会跟着移动。同一次版本可以再次发布，因此标签不是不可变的构建。
+ Docker Hub：docker.io/speedle/speedle GHCR：ghcr.io/teramoby/speedle  1.10.0 在两个仓库都发布了标签 1.10.0、1.10 和 latest，架构为 linux/amd64 和 linux/arm64。
+拉取镜像 docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.io/teramoby/speedle:1.10.0 docker pull 会打印索引摘要。1.10.0 在两个仓库上的摘要都是 sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2。
+选择标签 1.10.0 指向这一次发布。更高的 1.10 补丁发布后，1.10 会跟着移动。从 master 最新提交发布更高版本时，latest 会跟着移动。同一次版本可以再次发布，因此标签不是不可变的构建。
 查看索引摘要：
-docker buildx imagetools inspect docker.io/speedle/speedle:1.9.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.9.0 这次发布里，两个仓库上的 1.9.0、1.9 和 latest 都打印：
-sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c 部署 1.9 或 latest 之前请再查一次摘要。要固定在同一次构建上，把镜像名写成带 @ 和该摘要的形式，例如 docker.io/speedle/speedle@sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c。</description>
+docker buildx imagetools inspect docker.io/speedle/speedle:1.10.0 --format &amp;#39;{{.Manifest.Digest}}&amp;#39; 1.10.0 这次发布里，两个仓库上的 1.10.0、1.10 和 latest 都打印：
+sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2 部署 1.10 或 latest 之前请再查一次摘要。要固定在同一次构建上，把镜像名写成带 @ 和该摘要的形式，例如 docker.io/speedle/speedle@sha256:45899876e13abead92c6a76e240b77a171df39691e3dda3bec671923a7661eb2。</description>
     </item>
     
     <item>
@@ -194,7 +194,7 @@ sha256:f20947fc15fb342dbafe93403df99f909795ad66ac0866fd9252611268791d2c 部署 1
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/sdks/python/</guid>
-      <description>用 pip 或 uv 安装 speedle 1.9.0，再向本地 Speedle 调用 is_allowed 与 check。</description>
+      <description>用 pip 或 uv 安装 speedle 1.10.0，再向本地 Speedle 调用 is_allowed 与 check。</description>
     </item>
     
     <item>
@@ -281,7 +281,7 @@ idd 是主体所属的身份域，也就是应用在哪个命名空间里完成�
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/sdks/go/</guid>
-      <description>用 go get 添加 github.com/teramoby/speedle-sdk/go v1.9.1，再向本地 Speedle 调用 IsAllowed 与 Check。</description>
+      <description>用 go get 添加 github.com/teramoby/speedle-sdk/go v1.10.0，再向本地 Speedle 调用 IsAllowed 与 Check。</description>
     </item>
     
     <item>
@@ -360,7 +360,7 @@ printf &amp;#39;{}\n&amp;#39; &amp;gt; docs-policies.json 终端一启动 PMS，
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/sdks/dotnet/</guid>
-      <description>用 dotnet add package 添加 Speedle.Sdk 1.9.0，再向本地 Speedle 调用 IsAllowedAsync 与 CheckAsync。</description>
+      <description>用 dotnet add package 添加 Speedle.Sdk 1.10.0，再向本地 Speedle 调用 IsAllowedAsync 与 CheckAsync。</description>
     </item>
     
     <item>
@@ -369,7 +369,7 @@ printf &amp;#39;{}\n&amp;#39; &amp;gt; docs-policies.json 终端一启动 PMS，
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/zh/docs/sdks/rust/</guid>
-      <description>用 cargo add 添加 speedle 1.9.0，再向本地 Speedle 调用 is_allowed 与 check。</description>
+      <description>用 cargo add 添加 speedle 1.10.0，再向本地 Speedle 调用 is_allowed 与 check。</description>
     </item>
     
     <item>
@@ -426,9 +426,9 @@ gRPC API  PMS proto：pb.PolicyManager ADS proto：pb.Evaluator  客户端必须
       
       <guid>https://engine.speedle.io/zh/docs/sdks/</guid>
       <description>Speedle SDK 是决策 API POST /authz-check/v1/is-allowed 的客户端库，可用于自托管的 Speedle ADS。每个语言页面说明如何添加软件包，并分别给出自托管场景下经过实测的完整程序。源代码和完整参考见 teramoby/speedle-sdk。这些示例要调用的 PMS 和 ADS，见部署和Docker 镜像。
-软件包 六个 SDK 均已发布：Go 模块为 v1.9.1，其余五个为 1.9.0。安装命令见各语言页面。
+软件包 六个 SDK 均已发布 1.10.0 版。安装命令见各语言页面。
  Java：Maven Central io.speedle:speedle-sdk，已发布。 Python：PyPI speedle，已发布。 Go：Go 模块 github.com/teramoby/speedle-sdk/go，已发布。 C#/.NET：NuGet Speedle.Sdk，已发布。 Rust：crates.io speedle，已发布。 Node.js / TypeScript：npm @speedle/sdk，已发布。  运行时支持 每个 SDK 都支持以 2026-11-19 为终点的三年内发布的语言或运行时版本，更早的版本也可能可用。声明的最低版本以及 CI 构建和测试的版本见 speedle-sdk README。
-   SDK 最低版本 CI 测试版本     Go Go 1.22 1.22、1.27   Python Python 3.10 3.</description>
+   SDK 最低版本 CI 测试版本     Go Go 1.22 1.22、1.27   Python Python 3.10 3.10、3.11、3.12、3.13、3.14、3.15   Node.</description>
     </item>
     
     <item>

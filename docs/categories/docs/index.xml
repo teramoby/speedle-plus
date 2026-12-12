@@ -80,7 +80,7 @@ Create a service and a policy Open the Service workspace, enter books, and choos
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/java/</guid>
-      <description>Add io.speedle:speedle-sdk 1.9.0 with Maven or Gradle, then call isAllowed and check against a local Speedle.</description>
+      <description>Add io.speedle:speedle-sdk 1.10.0 with Maven or Gradle, then call isAllowed and check against a local Speedle.</description>
     </item>
     
     <item>
@@ -141,8 +141,8 @@ Security and endpoint configuration. This is a contract reference, not a backend
       <guid>https://engine.speedle.io/docs/deployment/docker/</guid>
       <description>Speedle publishes one image that contains speedle-pms, speedle-ads and spctl. The image is built FROM scratch, runs as UID 65532, and has no shell. The first argument selects the program.
 The same image index is on both registries:
- Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  Release 1.9.0 publishes the tags 1.9.0, 1.9 and latest on both registries, for linux/amd64 and linux/arm64.
-Pull the image docker pull docker.io/speedle/speedle:1.9.0 docker pull ghcr.</description>
+ Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  Release 1.10.0 publishes the tags 1.10.0, 1.10 and latest on both registries, for linux/amd64 and linux/arm64.
+Pull the image docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.</description>
     </item>
     
     <item>
@@ -170,7 +170,7 @@ First ask me which open-source authorization projects I want to compare with Spe
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/python/</guid>
-      <description>Install speedle 1.9.0 with pip or uv, then call is_allowed and check against a local Speedle.</description>
+      <description>Install speedle 1.10.0 with pip or uv, then call is_allowed and check against a local Speedle.</description>
     </item>
     
     <item>
@@ -240,7 +240,7 @@ Before running the examples Build ./bin/spctl, ./bin/speedle-pms and ./bin/speed
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/go/</guid>
-      <description>Add github.com/teramoby/speedle-sdk/go v1.9.1 with go get, then call IsAllowed and Check against a local Speedle.</description>
+      <description>Add github.com/teramoby/speedle-sdk/go v1.10.0 with go get, then call IsAllowed and Check against a local Speedle.</description>
     </item>
     
     <item>
@@ -289,7 +289,7 @@ Represent domains in policies and requests grant user user1 from github read boo
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/dotnet/</guid>
-      <description>Add Speedle.Sdk 1.9.0 with dotnet add package, then call IsAllowedAsync and CheckAsync against a local Speedle.</description>
+      <description>Add Speedle.Sdk 1.10.0 with dotnet add package, then call IsAllowedAsync and CheckAsync against a local Speedle.</description>
     </item>
     
     <item>
@@ -298,7 +298,7 @@ Represent domains in policies and requests grant user user1 from github read boo
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/docs/sdks/rust/</guid>
-      <description>Add the speedle 1.9.0 crate with cargo add, then call is_allowed and check against a local Speedle.</description>
+      <description>Add the speedle 1.10.0 crate with cargo add, then call is_allowed and check against a local Speedle.</description>
     </item>
     
     <item>
@@ -410,7 +410,7 @@ Security and endpoint configuration. This is a contract reference, not a backend
       
       <guid>https://engine.speedle.io/docs/sdks/</guid>
       <description>The Speedle SDKs are client libraries for the decision API POST /authz-check/v1/is-allowed. They work with a self-hosted Speedle ADS. Each language page shows how to add the package and gives a complete, tested program for a self-hosted ADS. The source and the full reference are in teramoby/speedle-sdk. To run PMS and ADS for these examples, see Deployment and the Docker image.
-Packages All six SDKs are published: the Go module is v1.</description>
+Packages All six SDKs are available at version 1.</description>
     </item>
     
     <item>

@@ -120,7 +120,7 @@ Iniciar un ejemplo local reproducible Compile los binarios mediante el Inicio r�
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/es/docs/sdks/java/</guid>
-      <description>Añada io.speedle:speedle-sdk 1.9.0 con Maven o Gradle, y luego llame a isAllowed y check frente a un Speedle local.</description>
+      <description>Añada io.speedle:speedle-sdk 1.10.0 con Maven o Gradle, y luego llame a isAllowed y check frente a un Speedle local.</description>
     </item>
     
     <item>
@@ -181,7 +181,7 @@ Primero pregúnteme qué proyectos de autorización de código abierto quiero co
       <guid>https://engine.speedle.io/es/docs/deployment/docker/</guid>
       <description>Speedle publica una imagen que contiene speedle-pms, speedle-ads y spctl. La imagen se compila FROM scratch, se ejecuta como UID 65532 y no contiene ningún shell. El primer argumento selecciona el programa a ejecutar.
 El mismo índice de imágenes está disponible en ambos registros:
- Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  La versión 1.9.0 publica las etiquetas 1.9.0, 1.9 y latest en ambos registros, para las arquitecturas linux/amd64 y linux/arm64.</description>
+ Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  La versión 1.10.0 publica las etiquetas 1.10.0, 1.10 y latest en ambos registros, para las arquitecturas linux/amd64 y linux/arm64.</description>
     </item>
     
     <item>
@@ -199,7 +199,7 @@ El mismo índice de imágenes está disponible en ambos registros:
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/es/docs/sdks/python/</guid>
-      <description>Instale speedle 1.9.0 con pip o uv, y luego llame a is_allowed y check frente a un Speedle local.</description>
+      <description>Instale speedle 1.10.0 con pip o uv, y luego llame a is_allowed y check frente a un Speedle local.</description>
     </item>
     
     <item>
@@ -258,7 +258,7 @@ Antes de ejecutar los ejemplos Compile .</description>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/es/docs/sdks/go/</guid>
-      <description>Añada github.com/teramoby/speedle-sdk/go v1.9.1 con go get, y llame a IsAllowed y Check frente a un Speedle local.</description>
+      <description>Añada github.com/teramoby/speedle-sdk/go v1.10.0 con go get, y llame a IsAllowed y Check frente a un Speedle local.</description>
     </item>
     
     <item>
@@ -296,7 +296,7 @@ brew tap teramoby/tap brew trust teramoby/tap brew install teramoby/tap/spctl La
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/es/docs/sdks/dotnet/</guid>
-      <description>Añada Speedle.Sdk 1.9.0 con dotnet add package, y luego llame a IsAllowedAsync y CheckAsync frente a un Speedle local.</description>
+      <description>Añada Speedle.Sdk 1.10.0 con dotnet add package, y luego llame a IsAllowedAsync y CheckAsync frente a un Speedle local.</description>
     </item>
     
     <item>
@@ -305,7 +305,7 @@ brew tap teramoby/tap brew trust teramoby/tap brew install teramoby/tap/spctl La
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://engine.speedle.io/es/docs/sdks/rust/</guid>
-      <description>Añada el crate speedle 1.9.0 con cargo add, y luego llame a is_allowed y check frente a un Speedle local.</description>
+      <description>Añada el crate speedle 1.10.0 con cargo add, y luego llame a is_allowed y check frente a un Speedle local.</description>
     </item>
     
     <item>
@@ -414,7 +414,7 @@ Configuración del registro Se conservan las opciones --log-* y --auditlog-*, la
       
       <guid>https://engine.speedle.io/es/docs/sdks/</guid>
       <description>Los SDK de Speedle son bibliotecas cliente para la API de decisiones POST /authz-check/v1/is-allowed. Funcionan con un Speedle ADS autohospedado. Cada página de lenguaje muestra cómo agregar el paquete y proporciona un programa completo y probado para el entorno autohospedado. El código fuente y la referencia completa se encuentran en teramoby/speedle-sdk. Para ejecutar PMS y ADS para estos ejemplos, consulte Despliegue y la Imagen de Docker.
-Paquetes Los seis SDK están publicados: el módulo de Go está en v1.</description>
+Paquetes La versión 1.</description>
     </item>
     
     <item>

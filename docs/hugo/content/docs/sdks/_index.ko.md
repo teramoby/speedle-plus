@@ -16,7 +16,7 @@ Speedle SDK는 결정 API `POST /authz-check/v1/is-allowed`의 클라이언트 �
 
 ## 패키지
 
-6개 SDK는 모두 게시되어 있습니다. Go 모듈은 v1.9.1이고 나머지 5개는 1.9.0입니다. 각 언어별 설치 명령은 해당 페이지에 나와 있습니다.
+6개 SDK 모두 1.10.0 버전으로 출시되었습니다. 각 언어별 설치 명령은 해당 페이지에 나와 있습니다.
 
 - [Java](/docs/sdks/java/): Maven Central `io.speedle:speedle-sdk`, 게시 완료.
 - [Python](/docs/sdks/python/): PyPI `speedle`, 게시 완료.
