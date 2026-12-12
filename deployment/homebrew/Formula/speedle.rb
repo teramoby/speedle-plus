@@ -5,8 +5,8 @@
 class Speedle < Formula
   desc "Authorization services and command-line tool for Speedle"
   homepage "https://engine.speedle.io"
-  url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.0/checksums.txt"
-  sha256 "e7df7e7270326af193a778899c057062ae9420a82c53fe89078ff7aed5805956"
+  url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/checksums.txt"
+  sha256 "90108e8d64b0c512de16707828938f7e6d865283ff3438f84b72afb21529f3fd"
   license "UPL-1.0"
 
   livecheck do

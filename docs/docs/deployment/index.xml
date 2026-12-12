@@ -6,7 +6,7 @@
     <description>Recent content in Deployment on Speedle</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 14 Nov 2026 10:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 15:14:11 +0000</lastBuildDate>
     
 	<atom:link href="https://engine.speedle.io/docs/deployment/index.xml" rel="self" type="application/rss+xml" />
     
@@ -30,8 +30,8 @@ Prerequisites Use Linux or macOS with a shell and Go 1.</description>
       <guid>https://engine.speedle.io/docs/deployment/docker/</guid>
       <description>Speedle publishes one image that contains speedle-pms, speedle-ads and spctl. The image is built FROM scratch, runs as UID 65532, and has no shell. The first argument selects the program.
 The same image index is on both registries:
- Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  Release 1.10.0 publishes the tags 1.10.0, 1.10 and latest on both registries, for linux/amd64 and linux/arm64.
-Pull the image docker pull docker.io/speedle/speedle:1.10.0 docker pull ghcr.</description>
+ Docker Hub: docker.io/speedle/speedle GHCR: ghcr.io/teramoby/speedle  Release 1.10.1 publishes the tags 1.10.1, 1.10 and latest on both registries, for linux/amd64 and linux/arm64.
+Pull the image docker pull docker.io/speedle/speedle:1.10.1 docker pull ghcr.</description>
     </item>
     
     <item>

@@ -8,7 +8,7 @@ linksection = true
 tocheading = "h2"
 categories = ["docs"]
 bref = "Embedded mode, the Docker image, Homebrew, source builds, and standalone PMS and ADS services."
-lastmod = 2026-11-14T10:30:00+08:00
+lastmod = 2026-12-12T15:14:11+00:00
 +++
 
 Speedle runs inside a Go application, from one published container image, or as standalone PMS and ADS services.
@@ -155,11 +155,11 @@ spec:
       targetPort: 6734
 ```
 
-Set `SPEEDLE_IMAGE` to the exact image you deploy, for example `docker.io/speedle/speedle:1.10.0` or an image with a `@sha256:` digest. The block below keeps a value you set and otherwise defaults to `1.10.0`; keep port-forward running while using Quick Start clients:
+Set `SPEEDLE_IMAGE` to the exact image you deploy, for example `docker.io/speedle/speedle:1.10.1` or an image with a `@sha256:` digest. The block below keeps a value you set and otherwise defaults to `1.10.1`; keep port-forward running while using Quick Start clients:
 
 <!-- deployment-template: apply -->
 ```bash
-SPEEDLE_IMAGE="${SPEEDLE_IMAGE:-docker.io/speedle/speedle:1.10.0}"
+SPEEDLE_IMAGE="${SPEEDLE_IMAGE:-docker.io/speedle/speedle:1.10.1}"
 sed "s|<speedle-image>|$SPEEDLE_IMAGE|g" speedle-dev.yaml | kubectl apply -f -
 kubectl rollout status deployment/speedle-dev
 kubectl port-forward service/speedle-dev 6733:6733 6734:6734

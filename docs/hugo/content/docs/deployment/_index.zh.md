@@ -8,7 +8,7 @@ linksection = true
 tocheading = "h2"
 categories = ["docs"]
 bref = "嵌入模式、Docker 镜像、Homebrew、源码构建，以及独立的 PMS 和 ADS。"
-lastmod = 2026-11-14T10:30:00+08:00
+lastmod = 2026-12-12T15:14:11+00:00
 +++
 
 Speedle 可以嵌入 Go 应用，也可以用一个已发布的容器镜像运行，或者作为独立的 PMS 和 ADS 服务运行。
@@ -155,11 +155,11 @@ spec:
       targetPort: 6734
 ```
 
-将 `SPEEDLE_IMAGE` 设置为实际部署的完整映像，例如 `docker.io/speedle/speedle:1.10.0`，或带 `@sha256:` 摘要的映像。下面的命令会保留已设置的值，未设置时默认使用 `1.10.0`；使用快速入门客户端时保持端口转发运行：
+将 `SPEEDLE_IMAGE` 设置为实际部署的完整映像，例如 `docker.io/speedle/speedle:1.10.1`，或带 `@sha256:` 摘要的映像。下面的命令会保留已设置的值，未设置时默认使用 `1.10.1`；使用快速入门客户端时保持端口转发运行：
 
 <!-- deployment-template: apply -->
 ```bash
-SPEEDLE_IMAGE="${SPEEDLE_IMAGE:-docker.io/speedle/speedle:1.10.0}"
+SPEEDLE_IMAGE="${SPEEDLE_IMAGE:-docker.io/speedle/speedle:1.10.1}"
 sed "s|<speedle-image>|$SPEEDLE_IMAGE|g" speedle-dev.yaml | kubectl apply -f -
 kubectl rollout status deployment/speedle-dev
 kubectl port-forward service/speedle-dev 6733:6733 6734:6734
