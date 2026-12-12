@@ -17,10 +17,11 @@ shared response parser removes a model-added fence around a complete report,
 while retaining code examples, verdict markers, commit metadata and model IDs.
 
 A permissionless `pull_request` workflow (`reviewbot-pr.yml`) runs a no-op on a
-GitHub-hosted runner. Its run title carries an untrusted PR number. GitHub loads
+GitHub-hosted runner. GitHub loads
 `reviewbot.yml` from the default branch on `workflow_run`. Before any model
 call, a hosted job checks the source workflow, event and repository and reads
-the live PR through GitHub's API. The head repository, branch and SHA must
+the live PR through GitHub's API. It uses GitHub's PR association or, when
+absent, a unique open PR for the source branch. The head repository, branch and SHA must
 match the run. Draft, closed and stale requests are skipped. The review consumes
 no artifacts, caches or code from the router. The public repository can keep
 GitHub's default block on `pull_request_target`.

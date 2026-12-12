@@ -1,11 +1,10 @@
 name: ReviewBot PR
-run-name: ReviewBot PR ${{ github.event.pull_request.number }}
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
-# This workflow runs at the PR revision. Only pass an untrusted PR number.
+# This workflow runs at the PR revision. The receiver uses GitHub run metadata.
 permissions: {}
 
 jobs:

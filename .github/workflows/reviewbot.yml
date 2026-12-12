@@ -42,17 +42,25 @@ jobs:
                 run.name !== "ReviewBot PR" || run.path !== ".github/workflows/reviewbot-pr.yml" ||
                 run.repository?.full_name !== repository || !run.head_repository?.id ||
                 !/^[0-9a-f]{40}$/.test(run.head_sha)) return;
-            const match = /^ReviewBot PR ([1-9][0-9]*)$/.exec(run.display_title);
-            if (!match || !Number.isSafeInteger(Number(match[1]))) return;
-            const pull_number = Number(match[1]);
+            // Use GitHub's association, never a run title. When the list is
+            // empty for a fork, require a unique PR for the source branch.
+            let candidates = run.pull_requests || [];
+            if (!candidates.length) {
+              const source = run.head_repository.owner?.login;
+              if (!source || !run.head_branch) return;
+              const response = await github.rest.pulls.list({
+                owner, repo, state: "open", head: source + ":" + run.head_branch, per_page: 2,
+              });
+              candidates = response.data;
+            }
+            if (candidates.length !== 1 || candidates[0].head?.sha !== run.head_sha) return;
+            const pull_number = candidates[0].number;
+            if (!Number.isSafeInteger(pull_number) || pull_number < 1) return;
             const {data: pull} = await github.rest.pulls.get({owner, repo, pull_number});
-            // Fork events can have an empty pull_requests array. Always bind the
-            // run to the live source repository, branch and immutable head.
             if (pull.number !== pull_number || pull.state !== "open" || pull.draft !== false ||
                 pull.base.repo.full_name !== repository || !/^[0-9a-f]{40}$/.test(pull.base.sha) ||
                 pull.head.repo?.id !== run.head_repository.id || pull.head.ref !== run.head_branch ||
-                pull.head.sha !== run.head_sha || (run.pull_requests?.length &&
-                  !run.pull_requests.some(p => p.number === pull_number && p.head.sha === run.head_sha))) {
+                pull.head.sha !== run.head_sha) {
               core.notice("Skipping a stale or mismatched review request.");
               return;
             }

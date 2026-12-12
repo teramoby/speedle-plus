@@ -47,18 +47,21 @@ const router = fs.readFileSync(path.join(__dirname, '../../.github/workflows/rev
 const repoInfo = {id: 42, full_name: owner + '/' + repo};
 const source = {sha: HEAD, ref: 'topic', repo: repoInfo};
 const trigger = {
-  name: 'ReviewBot PR', event: 'pull_request', conclusion: 'success', display_title: 'ReviewBot PR 70',
+  name: 'ReviewBot PR', event: 'pull_request', conclusion: 'success', display_title: 'An untrusted PR title',
   path: '.github/workflows/reviewbot-pr.yml', repository: repoInfo, head_repository: repoInfo,
   head_sha: HEAD, head_branch: source.ref, pull_requests: [{number, head: {sha: HEAD}}],
 };
-async function resolveReview(changedRun = {}, changedPull = {}) {
+async function resolveReview(changedRun = {}, changedPull = {}, candidates = [{number,head:source}]) {
   const context = {repo: {owner, repo}, payload: {workflow_run: {...trigger, ...changedRun}}};
   const data = {
     number, state: 'open', draft: false, user: {type:'User', login:'user'},
     head: source, base: {sha: BASE, repo: repoInfo}, ...changedPull,
   };
   const values = {};
-  const github = {rest:{pulls:{get: async args => {
+  const github = {rest:{pulls:{list: async args => {
+    assert.deepEqual(args, {owner,repo,state:'open',head:'fork:topic',per_page:2});
+    return {data:candidates};
+  }, get: async args => {
     assert.deepEqual(args, {owner, repo, pull_number: number});
     return {data};
   }}}};
@@ -67,11 +70,11 @@ async function resolveReview(changedRun = {}, changedPull = {}) {
   });
   return values;
 }
-test('PR router sends only a number to the default branch workflow', () => {
+test('PR router leaves identity resolution to the default branch workflow', () => {
   assert.match(router, /pull_request:\s+types: \[opened, synchronize, reopened, ready_for_review\]/);
   assert.match(router, /permissions: \{\}/);
   assert.match(router, /runs-on: ubuntu-24.04/);
-  assert.doesNotMatch(router, /uses:|secrets\.|self-hosted|pull_request_target/);
+  assert.doesNotMatch(router, /uses:|secrets\.|self-hosted|pull_request_target|run-name:/);
   assert.match(workflow, /workflow_run:\s+workflows: \[ReviewBot PR\]\s+types: \[completed\]/);
   assert.doesNotMatch(workflow, /pull_request_target|github\.event\.pull_request|context\.issue\.number/);
 });
@@ -82,7 +85,10 @@ test('live GitHub identities determine routing and eligibility for dependency ch
   assert.equal((await resolveReview({}, {user:bot})).dependabot, 'true');
   assert.equal((await resolveReview({}, {user:{type:'Bot', login:'other[bot]'}})).dependabot,'false');
   assert.equal((await resolveReview({}, {user:null})).local_author,'false');
-  const fork = {id: 88, full_name: 'fork/speedle-plus'};
+  const fork = {id: 88, full_name: 'fork/speedle-plus', owner:{login:'fork'}};
+  for (const candidates of [[], trigger.pull_requests.concat(trigger.pull_requests)]) {
+    assert.deepEqual(await resolveReview({head_repository:fork,pull_requests:[]}, {}, candidates), {});
+  }
   const out = await resolveReview({head_repository:fork,pull_requests:[]}, {head:{...source,repo:fork},user:bot});
   assert.equal(out.local_author,'false');
   assert.equal(out.dependabot,'false');
@@ -92,8 +98,8 @@ test('unrelated runs, stale revisions and closed or draft PRs cannot request mod
   for (const change of [
     {event:'push'}, {conclusion:'failure'}, {name:'other'}, {path:'other'}, {head_repository:null},
     {repository:{full_name:'wrong/repo'}}, {head_repository:{id:99}}, {head_branch:'wrong'},
-    {head_sha:OTHER}, {head_sha:'short'}, {display_title:'ReviewBot PR 70 extra'},
-    {display_title:'ReviewBot PR 9007199254740992'}, {pull_requests:[{number:71,head:source}]},
+    {head_sha:OTHER}, {head_sha:'short'}, {pull_requests:[{number:-1,head:source}]},
+    {pull_requests:[{number:9007199254740992,head:source}]}, {pull_requests:[{number,head:{sha:OTHER}}]},
   ]) assert.deepEqual(await resolveReview(change), {}, JSON.stringify(change));
   for (const change of [
     {number:71}, {state:'closed'}, {draft:true}, {head:{...source,repo:null}},
