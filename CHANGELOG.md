@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## v1.10.1
+
+- ADS uses fewer allocations when preparing request attributes, encoding
+  principals and resolving roles. In the 100,000-policy benchmark, a decision
+  now allocates 2,160 bytes in 34 allocations, down from 2,864 bytes in 47.
+  The grant and denial rules are unchanged.
+
+- Successful condition evaluations avoid an allocation when checking for
+  custom function errors. Existing expression diagnostics are preserved.
+
 ## v1.10.0
 
 - Release binaries and container commands now report the release version,
