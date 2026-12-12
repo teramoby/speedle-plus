@@ -398,8 +398,8 @@ test('every self-hosted Go task can only land on runners the identity guard acce
       }
       const candidates = assertRoutedToAcceptedRunners(mode, event, routed);
       if (mode === 'weekly') {
-        assert.deepEqual(candidates.map(runner => runner.name), ['fiona'],
-          'weekly must schedule only on the macOS runner');
+        assert.deepEqual(candidates.map(runner => runner.name), ['charming-speedle-2'],
+          'weekly must schedule only on the pinned benchmark runner');
       }
       if (['build', 'nightly', 'regression'].includes(mode)) {
         assert.deepEqual(routed, ['self-hosted', 'Linux', 'X64', 'speedle-linux'], mode);
@@ -429,7 +429,7 @@ test('configured runner overrides can only land on runners the identity guard ac
   const overrides = {QUICK_RUNS_ON: pool, HEAD_RUNS_ON: pool};
   const scheduled = {...github('schedule'), ref: 'refs/heads/master'};
   assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'weekly'}),
-    ['self-hosted', 'fiona-speedle']);
+    ['self-hosted', 'charming-speedle-2']);
   assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'nightly'}), JSON.parse(pool));
   assert.deepEqual(route(job.worker.execute, {...github('push'), ref: 'refs/heads/master'}, overrides,
     {mode: 'regression'}), JSON.parse(pool));
@@ -690,7 +690,7 @@ test('both identity guards accept exactly the hosts a scheduling label can selec
 test('the runner inventory covers every scheduling label the workflows declare', () => {
   const routes = declaredRoutes();
   assert.ok(routes.length >= 6, `the workflow scan must find the runner routes, saw ${routes.length}`);
-  for (const label of ['fiona-speedle', 'speedle-linux', 'speedle-macos', 'speedle-runner']) {
+  for (const label of ['charming-speedle-2', 'fiona-speedle', 'speedle-linux', 'speedle-macos', 'speedle-runner']) {
     assert.ok(routingLabels.has(label), `the workflow scan must find the ${label} route`);
   }
   for (const {workflow, labels: routed} of routes) {
@@ -774,6 +774,8 @@ test('the live comparison detects added, removed and relabelled registrations', 
   const live = runnerInventory.map(runner => ({name: runner.name, os: runner.os, labels: [...runner.labels]}));
   assertInventoryMatchesLive(live);
   assert.throws(() => assertInventoryMatchesLive(live.filter(runner => runner.name !== 'donkey-speedle')));
+  assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'charming-speedle-2'
+    ? {...runner, labels: runner.labels.filter(label => label !== 'charming-speedle-2')} : runner)));
   assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'fiona'
     ? {...runner, labels: runner.labels.filter(label => label !== 'fiona-speedle')} : runner)));
   assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'ecs-light-teramoby'
