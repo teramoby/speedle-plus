@@ -3,17 +3,13 @@
 
 package subjectutils
 
-import (
-	"fmt"
+import adsapi "github.com/teramoby/speedle-plus/api/ads"
 
-	adsapi "github.com/teramoby/speedle-plus/api/ads"
-)
-
-// EncodePrincipal encodes prinicpal object to string
+// EncodePrincipal encodes a principal as a string.
 // Form: [idd=<IDD>:]<Type>:<Name>
 func EncodePrincipal(principal *adsapi.Principal) string {
 	if len(principal.IDD) != 0 {
-		return fmt.Sprintf("idd=%s:%s:%s", principal.IDD, principal.Type, principal.Name)
+		return "idd=" + principal.IDD + ":" + principal.Type + ":" + principal.Name
 	}
-	return fmt.Sprintf("%s:%s", principal.Type, principal.Name)
+	return principal.Type + ":" + principal.Name
 }

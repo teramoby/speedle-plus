@@ -25,9 +25,9 @@ def run_of(**ns):
 class ParseTest(unittest.TestCase):
     def test_reads_time_memory_and_allocations(self):
         self.assertEqual(benchmark.parse(OUTPUT), {
-            "BenchmarkOne": {"ns": 4391.0, "bytes": 2864.0, "allocs": 47.0},
-            "BenchmarkLargeExp": {"ns": 66791.5, "bytes": 10288.0, "allocs": 93.0},
-            "BenchmarkNoMem": {"ns": 12.0, "bytes": 0.0, "allocs": 0.0},
+            "BenchmarkOne": {"ns": 4391.0, "bytes": 2864.0, "allocs": 47.0, "iterations": 237543},
+            "BenchmarkLargeExp": {"ns": 66791.5, "bytes": 10288.0, "allocs": 93.0, "iterations": 85657},
+            "BenchmarkNoMem": {"ns": 12.0, "bytes": 0.0, "allocs": 0.0, "iterations": 100},
         })
 
     def test_ignores_other_lines(self):
@@ -130,6 +130,8 @@ class MainTest(unittest.TestCase):
         data = json.loads((self.results / "performance.json").read_text())
         self.assertEqual([(s["baseline"]["BenchmarkOne"]["ns"], s["candidate"]["BenchmarkOne"]["ns"])
                           for s in data["samples"]], [(100, 110), (90, 800), (120, 115)])
+        self.assertEqual(data["samples"][0]["baseline"]["BenchmarkOne"]["iterations"], 100)
+        self.assertNotIn("iterations", data["benchmarks"][0]["candidate"])
         self.assertEqual(data["benchmarks"][0]["candidate"]["ns"], 115)
 
     def test_a_regression_fails(self):
