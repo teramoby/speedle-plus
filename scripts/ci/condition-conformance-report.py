@@ -43,40 +43,38 @@ UNREACHABLE = {'EvaluableExpression.go': {('87.3,88.1', 1): 'Validated token kin
                                    'whitespace branch is not reached by the text parser.',
                 ('344.5,344.13', 1): 'All non-whitespace readers start on a token character; subsequent '
                                      'whitespace breaks a nonempty token at line 341. No production call supplies '
-                                     'a leading whitespace reader.',
-                ('443.2,444.1', 1): 'isDigit has no callers in the fork or Engine (numeric and hex readers use '
-                                    'unicode.IsDigit directly).'},
- 'stagePlanner.go': {('257.3,258.1', 1): 'planTokens can error only through unplannable token kinds, already '
+                                     'a leading whitespace reader.'},
+ 'stagePlanner.go': {('258.3,259.1', 1): 'planTokens can error only through unplannable token kinds, already '
                                          'rejected by syntax validation.',
-                     ('271.3,272.1', 1): 'Nonempty validated expressions reach planTokens; token streams consumed '
+                     ('272.3,273.1', 1): 'Nonempty validated expressions reach planTokens; token streams consumed '
                                          'within clauses are handled by planValue CLAUSE_CLOSE.',
-                     ('301.4,302.1', 1): 'Left precedence planner error propagation; all validated kinds have '
+                     ('299.4,300.1', 1): 'Left precedence planner error propagation; all validated kinds have '
                                          'value planners.',
-                     ('327.5,327.10', 1): 'The valid-symbol tables receive only string operator tokens from the '
-                                          'lexer and syntax validator.',
-                     ('339.5,340.1', 1): 'Right precedence planner error propagation; all validated kinds have '
+                     ('311.5,312.1', 1): 'The condition lexer supplies only string operator tokens for the '
+                                          'symbol lookup after kind validation.',
+                     ('323.4,324.1', 1): 'Right precedence planner error propagation; all validated kinds have '
                                          'value planners.',
-                     ('381.3,382.1', 1): 'Function argument planner error propagation after successful syntax '
+                     ('361.3,362.1', 1): 'Function argument planner error propagation after successful syntax '
                                          'validation.',
-                     ('400.3,401.1', 1): 'A validated FUNCTION always has a following clause, so planAccessor '
+                     ('380.3,381.1', 1): 'A validated FUNCTION always has a following clause, so planAccessor '
                                          'cannot receive an exhausted stream.',
-                     ('422.5,423.1', 1): 'Accessor argument planner error propagation after successful syntax '
+                     ('402.5,403.1', 1): 'Accessor argument planner error propagation after successful syntax '
                                          'validation.',
-                     ('451.3,452.1', 1): 'A validated expression or prefix always has a following value or '
+                     ('431.3,432.1', 1): 'A validated expression or prefix always has a following value or '
                                          'clause-close token.',
-                     ('462.4,463.1', 1): 'Clause planner error propagation; invalid contents have already failed '
+                     ('442.4,443.1', 1): 'Clause planner error propagation; invalid contents have already failed '
                                          'syntax validation.',
-                     ('508.3,510.1', 2): 'All value token kinds accepted by syntax validation have an operator; '
+                     ('488.3,490.1', 2): 'All value token kinds accepted by syntax validation have an operator; '
                                          'this rejects malformed internal token streams only.',
-                     ('666.3,667.1', 1): 'A planned operator chain ends at an operand with distinct precedence; '
+                     ('646.3,647.1', 1): 'A planned operator chain ends at an operand with distinct precedence; '
                                          'matching chains are mirrored at the precedence break, not after the '
                                          'final leaf.',
-                     ('763.3,764.1', 1): 'LITERAL stages use makeLiteralStage, whose closure always returns a '
+                     ('743.3,744.1', 1): 'LITERAL stages use makeLiteralStage, whose closure always returns a '
                                          'value with nil error.',
-                     ('768.3,769.1', 1): 'LITERAL stages use makeLiteralStage, whose closure always returns a '
+                     ('748.3,749.1', 1): 'LITERAL stages use makeLiteralStage, whose closure always returns a '
                                          'value with nil error.',
-                     ('789.3,790.1', 1): 'This is the root.operator error return after the elideStage type '
-                                         'checks at lines 711-723. Literal type errors such as true+false '
+                     ('769.3,770.1', 1): 'This is the root.operator error return after the elideStage type '
+                                         'checks at lines 752-764. Literal type errors such as true+false '
                                          'exit at those earlier checks and are later reported by Evaluate; '
                                          'they never reach this return. Pure well-typed operators return nil '
                                          'errors; literal regex errors were rejected by optimizeTokens. '
@@ -84,12 +82,12 @@ UNREACHABLE = {'EvaluableExpression.go': {('87.3,88.1', 1): 'Validated token kin
 
 # Bind the audit to source contents as well as coverage spans. A source edit
 # requires an explicit reachability re-audit even if its line numbers survive.
-AUDITED_SOURCE_SHA256 = {'EvaluableExpression.go': '74536aabf0bd17a0ae73eb1143d9fc6532a4ee7182b8a101546e67a8b89584dc',
- 'EvaluableExpression_sql.go': '5e1066d5c85f91105b7dbd457571da1835966f09389f58ebe183bb81a90e8188',
- 'expressionOutputStream.go': '300d9803ed5b07eee5c1af16fa81d3cb7c39b38e4d784a4fa6ef376b079bc8c5',
- 'lexerState.go': '664c31b50bddfc18bdfbf188dd1b064cdce783e6a467335af3182a55670bac95',
- 'parsing.go': 'e7444af3bf0687f426573534f2d8d07c2f995d3db750669db6656578c9eaf988',
- 'stagePlanner.go': 'f2a3447f41e154d627b0762c86501af7d72017df31cbda8ba425c52d97c8b442'}
+AUDITED_SOURCE_SHA256 = {'EvaluableExpression.go': '8481366d7945be85ba586bcf1464a75f5c8f8e7c43b747b9d163982fa56acd57',
+ 'EvaluableExpression_sql.go': 'd725892feb551f1bd743a74451f1a607c618e7ea82e40cd599dd44574aecf6f7',
+ 'expressionOutputStream.go': '16ef1863608ea0704cf71094e33d6e0d7d7a7698a7cafa6ddb54de3510ae1bfc',
+ 'lexerState.go': '421d3c3291b10eacab7832659fd6b32f816d88c71faf19a69d0dfb80a9a4e49b',
+ 'parsing.go': '3e2d69c5431767cf9756776f54dee43c7243a92bb723cc4bf2c6fac83adfbc2d',
+ 'stagePlanner.go': 'e199a72b4d47324f1cd23cfe174808718f9968261169d403536be31d5c4f4397'}
 
 
 # Go 1.26 records the enclosing control-flow boundary; Go 1.27 starts at
@@ -104,22 +102,21 @@ GO126_SPANS = {('EvaluableExpression.go', '86.16,88.3', 1): ('87.3,88.1', 1),
  ('parsing.go', '48.17,50.4', 1): ('49.4,50.1', 1),
  ('parsing.go', '87.33,88.12', 1): ('88.4,88.12', 1),
  ('parsing.go', '343.26,344.13', 1): ('344.5,344.13', 1),
- ('parsing.go', '442.35,444.2', 1): ('443.2,444.1', 1),
- ('stagePlanner.go', '256.16,258.3', 1): ('257.3,258.1', 1),
- ('stagePlanner.go', '270.23,272.3', 1): ('271.3,272.1', 1),
- ('stagePlanner.go', '300.17,302.4', 1): ('301.4,302.1', 1),
- ('stagePlanner.go', '326.30,327.10', 1): ('327.5,327.10', 1),
- ('stagePlanner.go', '338.18,340.5', 1): ('339.5,340.1', 1),
- ('stagePlanner.go', '380.16,382.3', 1): ('381.3,382.1', 1),
- ('stagePlanner.go', '399.23,401.3', 1): ('400.3,401.1', 1),
- ('stagePlanner.go', '421.18,423.5', 1): ('422.5,423.1', 1),
- ('stagePlanner.go', '450.23,452.3', 1): ('451.3,452.1', 1),
- ('stagePlanner.go', '461.17,463.4', 1): ('462.4,463.1', 1),
- ('stagePlanner.go', '507.21,510.3', 2): ('508.3,510.1', 2),
- ('stagePlanner.go', '665.35,667.3', 1): ('666.3,667.1', 1),
- ('stagePlanner.go', '762.16,764.3', 1): ('763.3,764.1', 1),
- ('stagePlanner.go', '767.16,769.3', 1): ('768.3,769.1', 1),
- ('stagePlanner.go', '788.16,790.3', 1): ('789.3,790.1', 1)}
+ ('stagePlanner.go', '257.16,259.3', 1): ('258.3,259.1', 1),
+ ('stagePlanner.go', '271.23,273.3', 1): ('272.3,273.1', 1),
+ ('stagePlanner.go', '298.17,300.4', 1): ('299.4,300.1', 1),
+ ('stagePlanner.go', '310.10,312.5', 1): ('311.5,312.1', 1),
+ ('stagePlanner.go', '322.17,324.4', 1): ('323.4,324.1', 1),
+ ('stagePlanner.go', '360.16,362.3', 1): ('361.3,362.1', 1),
+ ('stagePlanner.go', '379.23,381.3', 1): ('380.3,381.1', 1),
+ ('stagePlanner.go', '401.18,403.5', 1): ('402.5,403.1', 1),
+ ('stagePlanner.go', '430.23,432.3', 1): ('431.3,432.1', 1),
+ ('stagePlanner.go', '441.17,443.4', 1): ('442.4,443.1', 1),
+ ('stagePlanner.go', '487.21,490.3', 2): ('488.3,490.1', 2),
+ ('stagePlanner.go', '645.35,647.3', 1): ('646.3,647.1', 1),
+ ('stagePlanner.go', '742.16,744.3', 1): ('743.3,744.1', 1),
+ ('stagePlanner.go', '747.16,749.3', 1): ('748.3,749.1', 1),
+ ('stagePlanner.go', '768.16,770.3', 1): ('769.3,770.1', 1)}
 
 def report(profile, matrix, *, go_version):
     # GOVERSION is provenance, not an allow-list for the merge gate. Match the

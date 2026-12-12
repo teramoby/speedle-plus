@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"slices"
 	"time"
 )
 
@@ -287,12 +288,9 @@ func planPrecedenceLevel(
 	rightPrecedent precedent,
 	leftPrecedent precedent) (*evaluationStage, error) {
 
-	var token ExpressionToken
 	var symbol OperatorSymbol
 	var leftStage, rightStage *evaluationStage
-	var checks typeChecks
 	var err error
-	var keyFound bool
 
 	if leftPrecedent != nil {
 
@@ -302,62 +300,44 @@ func planPrecedenceLevel(
 		}
 	}
 
-	for stream.hasNext() {
-
-		token = stream.next()
-
-		if len(validKinds) > 0 {
-
-			keyFound = false
-			for _, kind := range validKinds {
-				if kind == token.Kind {
-					keyFound = true
-					break
-				}
-			}
-
-			if !keyFound {
-				break
+	var matched bool
+	if stream.hasNext() {
+		token := stream.next()
+		matched = len(validKinds) == 0 || slices.Contains(validKinds, token.Kind)
+		if matched && validSymbols != nil {
+			if value, ok := token.Value.(string); ok {
+				symbol, matched = validSymbols[value]
+			} else {
+				matched = false
 			}
 		}
-
-		if validSymbols != nil {
-
-			if !isString(token.Value) {
-				break
-			}
-
-			symbol, keyFound = validSymbols[token.Value.(string)]
-			if !keyFound {
-				break
-			}
-		}
-
-		if rightPrecedent != nil {
-			rightStage, err = rightPrecedent(interner, stream)
-			if err != nil {
-				return nil, err
-			}
-		}
-
-		checks = findTypeChecks(symbol)
-
-		return &evaluationStage{
-
-			symbol:     symbol,
-			leftStage:  leftStage,
-			rightStage: rightStage,
-			operator:   stageSymbolMap[symbol],
-
-			leftTypeCheck:   checks.left,
-			rightTypeCheck:  checks.right,
-			typeCheck:       checks.combined,
-			typeErrorFormat: typeErrorFormat,
-		}, nil
+	}
+	if !matched {
+		stream.rewind()
+		return leftStage, nil
 	}
 
-	stream.rewind()
-	return leftStage, nil
+	if rightPrecedent != nil {
+		rightStage, err = rightPrecedent(interner, stream)
+		if err != nil {
+			return nil, err
+		}
+	}
+
+	checks := findTypeChecks(symbol)
+
+	return &evaluationStage{
+
+		symbol:     symbol,
+		leftStage:  leftStage,
+		rightStage: rightStage,
+		operator:   stageSymbolMap[symbol],
+
+		leftTypeCheck:   checks.left,
+		rightTypeCheck:  checks.right,
+		typeCheck:       checks.combined,
+		typeErrorFormat: typeErrorFormat,
+	}, nil
 }
 
 /*

@@ -47,26 +47,26 @@ var (
 	_false = interface{}(false)
 )
 
-func (this *evaluationStage) swapWith(other *evaluationStage) {
+func (stage *evaluationStage) swapWith(other *evaluationStage) {
 
 	temp := *other
-	other.setToNonStage(*this)
-	this.setToNonStage(temp)
+	other.setToNonStage(*stage)
+	stage.setToNonStage(temp)
 }
 
-func (this *evaluationStage) setToNonStage(other evaluationStage) {
+func (stage *evaluationStage) setToNonStage(other evaluationStage) {
 
-	this.symbol = other.symbol
-	this.operator = other.operator
-	this.leftTypeCheck = other.leftTypeCheck
-	this.rightTypeCheck = other.rightTypeCheck
-	this.typeCheck = other.typeCheck
-	this.typeErrorFormat = other.typeErrorFormat
+	stage.symbol = other.symbol
+	stage.operator = other.operator
+	stage.leftTypeCheck = other.leftTypeCheck
+	stage.rightTypeCheck = other.rightTypeCheck
+	stage.typeCheck = other.typeCheck
+	stage.typeErrorFormat = other.typeErrorFormat
 }
 
-func (this *evaluationStage) isShortCircuitable() bool {
+func (stage *evaluationStage) isShortCircuitable() bool {
 
-	switch this.symbol {
+	switch stage.symbol {
 	case AND:
 		fallthrough
 	case OR:
@@ -173,14 +173,14 @@ func regexStage(left interface{}, right interface{}, parameters Parameters) (int
 	var pattern *regexp.Regexp
 	var err error
 
-	switch right.(type) {
+	switch right := right.(type) {
 	case string:
-		pattern, err = regexp.Compile(right.(string))
+		pattern, err = regexp.Compile(right)
 		if err != nil {
-			return nil, errors.New(fmt.Sprintf("Unable to compile regexp pattern '%v': %v", right, err))
+			return nil, invalidRegexp.err(right, err)
 		}
 	case *regexp.Regexp:
-		pattern = right.(*regexp.Regexp)
+		pattern = right
 	}
 
 	return pattern.Match([]byte(left.(string))), nil
@@ -238,9 +238,9 @@ func makeFunctionStage(function ExpressionFunction) evaluationOperator {
 			return function()
 		}
 
-		switch right.(type) {
+		switch right := right.(type) {
 		case []interface{}:
-			return function(right.([]interface{})...)
+			return function(right...)
 		default:
 			return function(right)
 		}
@@ -267,9 +267,9 @@ func typeConvertParams(method reflect.Value, params []reflect.Value) ([]reflect.
 
 	if numIn != numParams {
 		if numIn > numParams {
-			return nil, fmt.Errorf("Too few arguments to parameter call: got %d arguments, expected %d", len(params), numIn)
+			return nil, tooFewArguments.err(numParams, numIn)
 		}
-		return nil, fmt.Errorf("Too many arguments to parameter call: got %d arguments, expected %d", len(params), numIn)
+		return nil, tooManyArguments.err(numParams, numIn)
 	}
 
 	for i := 0; i < numIn; i++ {
@@ -345,13 +345,12 @@ func makeAccessorStage(pair []string) evaluationOperator {
 				}
 			}
 
-			switch right.(type) {
+			switch right := right.(type) {
 			case []interface{}:
 
-				givenParams := right.([]interface{})
-				params = make([]reflect.Value, len(givenParams))
-				for idx, _ := range givenParams {
-					params[idx] = reflect.ValueOf(givenParams[idx])
+				params = make([]reflect.Value, len(right))
+				for idx, param := range right {
+					params[idx] = reflect.ValueOf(param)
 				}
 
 			default:
@@ -361,7 +360,7 @@ func makeAccessorStage(pair []string) evaluationOperator {
 					break
 				}
 
-				params = []reflect.Value{reflect.ValueOf(right.(interface{}))}
+				params = []reflect.Value{reflect.ValueOf(right)}
 			}
 
 			params, err = typeConvertParams(method, params)
@@ -408,9 +407,9 @@ func separatorStage(left interface{}, right interface{}, parameters Parameters) 
 
 	var ret []interface{}
 
-	switch left.(type) {
+	switch left := left.(type) {
 	case []interface{}:
-		ret = append(left.([]interface{}), right)
+		ret = append(left, right)
 	default:
 		ret = []interface{}{left, right}
 	}
