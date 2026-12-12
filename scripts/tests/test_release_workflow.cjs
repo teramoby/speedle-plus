@@ -62,6 +62,7 @@ function runBuild() {
     const go = path.join(directory, 'go');
     fs.writeFileSync(go, `#!${process.execPath}
 const fs=require('node:fs');const path=require('node:path');const args=process.argv.slice(2);
+if (args[0]==='env' && args[1]==='GOVERSION') { console.log('go1.27.5'); process.exit(0); }
 const output=args[args.indexOf('-o')+1];
 fs.mkdirSync(path.dirname(output),{recursive:true});
 fs.writeFileSync(output,JSON.stringify({args,goos:process.env.GOOS,goarch:process.env.GOARCH,cgo:process.env.CGO_ENABLED}));
@@ -69,7 +70,7 @@ fs.writeFileSync(output,JSON.stringify({args,goos:process.env.GOOS,goarch:proces
     fs.chmodSync(go, 0o755);
     const result = spawnSync('bash', ['-c', script('Build release binaries')], {
       cwd: directory, encoding: 'utf8',
-      env: {...process.env, PATH: `${directory}${path.delimiter}${process.env.PATH}`},
+      env: {...process.env, PATH: `${directory}${path.delimiter}${process.env.PATH}`, VERSION: 'v1.10.0', COMMIT: older},
     });
     const dist = path.join(directory, 'dist');
     const artifacts = fs.existsSync(dist)
@@ -145,7 +146,9 @@ test('the first release can create latest and an unresolved master blocks publis
   assert.equal(unresolved.builds.length, 0);
 });
 
-test('every macOS and Linux release keeps spctl and adds an identical speedle-spctl alias', () => {
+test('macOS and Linux binaries embed the requested release and keep an identical speedle-spctl alias', () => {
+  assert.match(step('Build release binaries'), /VERSION: \$\{\{ inputs\.version \}\}/);
+  assert.match(step('Build release binaries'), /COMMIT: \$\{\{ inputs\.commit \}\}/);
   const {result, artifacts} = runBuild();
   assert.equal(result.status, 0, result.stderr);
   assert.equal(Object.keys(artifacts).length, 16);
@@ -159,6 +162,11 @@ test('every macOS and Linux release keeps spctl and adds an identical speedle-sp
     assert.equal(build.goarch, target.split('_')[1]);
     assert.equal(build.cgo, '0');
     assert.ok(build.args.includes('./cmd/spctl'));
+    for (const command of ['spctl', 'speedle-ads', 'speedle-pms']) {
+      const {args} = JSON.parse(artifacts[`${command}_${target}`]);
+      assert.equal(args[args.indexOf('-ldflags') + 1],
+        `-X main.productVersion=1.10.0 -X main.gitCommit=${older} -X main.goVersion=go1.27.5`);
+    }
   }
 });
 

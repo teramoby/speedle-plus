@@ -2,9 +2,18 @@
 
 ## Unreleased
 
+## v1.10.0
+
+- Release binaries and container commands now report the release version,
+  Git commit and Go version. This release is built with Go 1.27.5 and
+  updates `golang.org/x/net` to v0.64.0 and `golang.org/x/crypto` to v0.60.0.
+
+- Log rotation preserves the permissions of an existing regular log file
+  when the service runs with a restrictive umask.
+
 - The vendored expression evaluator moved from
   `3rdparty/github.com/Knetic/govaluate` to `pkg/condexpr`, with package name
-  `condexpr`. Update imports that used the old path; the expression language
+  `condexpr`. Update imports that used the old path. The expression language
   and decisions are unchanged. The MIT license and a NOTICE now sit beside the
   code.
 
@@ -18,7 +27,7 @@
   those conditions and `ToSQLQuery()` returns an empty query. Off by default.
 
 - Source builds now require Go 1.26.0 or newer. CI builds and tests the
-  minimum declared in `go.mod` and the latest Go release; release binaries and
+  minimum declared in `go.mod` and the latest Go release. Release binaries and
   container images keep building with the latest release. Older Go releases
   are not supported, because their dependency sets require module versions
   with known security advisories. Published releases retain their own
