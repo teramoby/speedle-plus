@@ -26,6 +26,8 @@ Pinned baselines: Casbin v3.11.0, OPA v1.21.4, Speedle+ v0.0.0-20261028230603-b2
 
 Source, policies, and scripts retain their original standalone Go-module layout. This nested module pins an external Speedle+ baseline and does not change the repository's parent module or production engine. The parent module's `go list ./...` does not automatically include this nested module.
 
+**Dependency maintenance.** The working `go.mod` and `go.sum` include updates made after the benchmark. `MANIFEST.json` covers the current files. To reproduce the 2026-10-29 build, use the original module files in the [executed source snapshot](provenance/executed-source.tar.gz). The verifier checks them against the [recorded archive member hashes](provenance/archive-entry-hashes.json). The reported measurements and binary hashes refer to that original build.
+
 ```bash
 cd benchmarks/private/benchmark-by-llm
 python3 verify_archive.py                 # Verify the archive and measurement matrix; starts no services
@@ -43,7 +45,7 @@ Archive publication PR: [\#134](https://github.com/teramoby/speedle-plus/pull/13
 
 ## Complete English document index
 
-The 15 translated documents are adjacent `.en.md` files. Four records already have English bodies and are linked directly. All 19 original Markdown documents remain unchanged. Benchmark tables, versions, request outcomes, logs, source archives, and figures are preserved. Chinese comments and explanatory annotations are translated; executable commands and raw result lines are retained. The historical generators still write their original-language reports; these English files translate the archived snapshot.
+The 15 translated documents are adjacent `.en.md` files. Four records already have English bodies and are linked directly. The two README files include a later dependency maintenance note. Benchmark tables, versions, request outcomes, logs, source archives, and figures are preserved. Chinese comments and explanatory annotations are translated; executable commands and raw result lines are retained. The historical generators still write their original-language reports; these English files translate the archived snapshot.
 
 | Original | English version |
 | --- | --- |

@@ -4,6 +4,9 @@ from pathlib import Path
 import collections,hashlib,json,re,tarfile
 root=Path(__file__).resolve().parent
 manifest=json.loads((root/'MANIFEST.json').read_text())
+# The maintained module files are covered by the current file manifest.
+module_files={'go.mod','go.sum'}
+assert module_files <= {e['path'] for e in manifest['files']},'missing module metadata'
 for entry in manifest['files']:
  path=root/entry['path'];assert path.is_file(),entry['path']
  assert hashlib.sha256(path.read_bytes()).hexdigest()==entry['sha256'],entry['path']
@@ -35,19 +38,14 @@ assert not meta['remaining_test_processes'] and not meta['remaining_test_listene
 for name,digest in meta['hashes'].items():assert digest in (raw/'machine.txt').read_text(),name
 rebuild=json.loads((root/'results/retest-20261029/reproduction-binary-check.json').read_text())
 assert len(rebuild)==6 and all(x['identical'] and x['original_sha256']==x['rebuilt_sha256']==meta['hashes'][x['program']] for x in rebuild)
-checked=0
-with tarfile.open(root/'provenance/executed-source.tar.gz') as tar:
- for member in tar.getmembers():
-  if not member.isfile():continue
-  path=Path(member.name)
-  assert not path.is_absolute() and '..' not in path.parts
-  if member.name.endswith('.go') or member.name in ['go.mod','go.sum','run-all.sh','stress.sh']:
-   assert tar.extractfile(member).read()==(root/member.name).read_bytes(),member.name
-   checked+=1
-assert checked==15,'executed runtime source count'
+# Compare the executed code and scripts with the working files. The original
+# module files are preserved inside the tarball, with independent run hashes.
+executed='provenance/executed-source.tar.gz'
+checked=set()
+checked_modules=set()
 entry_hashes=json.loads((root/'provenance/archive-entry-hashes.json').read_text())
 archive_members=0
-for archive in ['provenance/executed-source.tar.gz','provenance/before-preparation-HISTORICAL.tar.gz']:
+for archive in [executed,'provenance/before-preparation-HISTORICAL.tar.gz']:
  with tarfile.open(root/archive) as tar:
   for member in tar.getmembers():
    path=Path(member.name)
@@ -56,8 +54,17 @@ for archive in ['provenance/executed-source.tar.gz','provenance/before-preparati
    data=tar.extractfile(member).read()
    entry=next(e for e in entry_hashes if e['archive']==archive and e['path']==member.name)
    assert hashlib.sha256(data).hexdigest()==entry['published_sha256']
+   if archive==executed:
+    if member.name in module_files:
+     assert entry['published_sha256']==entry['original_sha256'],member.name
+     checked_modules.add(member.name)
+    elif member.name.endswith('.go') or member.name in ['run-all.sh','stress.sh']:
+     assert data==(root/member.name).read_bytes(),member.name
+     checked.add(member.name)
    archive_members+=1
 assert archive_members==len(entry_hashes)
+assert checked_modules==module_files,'executed module metadata'
+assert len(checked)==13,'executed code and script count'
 
 for md in root.glob('*.md'):
  for target in re.findall(r'\]\(([^)]+)\)',md.read_text()):
@@ -70,4 +77,4 @@ for entry in manifest['files']:
  for account in re.findall(rb'/(?:Users|home)/([A-Za-z0-9_.-]+)',b):
   assert account in [b'LOCAL_USER',b'REMOTE_USER'],f'account path: {path.relative_to(root)}'
  assert not any(pattern.search(b) for pattern in patterns),f'credential pattern: {path.relative_to(root)}'
-print(f'PASS: {len(manifest["files"])} file hashes; 107 benchmark groups x5; 90 HTTP windows; 13 clean steps; 734 CI samples; 6 binary hashes; 15 executed source files; links and high-confidence credential scan')
+print(f'PASS: {len(manifest["files"])} file hashes; 107 benchmark groups x5; 90 HTTP windows; 13 clean steps; 734 CI samples; 6 binary hashes; 13 executed code and script files, 2 original module files; links and high-confidence credential scan')

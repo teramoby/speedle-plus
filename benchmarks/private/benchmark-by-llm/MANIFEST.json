@@ -50,8 +50,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3784,
-      "sha256": "17812e9a38501e0221a927399d25e958d32d3eb7d7048d8805c34a3a77a833c8"
+      "bytes": 4225,
+      "sha256": "e02010566bd0a0390bf9a514c3c0134b263f754d028bae3ea6d8cbfe805a689f"
     },
     {
       "path": "RECOMMENDATION.md",
@@ -191,12 +191,12 @@
     {
       "path": "go.mod",
       "bytes": 7825,
-      "sha256": "ba47ba8b6b08044a5856866d6650425725ee6dec15401947d7e0bcf4b301a066"
+      "sha256": "a745bb541ea0cdecef6e81af55515d065cd98b0688049e7b073a3e8ee250f8f0"
     },
     {
       "path": "go.sum",
-      "bytes": 36297,
-      "sha256": "ae604569849529b54c3450a8bb6934d4bb44553fd8430554a9f126fdeceec478"
+      "bytes": 37375,
+      "sha256": "aa97bbf77cd5446f8ee62729c7c5d8178f795502e90a5083c43a54f5b3c7cd69"
     },
     {
       "path": "plot-requirements.txt",
@@ -865,8 +865,8 @@
     },
     {
       "path": "verify_archive.py",
-      "bytes": 4648,
-      "sha256": "3bed6f482d2773d0f4437fbed412ef1ed4c390754976208bb89cb15c4cfd1eda"
+      "bytes": 5078,
+      "sha256": "9b42a9dcaf1a9a8ec78cdedebf6fc24ee62762cb0acda4cd8e718c03e105433e"
     },
     {
       "path": "CORRECTIONS.en.md",
@@ -926,11 +926,11 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 7569,
-      "sha256": "67a6320dc6df5f5ecc6dc4c21fd92805f69b43ab0ad17b898ddc50007d71c8c4",
+      "bytes": 8047,
+      "sha256": "e97725c382d9ac64a9f1cfe9f4056e65db027edfe1038552f6dcf3f689f8bbf7",
       "language": "en",
       "translation_of": "README.md",
-      "source_sha256": "17812e9a38501e0221a927399d25e958d32d3eb7d7048d8805c34a3a77a833c8"
+      "source_sha256": "e02010566bd0a0390bf9a514c3c0134b263f754d028bae3ea6d8cbfe805a689f"
     },
     {
       "path": "RECOMMENDATION.en.md",
