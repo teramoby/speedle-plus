@@ -16,7 +16,7 @@ The Speedle SDKs are client libraries for the decision API `POST /authz-check/v1
 
 ## Packages
 
-All six SDKs are published: the Go module is v1.9.1 and the other five are 1.9.0. Each language page shows the install command.
+All six SDKs are available at version 1.10.0. Each language page shows the install command.
 
 - [Java](/docs/sdks/java/): Maven Central `io.speedle:speedle-sdk`, published.
 - [Python](/docs/sdks/python/): PyPI `speedle`, published.

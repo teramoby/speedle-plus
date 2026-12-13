@@ -16,7 +16,7 @@ Speedle SDK は、決定 API `POST /authz-check/v1/is-allowed` のクライア�
 
 ## パッケージ
 
-6 つの SDK はすべて公開されています。Go モジュールは v1.9.1、残りの 5 つは 1.9.0 です。各言語のインストールコマンドは各ページに記載されています。
+6 つの SDK すべてでバージョン 1.10.0 を公開しました。各言語のインストールコマンドは各ページに記載されています。
 
 - [Java](/ja/docs/sdks/java/): Maven Central `io.speedle:speedle-sdk`、公開済み。
 - [Python](/ja/docs/sdks/python/): PyPI `speedle`、公開済み。

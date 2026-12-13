@@ -43,6 +43,10 @@ func (e *CustomFunctionError) Code() errors.ErrorCode {
 // CustomFunctionError. Only these errors fail a decision; every other
 // condition error keeps its existing "does not match" behavior.
 func IsCustomFunctionError(err error) bool {
+	// Avoid allocating the errors.As target on every successful condition.
+	if err == nil {
+		return false
+	}
 	var target *CustomFunctionError
 	return stderrors.As(err, &target)
 }

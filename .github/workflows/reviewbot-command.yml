@@ -574,6 +574,26 @@ jobs:
               sleep "${backoff}"
             done
 
+            # Share the one reduced-context retry with the output-limit path.
+            # Switch both the credential and payload format on provider change.
+            if [[ "$http_code" == 429 && "$provider" == ark && "$attempt" == 1 ]]; then
+              if [[ -n "${DEEPSEEK_API_KEY:-}" ]]; then
+                echo '::notice::Ark HTTP 429. Retrying once with DeepSeek and unified=3.'
+                provider=deepseek
+                api_url='https://api.deepseek.com/chat/completions'
+                api_key="$DEEPSEEK_API_KEY"
+                request_model="${DEEPSEEK_MODEL:-deepseek-flash}"
+              elif (( request_deadline - SECONDS >= 90 )); then
+                echo '::notice::Ark HTTP 429. No DeepSeek credential available. Retrying with unified=3 in 60s.'
+                sleep 60
+              else
+                echo 'ReviewBot reason_code=request_timeout HTTP 429' >&2
+                exit 1
+              fi
+              build_review_input 3
+              continue
+            fi
+
             if [[ ! "${http_code}" =~ ^2[0-9][0-9]$ ]]; then
               if [[ "${http_code}" =~ ^[0-9][0-9][0-9]$ ]]; then
                 echo "ReviewBot reason_code=http_error HTTP ${http_code} (response body omitted)" >&2
@@ -606,7 +626,7 @@ jobs:
             echo "retried=false" >> "${GITHUB_OUTPUT}"
           fi
 
-      # The model step above sees only the active provider key. This guard sees
+      # The model step uses only the key for each destination. This guard sees
       # every secret. Values of 8 characters or more must not enter the artifact.
       - name: Validate and seal review handoff
         if: steps.configuration.outputs.enabled == 'true'

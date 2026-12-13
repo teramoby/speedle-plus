@@ -40,7 +40,9 @@ LargeCond|10K policies with condition, 10K role policies, 10 users/role|8.0
 LargePerm|10K policies, 10K role policies, 10 users/role|8.9
 
 ## CI 每周对比
-每周的 CI（`scripts/ci/run-go-tests.sh weekly`，固定在 `fiona-speedle` 上运行以减少计时噪声，报告中注明运行机器）会在同一台机器上，
-交替运行当前代码和基准版本（2026 年 5 月时的 master，`8fb1481d`）的这些基准测试各五轮，比较每个用例的 ns/op 中位数。
-任一用例比基准慢 20% 以上，`performance` 检查失败，由 weekly 报告分析并开 issue 跟踪。每份 weekly 报告都附有对比表，详见
+每周 CI 固定在 `charming-speedle-2`（Linux x64）上运行 `scripts/ci/run-go-tests.sh weekly`。
+同一次任务在这台机器上交替测试当前代码和基准版本（2026 年 5 月的 master，`8fb1481d`），各跑五轮。
+若任一用例的 ns/op 中位数相对基准的增幅超过 20%，`performance` 检查就会失败。
+每周报告注明运行机器，附上对比表，并为失败项创建 issue 跟踪。
+也可以在 Fiona 上单独[试跑同一套测试](../docs/RUNNERS.md#macos-ci-trial)。对比逻辑见
 [scripts/ci/benchmark.py](../scripts/ci/benchmark.py)。

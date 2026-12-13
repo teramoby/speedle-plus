@@ -13,7 +13,7 @@
 #            on Linux with Docker
 #   weekly   every package with the latest Go release (the gate uses the
 #            go.mod/CI release), the evaluation benchmarks against master as
-#            of May 2026, and staticcheck; on the macOS runner
+#            of May 2026, and staticcheck
 #   regression
 #            after every merge to master: race-detector run of every package
 #            with the file store and the executable guides from docs/; on Linux
@@ -60,7 +60,7 @@ store_dependent=(./pkg/eval ./cmd/spctl/command)
 # go.mod toolchain; nightly also exercises the documentation guides on both
 # toolchains and weekly rebuilds every package on the latest release.
 minimum_toolchain=go1.26.0
-latest_toolchain=go1.27.4
+latest_toolchain=go1.27.5
 weekly_toolchains=("${latest_toolchain}")
 all_toolchains=("${minimum_toolchain}" "${latest_toolchain}")
 

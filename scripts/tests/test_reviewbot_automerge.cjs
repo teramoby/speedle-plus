@@ -42,6 +42,71 @@ const HEAD = '1'.repeat(40), BASE = '2'.repeat(40), OTHER = '3'.repeat(40);
 const owner = 'teramoby', repo = 'speedle-plus', number = 70;
 const names = ['lint / execute', 'test (file) / execute', 'test (etcd) / execute', 'build / execute'];
 const clone = (value) => JSON.parse(JSON.stringify(value));
+const resolveScript = scriptFor('Resolve pull request from GitHub');
+const router = fs.readFileSync(path.join(__dirname, '../../.github/workflows/reviewbot-pr.yml'), 'utf8');
+const repoInfo = {id: 42, full_name: owner + '/' + repo};
+const source = {sha: HEAD, ref: 'topic', repo: repoInfo};
+const trigger = {
+  name: 'ReviewBot PR', event: 'pull_request', conclusion: 'success', display_title: 'An untrusted PR title',
+  path: '.github/workflows/reviewbot-pr.yml', repository: repoInfo, head_repository: repoInfo,
+  head_sha: HEAD, head_branch: source.ref, pull_requests: [{number, head: {sha: HEAD}}],
+};
+async function resolveReview(changedRun = {}, changedPull = {}, candidates = [{number,head:source}]) {
+  const context = {repo: {owner, repo}, payload: {workflow_run: {...trigger, ...changedRun}}};
+  const data = {
+    number, state: 'open', draft: false, user: {type:'User', login:'user'},
+    head: source, base: {sha: BASE, repo: repoInfo}, ...changedPull,
+  };
+  const values = {};
+  const github = {rest:{pulls:{list: async args => {
+    assert.deepEqual(args, {owner,repo,state:'open',head:'fork:topic',per_page:2});
+    return {data:candidates};
+  }, get: async args => {
+    assert.deepEqual(args, {owner, repo, pull_number: number});
+    return {data};
+  }}}};
+  await new AsyncFunction('github','context','core',resolveScript)(github,context,{
+    setOutput: (key,value) => { values[key] = value; }, notice: () => {},
+  });
+  return values;
+}
+test('PR router leaves identity resolution to the default branch workflow', () => {
+  assert.match(router, /pull_request:\s+types: \[opened, synchronize, reopened, ready_for_review\]/);
+  assert.match(router, /permissions: \{\}/);
+  assert.match(router, /runs-on: ubuntu-24.04/);
+  assert.doesNotMatch(router, /uses:|secrets\.|self-hosted|pull_request_target|run-name:/);
+  assert.match(workflow, /workflow_run:\s+workflows: \[ReviewBot PR\]\s+types: \[completed\]/);
+  assert.doesNotMatch(workflow, /pull_request_target|github\.event\.pull_request|context\.issue\.number/);
+});
+test('live GitHub identities determine routing and eligibility for dependency checks', async () => {
+  assert.deepEqual(await resolveReview(), {pull_number:'70',head_sha:HEAD,base_sha:BASE,
+    local_author:'true',dependabot:'false'});
+  const bot = {type:'Bot',login:'dependabot[bot]'};
+  assert.equal((await resolveReview({}, {user:bot})).dependabot, 'true');
+  assert.equal((await resolveReview({}, {user:{type:'Bot', login:'other[bot]'}})).dependabot,'false');
+  assert.equal((await resolveReview({}, {user:null})).local_author,'false');
+  const fork = {id: 88, full_name: 'fork/speedle-plus', owner:{login:'fork'}};
+  for (const candidates of [[], trigger.pull_requests.concat(trigger.pull_requests)]) {
+    assert.deepEqual(await resolveReview({head_repository:fork,pull_requests:[]}, {}, candidates), {});
+  }
+  const out = await resolveReview({head_repository:fork,pull_requests:[]}, {head:{...source,repo:fork},user:bot});
+  assert.equal(out.local_author,'false');
+  assert.equal(out.dependabot,'false');
+  assert.equal(out.pull_number,'70');
+});
+test('unrelated runs, stale revisions and closed or draft PRs cannot request model calls', async () => {
+  for (const change of [
+    {event:'push'}, {conclusion:'failure'}, {name:'other'}, {path:'other'}, {head_repository:null},
+    {repository:{full_name:'wrong/repo'}}, {head_repository:{id:99}}, {head_branch:'wrong'},
+    {head_sha:OTHER}, {head_sha:'short'}, {pull_requests:[{number:-1,head:source}]},
+    {pull_requests:[{number:9007199254740992,head:source}]}, {pull_requests:[{number,head:{sha:OTHER}}]},
+  ]) assert.deepEqual(await resolveReview(change), {}, JSON.stringify(change));
+  for (const change of [
+    {number:71}, {state:'closed'}, {draft:true}, {head:{...source,repo:null}},
+    {head:{...source,sha:OTHER}}, {base:{sha:BASE,repo:{full_name:'other/repo'}}},
+  ]) assert.deepEqual(await resolveReview({},change), {}, JSON.stringify(change));
+});
+
 function runCapturedHeadFixture(matches) {
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'reviewbot-head-'));
   const git=(...args)=>{
@@ -52,18 +117,25 @@ function runCapturedHeadFixture(matches) {
     git('init','-qb','fixture');
     git('-c','user.name=ReviewBot fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','Captured head fixture');
     const actual=git('rev-parse','HEAD');
-    return spawnSync('bash',['-c',capturedHeadScript],{cwd:directory,encoding:'utf8',env:{...process.env,HEAD_SHA:matches?actual:'0'.repeat(40)}});
+    git('remote','add','origin',directory);
+    git('update-ref','refs/pull/70/head',actual);
+    git('-c','user.name=ReviewBot fixture','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-qm','Trusted revision');
+    const trusted=git('rev-parse','HEAD');
+    const result=spawnSync('bash',['-c',capturedHeadScript],{cwd:directory,encoding:'utf8',env:{...process.env,PULL_NUMBER:'70',HEAD_SHA:matches?actual:'0'.repeat(40)}});
+    assert.equal(git('rev-parse','HEAD'),trusted);
+    return result;
   } finally {fs.rmSync(directory,{recursive:true,force:true});}
 }
-test('checkout uses persistent PR head ref with a captured immutable SHA guard',()=>{
-  assert.match(workflow,/ref: refs\/pull\/\$\{\{ github\.event\.pull_request\.number \}\}\/head/);
+test('fetch uses persistent PR head ref with a captured immutable SHA guard',()=>{
+  assert.match(workflow,/ref: \$\{\{ github\.workflow_sha \}\}/);
+  assert.match(capturedHeadScript,/git fetch .*refs\/pull\/\$PULL_NUMBER\/head/);
   const verify=workflow.slice(workflow.indexOf('      - name: Verify captured pull request head'));
-  assert.match(verify,/HEAD_SHA: \$\{\{ github\.event\.pull_request\.head\.sha \}\}/);
+  assert.match(verify,/HEAD_SHA: \$\{\{ needs\.prepare\.outputs\.head_sha \}\}/);
   assert.ok(workflow.indexOf('      - name: Verify captured pull request head')<workflow.indexOf('      - name: Run ReviewBot'));
 });
 test('captured-head shell accepts the exact event head SHA',()=>assert.equal(runCapturedHeadFixture(true).status,0));
 test('captured-head shell rejects a PR ref that advanced before checkout',()=>{
-  const result=runCapturedHeadFixture(false);assert.notEqual(result.status,0);assert.match(result.stderr,/head advanced before checkout/);
+  const result=runCapturedHeadFixture(false);assert.notEqual(result.status,0);assert.match(result.stderr,/head advanced before fetch/);
 });
 function pull(overrides = {}) {
   return {state:'open', draft:false, user:{login:'dependabot[bot]'}, head:{sha:HEAD,repo:{full_name:`${owner}/${repo}`}},base:{sha:BASE},merge_commit_sha:OTHER,...overrides};
@@ -77,7 +149,7 @@ function after(sequence, index) { return clone(sequence[Math.min(index, sequence
 async function executeMerge(options = {}) {
   const calls = [], failures = [], notices = [], outputs = {};
   let now = 0, pulls = 0, runs = 0, jobReads = 0, merged = false;
-  const context = {repo:{owner,repo},issue:{number},payload:{pull_request:pull(options.eventPull)}};
+  const context = {repo:{owner,repo}};
   const rest = {pulls:{},actions:{}};
   rest.pulls.get = async (args) => {
     calls.push(['pull',args]);
@@ -110,7 +182,7 @@ async function executeMerge(options = {}) {
   const DateMock = {now:()=>now};
   const setTimeoutMock = (resolve,ms) => {calls.push(['wait',ms]);now += options.waitAdvance || ms;resolve();};
   let thrown;
-  try {await new AsyncFunction('github','context','core','Date','setTimeout',mergeScript)(github,context,core,DateMock,setTimeoutMock);}
+  try {await new AsyncFunction('github','context','core','Date','setTimeout','process',mergeScript)(github,context,core,DateMock,setTimeoutMock,{env:{HEAD_SHA:HEAD,BASE_SHA:BASE,PULL_NUMBER:String(number)}});}
   catch(error){thrown=error;}
   return {calls,failures,notices,outputs,merged,thrown};
 }
@@ -138,19 +210,18 @@ test('successful gate queries ci.yml pull_request HEAD, latest jobs, and exact s
 });
 test('job-level condition requires safe verdict and same-repository Dependabot',()=>{
   const job=workflow.slice(workflow.indexOf('  automerge-dependabot:'));
-  assert.match(job,/github\.event\.pull_request\.user\.login == 'dependabot\[bot\]'/);
-  assert.match(job,/github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
+  assert.match(job,/needs\.prepare\.outputs\.dependabot == 'true'/);
   assert.match(job,/needs\.review\.outputs\.safe_to_merge == 'true'/);
-  assert.match(job,/needs: \[review, publish\]/);
+  assert.match(job,/needs: \[prepare, review, publish\]/);
 });
 test('dependency auto-merge waiters are grouped per pull request on a hosted runner',()=>{
   const start=workflow.indexOf('  automerge-dependabot:');
   const job=workflow.slice(start,workflow.indexOf('    steps:',start));
   const group=job.match(/^    concurrency:\n      group: (.+)\n      cancel-in-progress: false$/m);
   assert.ok(group,'the waiter must define a non-cancelling concurrency group');
-  assert.equal(group[1],'reviewbot-dependabot-automerge-${{ github.event.pull_request.number }}',
+  assert.equal(group[1],'reviewbot-dependabot-automerge-${{ needs.prepare.outputs.pull_number }}',
     'another dependency PR must not share the concurrency group');
-  const resolve=number=>group[1].replace(/\$\{\{ github\.event\.pull_request\.number \}\}/g,String(number));
+  const resolve=number=>group[1].replace(/\$\{\{ needs\.prepare\.outputs\.pull_number \}\}/g,String(number));
   assert.notEqual(resolve(70),resolve(71));
   assert.match(job,/^    runs-on: ubuntu-24\.04$/m,
     'the waiter must not occupy a self-hosted runner while dependency CI runs');
@@ -162,11 +233,10 @@ function mergeJobEligible({reviewResult='success',publishResult='success',safe='
   const values={
     'needs.review.result':reviewResult,'needs.publish.result':publishResult,
     'needs.review.outputs.safe_to_merge':safe,
-    'github.event.pull_request.user.login':author,
-    'github.event.pull_request.head.repo.full_name':headRepo,
+    'needs.prepare.outputs.dependabot':String(author==='dependabot[bot]' && headRepo===owner+'/'+repo),
     'github.repository':`${owner}/${repo}`,
   };
-  const expression=condition.replace(/needs\.review\.outputs\.safe_to_merge|needs\.(?:review|publish)\.result|github\.event\.pull_request\.(?:user\.login|head\.repo\.full_name)|github\.repository/g,name=>JSON.stringify(values[name]));
+  const expression=condition.replace(/needs\.review\.outputs\.safe_to_merge|needs\.(?:review|publish)\.result|needs\.prepare\.outputs\.dependabot|github\.repository/g,name=>JSON.stringify(values[name]));
   return new Function('always','cancelled',`return (${expression});`)(()=>true,()=>cancelledWorkflow);
 }
 test('cached safe verdict permits merge job when publication is skipped',()=>assert.equal(mergeJobEligible({publishResult:'skipped'}),true));
@@ -175,8 +245,8 @@ test('explicit workflow cancellation blocks merge even after successful publicat
 for(const reviewResult of ['failure','cancelled','skipped'])test(`cached verdict cannot bypass ${reviewResult} review job`,()=>assert.equal(mergeJobEligible({reviewResult,publishResult:'skipped'}),false));
 for(const publishResult of ['failure','cancelled'])test(`${publishResult} publication cannot authorize merge job`,()=>assert.equal(mergeJobEligible({publishResult}),false));
 test('skipped publication without cached safe verdict cannot authorize merge job',()=>assert.equal(mergeJobEligible({publishResult:'skipped',safe:'false'}),false));
-for(const [name,eventPull] of [['human author',{user:{login:'maintainer'}}],['fork head',{head:{sha:HEAD,repo:{full_name:'other/speedle-plus'}}}]])test(`event gate rejects ${name}`,async()=>{
-  const result=await executeMerge({eventPull});failed(result,/Only same-repository Dependabot/);assert.equal(result.calls.length,0);
+for(const [name,eventPull] of [['human author',{user:{login:'maintainer'}}],['fork head',{head:{sha:HEAD,repo:{full_name:'other/speedle-plus'}}}]])test(`live identity gate rejects ${name}`,async()=>{
+  const result=await executeMerge({pulls:[pull(eventPull)]});failed(result,/Only same-repository Dependabot/);assert.deepEqual(result.calls.map(x=>x[0]),['pull']);
 });
 for(const [name,changed] of [['closed',{state:'closed'}],['draft',{draft:true}],['changed head',{head:{sha:OTHER}}],['changed base',{base:{sha:OTHER}}]])test(`live pull gate rejects ${name}`,async()=>{
   const result=await executeMerge({pulls:[pull(changed)]});failed(result,/state, head or base changed/);assert.equal(result.calls.some(([type])=>type==='runs'),false);

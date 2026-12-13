@@ -57,7 +57,7 @@ func TestWriteReadPolicyStore(t *testing.T) {
 		t.Error("should have 10 services in the store")
 	}
 	for _, service := range psr.Services {
-		logging.Default().Info(fmt.Sprintf("%s", service.Name))
+		logging.Default().Info(service.Name)
 	}
 
 }

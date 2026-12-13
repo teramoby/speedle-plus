@@ -16,25 +16,25 @@ to create your query.
 
 Boolean values are considered to be "1" for true, "0" for false.
 
-Times are formatted according to this.QueryDateFormat.
+Times are formatted according to expr.QueryDateFormat.
 */
-func (this EvaluableExpression) ToSQLQuery() (string, error) {
+func (expr EvaluableExpression) ToSQLQuery() (string, error) {
 
 	var stream *tokenStream
 	var transactions *expressionOutputStream
 	var transaction string
 	var err error
 
-	if len(this.tokens) == 0 {
+	if len(expr.tokens) == 0 {
 		return "", nil
 	}
 
-	stream = newTokenStream(this.tokens)
+	stream = newTokenStream(expr.tokens)
 	transactions = new(expressionOutputStream)
 
 	for stream.hasNext() {
 
-		transaction, err = this.findNextSQLString(stream, transactions)
+		transaction, err = expr.findNextSQLString(stream, transactions)
 		if err != nil {
 			return "", err
 		}
@@ -45,7 +45,7 @@ func (this EvaluableExpression) ToSQLQuery() (string, error) {
 	return transactions.createString(" "), nil
 }
 
-func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transactions *expressionOutputStream) (string, error) {
+func (expr EvaluableExpression) findNextSQLString(stream *tokenStream, transactions *expressionOutputStream) (string, error) {
 
 	var token ExpressionToken
 	var ret string
@@ -59,7 +59,7 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 	case PATTERN:
 		ret = fmt.Sprintf("'%s'", token.Value.(*regexp.Regexp).String())
 	case TIME:
-		ret = fmt.Sprintf("'%s'", token.Value.(time.Time).Format(this.QueryDateFormat))
+		ret = fmt.Sprintf("'%s'", token.Value.(time.Time).Format(expr.QueryDateFormat))
 
 	case LOGICALOP:
 		switch logicalSymbols[token.Value.(string)] {
@@ -95,7 +95,7 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 		case NREQ:
 			ret = "NOT RLIKE"
 		default:
-			ret = fmt.Sprintf("%s", token.Value.(string))
+			ret = token.Value.(string)
 		}
 
 	case TERNARY:
@@ -105,7 +105,7 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 		case COALESCE:
 
 			left := transactions.rollback()
-			right, err := this.findNextSQLString(stream, transactions)
+			right, err := expr.findNextSQLString(stream, transactions)
 			if err != nil {
 				return "", err
 			}
@@ -114,16 +114,16 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 		case TERNARY_TRUE:
 			fallthrough
 		case TERNARY_FALSE:
-			return "", errors.New("Ternary operators are unsupported in SQL output")
+			return "", unsupportedSQLTernary.err()
 		}
 	case PREFIX:
 		switch prefixSymbols[token.Value.(string)] {
 
 		case INVERT:
-			ret = fmt.Sprintf("NOT")
+			ret = "NOT"
 		default:
 
-			right, err := this.findNextSQLString(stream, transactions)
+			right, err := expr.findNextSQLString(stream, transactions)
 			if err != nil {
 				return "", err
 			}
@@ -137,7 +137,7 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 		case EXPONENT:
 
 			left := transactions.rollback()
-			right, err := this.findNextSQLString(stream, transactions)
+			right, err := expr.findNextSQLString(stream, transactions)
 			if err != nil {
 				return "", err
 			}
@@ -146,14 +146,14 @@ func (this EvaluableExpression) findNextSQLString(stream *tokenStream, transacti
 		case MODULUS:
 
 			left := transactions.rollback()
-			right, err := this.findNextSQLString(stream, transactions)
+			right, err := expr.findNextSQLString(stream, transactions)
 			if err != nil {
 				return "", err
 			}
 
 			ret = fmt.Sprintf("MOD(%s, %s)", left, right)
 		default:
-			ret = fmt.Sprintf("%s", token.Value.(string))
+			ret = token.Value.(string)
 		}
 	case CLAUSE:
 		ret = "("

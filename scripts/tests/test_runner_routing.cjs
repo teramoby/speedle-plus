@@ -116,7 +116,7 @@ test('review and command jobs retain their explicit runner policies and isolated
   assert.deepEqual(Object.keys(job.ci), ['changes', 'lint', 'test', 'build', 'quick', 'summary']);
   assert.doesNotMatch(sources.ci.replace(/^\s*#.*$/gm, ''), /mysql|mongo|check_etcd/i, 'database backends run nightly, not per PR');
   assert.deepEqual(Object.keys(job.review),
-    ['runner-preflight', 'runner-gate', 'diff-regression', 'review', 'publish', 'automerge-dependabot']);
+    ['prepare', 'runner-preflight', 'runner-gate', 'diff-regression', 'review', 'publish', 'automerge-dependabot']);
   assert.deepEqual(Object.keys(job.commands),
     ['prepare', 'runner-preflight', 'runner-gate', 'analyze', 'publish']);
   assert.deepEqual(Object.keys(job.inline), ['route']);
@@ -136,7 +136,7 @@ test('review and command jobs retain their explicit runner policies and isolated
     assert.doesNotMatch(block, /runs-on:|secrets:|actions\/checkout/, name);
   }
   assert.match(job.commands['runner-preflight'], /^    needs: prepare$/m);
-  assert.match(job.review.review, /^    needs: runner-preflight$/m,
+  assert.match(job.review.review, /^    needs: \[prepare, runner-preflight\]$/m,
     'the model call must wait for the runner-override preflight');
   assert.match(job.commands.analyze, /^    needs: \[prepare, runner-preflight\]$/m,
     'the model call must wait for the runner-override preflight');
@@ -161,46 +161,31 @@ test('review and command jobs retain their explicit runner policies and isolated
   }
   assert.doesNotMatch(lint, /^\s+- charming-speedle$/m, 'the retired runner identity must not stay declared');
 });
-test('same-repository human and bot authors use Speedle; forks and unknown authors stay hosted', () => {
-  const human = github('pull_request_target');
-  const bot = github('pull_request_target'); bot.event.pull_request.user = {login: 'dependabot[bot]', type: 'Bot'};
-  const otherBot = github('pull_request_target'); otherBot.event.pull_request.user = {login: 'automation[bot]', type: 'Bot'};
-  const unknownAuthor = github('pull_request_target'); delete unknownAuthor.event.pull_request.user;
+test('only validated local authors can use Speedle for automatic reviews', () => {
+  const human = github('workflow_run');
   const preflight = preflightOutput(labels);
   for (const id of ['review', 'publish']) {
-    for (const author of [human, bot, otherBot]) {
-      assert.deepEqual(route(job.review[id], author, {}, null, preflight), labels, id);
+    const block = job.review[id];
+    for (const local_author of ['true', 'false', '']) {
+      const needs = {...preflight, prepare: {outputs: {local_author}}};
+      assert.deepEqual(route(block, human, {}, null, needs), local_author === 'true' ? labels : 'ubuntu-24.04');
+      assert.equal(route(block, {...human, repository: 'outsider/speedle-plus'}, {}, null, needs), 'ubuntu-24.04');
     }
-    const forkBot = github('pull_request_target', 'outsider/speedle-plus'); forkBot.event.pull_request.user.type = 'Bot';
-    for (const context of [forkBot, unknownAuthor, github('pull_request_target', 'outsider/speedle-plus'),
-      github('pull_request_target', undefined, {event: {pull_request: {user: {type: 'User'}}}}),
-      github('pull_request_target', 'outsider/speedle-plus', {repository: 'outsider/speedle-plus'})]) {
-      assert.equal(route(job.review[id], context, {}, null, preflight), 'ubuntu-24.04',
-        `${id}: ${JSON.stringify(context)}`);
-    }
+    assert.equal(route(block, human, {}, null, preflight), 'ubuntu-24.04');
   }
-  for (const eventName of ['push', 'workflow_dispatch', 'issue_comment', 'unknown']) {
-    assert.equal(evaluate(value(job.review.review, 'if'), github(eventName)), false);
+  const needs = {prepare: {outputs:{pull_number:'70'}}, 'runner-preflight': {result:'success'}};
+  for (const eventName of ['push', 'workflow_dispatch', 'issue_comment', 'pull_request', 'unknown', 'workflow_run']) {
+    assert.equal(evaluate(value(job.review.review,'if'),github(eventName),{},null,needs), eventName==='workflow_run');
   }
+  assert.equal(evaluate(value(job.review.review,'if'),human,{},null,preflight),false);
 });
 test('model-calling ReviewBot jobs route only on the validated preflight output', () => {
   const validated = ['self-hosted', 'Linux', 'reviewbot'];
-  const needs = preflightOutput(validated);
-  const human = github('pull_request_target');
-  const bot = github('pull_request_target'); bot.event.pull_request.user = {login: 'dependabot[bot]', type: 'Bot'};
-  const otherBot = github('pull_request_target'); otherBot.event.pull_request.user = {login: 'automation[bot]', type: 'Bot'};
-  const unknownAuthor = github('pull_request_target'); delete unknownAuthor.event.pull_request.user;
-  const forkBot = github('pull_request_target', 'outsider/speedle-plus'); forkBot.event.pull_request.user.type = 'Bot';
-
-  for (const author of [human, bot, otherBot]) {
-    assert.deepEqual(route(job.review.review, author, {}, null, needs), validated);
-  }
+  const needs = {...preflightOutput(validated), prepare: {outputs: {local_author:'true'}}};
+  const human = github('workflow_run');
+  assert.deepEqual(route(job.review.review, human, {}, null, needs), validated);
   assert.deepEqual(route(job.commands.analyze, github('issue_comment'), {}, null, needs), validated);
-  for (const context of [forkBot, unknownAuthor, github('pull_request_target', 'outsider/speedle-plus'),
-    github('pull_request_target', undefined, {event: {pull_request: {user: {type: 'User'}}}}),
-    github('pull_request_target', 'outsider/speedle-plus', {repository: 'outsider/speedle-plus'})]) {
-    assert.equal(route(job.review.review, context, {}, null, needs), 'ubuntu-24.04', JSON.stringify(context));
-  }
+  assert.equal(route(job.review.review, human, {}, null, preflightOutput(validated)), 'ubuntu-24.04');
 
   // The model jobs never re-read the mutable variable after the preflight:
   // they run on exactly the label set the preflight validated and published.
@@ -398,8 +383,8 @@ test('every self-hosted Go task can only land on runners the identity guard acce
       }
       const candidates = assertRoutedToAcceptedRunners(mode, event, routed);
       if (mode === 'weekly') {
-        assert.deepEqual(candidates.map(runner => runner.name), ['fiona'],
-          'weekly must schedule only on the macOS runner');
+        assert.deepEqual(candidates.map(runner => runner.name), ['charming-speedle-2'],
+          'weekly must schedule only on the pinned benchmark runner');
       }
       if (['build', 'nightly', 'regression'].includes(mode)) {
         assert.deepEqual(routed, ['self-hosted', 'Linux', 'X64', 'speedle-linux'], mode);
@@ -429,7 +414,7 @@ test('configured runner overrides can only land on runners the identity guard ac
   const overrides = {QUICK_RUNS_ON: pool, HEAD_RUNS_ON: pool};
   const scheduled = {...github('schedule'), ref: 'refs/heads/master'};
   assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'weekly'}),
-    ['self-hosted', 'fiona-speedle']);
+    ['self-hosted', 'charming-speedle-2']);
   assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'nightly'}), JSON.parse(pool));
   assert.deepEqual(route(job.worker.execute, {...github('push'), ref: 'refs/heads/master'}, overrides,
     {mode: 'regression'}), JSON.parse(pool));
@@ -690,7 +675,7 @@ test('both identity guards accept exactly the hosts a scheduling label can selec
 test('the runner inventory covers every scheduling label the workflows declare', () => {
   const routes = declaredRoutes();
   assert.ok(routes.length >= 6, `the workflow scan must find the runner routes, saw ${routes.length}`);
-  for (const label of ['fiona-speedle', 'speedle-linux', 'speedle-macos', 'speedle-runner']) {
+  for (const label of ['charming-speedle-2', 'fiona-speedle', 'speedle-linux', 'speedle-macos', 'speedle-runner']) {
     assert.ok(routingLabels.has(label), `the workflow scan must find the ${label} route`);
   }
   for (const {workflow, labels: routed} of routes) {
@@ -774,6 +759,8 @@ test('the live comparison detects added, removed and relabelled registrations', 
   const live = runnerInventory.map(runner => ({name: runner.name, os: runner.os, labels: [...runner.labels]}));
   assertInventoryMatchesLive(live);
   assert.throws(() => assertInventoryMatchesLive(live.filter(runner => runner.name !== 'donkey-speedle')));
+  assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'charming-speedle-2'
+    ? {...runner, labels: runner.labels.filter(label => label !== 'charming-speedle-2')} : runner)));
   assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'fiona'
     ? {...runner, labels: runner.labels.filter(label => label !== 'fiona-speedle')} : runner)));
   assert.throws(() => assertInventoryMatchesLive(live.map(runner => runner.name === 'ecs-light-teramoby'

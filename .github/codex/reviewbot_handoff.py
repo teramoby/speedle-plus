@@ -15,7 +15,7 @@ MAX_BYTES = 262144
 # fail every publication. Longer values are still scanned.
 MIN_SECRET_LENGTH = 8
 RETRY_NOTICE = (
-    "\n\n_Validation gap: ReviewBot retried after an output-token limit "
+    "\n\n_Validation gap: ReviewBot retried after a rate or output limit "
     "with unified=3 diff context (initial unified=80)._"
 )
 

@@ -44,10 +44,11 @@ Case|Size|Time overhead (μs/op)
 LargePerm|10K policies, 10K role policies, 10 users/role|8.9
 
 ## Weekly comparison in CI
-The weekly CI run (`scripts/ci/run-go-tests.sh weekly`, on `fiona-speedle`) runs these
-benchmarks for the current code and for the baseline, master as it stood in May 2026 (`8fb1481d`),
-alternating five rounds of each on the same machine. The fixed runner reduces timing noise, and the report
-names that runner. It compares each benchmark's median ns/op, and a benchmark more than 20% slower than
-the baseline fails the `performance` check, which the weekly report analyses and tracks in an issue.
-The comparison table is in every weekly report; see
+Weekly CI runs `scripts/ci/run-go-tests.sh weekly` on `charming-speedle-2` (Linux x64).
+In a single run, it alternates five rounds each of the current code and the May 2026
+master baseline (`8fb1481d`) on that machine. A benchmark whose median ns/op is
+more than 20% above the baseline fails the `performance` check. The weekly report
+names the runner, includes the comparison table and tracks failures in an issue.
+The separate [macOS trial](../docs/RUNNERS.md#macos-ci-trial) runs the same suite on Fiona.
+For the comparison logic, see
 [scripts/ci/benchmark.py](../scripts/ci/benchmark.py).

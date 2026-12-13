@@ -139,7 +139,7 @@ func readToken(stream *lexerStream, state lexerState, functions map[string]Expre
 			kind = VARIABLE
 
 			if !completed {
-				return ExpressionToken{}, errors.New("Unclosed parameter bracket"), false
+				return ExpressionToken{}, unclosedParameter.err(), false
 			}
 
 			// above method normally rewinds us to the closing bracket, which we want to skip.
@@ -216,7 +216,7 @@ func readToken(stream *lexerStream, state lexerState, functions map[string]Expre
 			tokenValue, completed = readUntilFalse(stream, true, false, true, isNotQuote)
 
 			if !completed {
-				return ExpressionToken{}, errors.New("Unclosed string literal"), false
+				return ExpressionToken{}, unclosedString.err(), false
 			}
 
 			// advance the stream one position, since reading until false assumes the terminator is a real token
@@ -325,7 +325,7 @@ func readUntilFalse(stream *lexerStream, includeWhitespace bool, breakWhitespace
 		// Use backslashes to escape anything
 		if allowEscaping && character == '\\' {
 			if !stream.canRead() {
-				stream.err = errors.New("Unexpected end of escape sequence")
+				stream.err = incompleteEscape.err()
 				return tokenBuffer.String(), false
 			}
 
@@ -437,10 +437,6 @@ func checkBalance(tokens []ExpressionToken) error {
 		return &ExpressionError{Message: "Unbalanced parenthesis", Position: position}
 	}
 	return nil
-}
-
-func isDigit(character rune) bool {
-	return unicode.IsDigit(character)
 }
 
 func isHexDigit(character rune) bool {

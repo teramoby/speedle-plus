@@ -164,7 +164,7 @@ class ReviewBotResponseTests(unittest.TestCase):
 
     def run_workflow(self, workflow, step, responses, *, http_code="200", mode="review",
                      long_input=False, provider=None, deepseek_model="fixture-deepseek-model",
-                     curl_exit=0, budget=None):
+                     curl_exit=0, budget=None, fallback_key=True):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -202,7 +202,7 @@ class ReviewBotResponseTests(unittest.TestCase):
         git("add", ".")
         git("commit", "-qm", "Untrusted feature")
         head = git("rev-parse", "HEAD")
-        git("checkout", "-q", "--detach", head if workflow == "reviewbot.yml" else base)
+        git("checkout", "-q", "--detach", base)
 
         runtime = root / "runtime"
         runtime.mkdir()
@@ -245,7 +245,8 @@ if curl_exit:
     sys.exit(curl_exit)
 pathlib.Path(args[args.index("--output") + 1]).write_text(
     response if isinstance(response, str) else json.dumps(response))
-sys.stdout.write(os.environ["FIXTURE_HTTP_CODE"])
+codes = os.environ["FIXTURE_HTTP_CODE"].split(",")
+sys.stdout.write(codes[min(index, len(codes) - 1)])
 ''')
         curl.chmod(0o755)
         sleep = stub / "sleep"
@@ -262,7 +263,7 @@ with open(pathlib.Path(os.environ["RUNNER_TEMP"]) / "sleeps.txt", "a") as log:
             "RUNNER_TEMP": str(runtime), "GITHUB_OUTPUT": str(output),
             "BASE_SHA": base, "HEAD_SHA": head, "TRUSTED_SHA": base,
             "ARK_API_KEY": "fixture-not-a-secret", "ARK_MODEL": "fixture-request-model",
-            "DEEPSEEK_API_KEY": "fixture-deepseek-not-a-secret",
+            "DEEPSEEK_API_KEY": "fixture-deepseek-not-a-secret" if fallback_key else "",
             "COMMAND": mode, "REQUEST_B64": encode("UNTRUSTED_REQUEST"),
             "CONTEXT_B64": encode('{"url":"fixture.invalid"}'),
             "HISTORY_B64": encode("UNTRUSTED_HISTORY") if mode == "recheck" else "",
@@ -308,15 +309,12 @@ with open(pathlib.Path(os.environ["RUNNER_TEMP"]) / "sleeps.txt", "a") as log:
         self.assertEqual(timeouts, sorted(timeouts, reverse=True))
         for request in requests:
             self.assertIs(request["stream"], True)
-        if provider == "deepseek":
-            for url in urls:
+        for i, (url, auth) in enumerate(zip(urls, auths, strict=True)):
+            if provider == "deepseek" or (i > 0 and http_code.startswith("429,") and fallback_key):
                 self.assertEqual(url, "https://api.deepseek.com/chat/completions")
-            for auth in auths:
                 self.assertEqual(auth, "deepseek|True")
-        elif provider in (None, "", "ark"):
-            for url in urls:
+            else:
                 self.assertEqual(url, "https://ark.cn-beijing.volces.com/api/plan/v3/responses")
-            for auth in auths:
                 self.assertEqual(auth, "ark|True")
         for private in ("PRIVATE_REASONING", "PRIVATE_PROMPT", "PRIVATE_ERROR",
                         "PRIVATE_INVALID_JSON", "UNTRUSTED_HELPER_EXECUTED",
@@ -415,13 +413,34 @@ with open(pathlib.Path(os.environ["RUNNER_TEMP"]) / "sleeps.txt", "a") as log:
         for workflow, step, _ in WORKFLOWS:
             for response, code, reason in ((filtered, "200", "incomplete_response"),
                                            ({"error": {"message": "PRIVATE_ERROR"}}, "200", "unsuccessful_response"),
-                                           ({"error": {"message": "PRIVATE_ERROR"}}, "429", "http_error")):
+                                           ({"error": {"message": "PRIVATE_ERROR"}}, "401", "http_error")):
                 with self.subTest(workflow=workflow, code=code):
                     result, requests, output = self.run_workflow(workflow, step, [response], http_code=code)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertEqual(len(requests), 1)
                     self.assertEqual(output, "")
                     self.assertIn(reason, result.stderr)
+
+    def test_rate_limit_rebuilds_request_once_and_never_authorizes_merge(self):
+        for workflow, step, _ in WORKFLOWS:
+            for fallback in (True, False):
+                with self.subTest(workflow=workflow, deepseek=fallback):
+                    result, requests, output = self.run_workflow(
+                        workflow, step, ["PRIVATE_ERROR", DEEPSEEK_NORMAL if fallback else NORMAL],
+                        http_code="429,200", fallback_key=fallback)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(len(requests), 2)
+                    self.assertIn("input", requests[0])
+                    self.assertEqual("messages" in requests[1], fallback)
+                    self.assertEqual(self.sleeps, [] if fallback else ["60"])
+                    self.assertIn("unified=3", self.report["message"])
+                    self.assertNotIn("safe_to_merge=true", output)
+            result, requests, output = self.run_workflow(
+                workflow, step, ["PRIVATE_ERROR"] * 2, http_code="429,429")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(len(requests), 2)
+            self.assertEqual(output, "")
+            self.assertIn("HTTP 429", result.stderr)
 
     def test_input_cap_applies_to_both_attempts(self):
         for workflow, step, _ in WORKFLOWS:

@@ -13,23 +13,23 @@ class Spctl < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.9.0/spctl_darwin_arm64"
-      sha256 "f142af6768105e1d0c571aa272baf9a87ba5673df11c82dbc0bc5e3698c7d332"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/spctl_darwin_arm64"
+      sha256 "b50aa360965c035b7094b09722df00c7be2df78f963d4305bd287405096051ab"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.9.0/spctl_darwin_amd64"
-      sha256 "5c6846695842f832fe01f58dac253532b4107f8915ac801c77b123f3b42e318c"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/spctl_darwin_amd64"
+      sha256 "34bd0e987bc6860e00eb6ab9cac7ce5595dd654ec63cb63be6014f2661536223"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.9.0/spctl_linux_arm64"
-      sha256 "f78b6a2b4700a362fc50d520649cdb40ca00ec50969658815e25487fc1491b83"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/spctl_linux_arm64"
+      sha256 "c0abd500f55807193e92e579dd82bb0d630ba9202a1b6da03bb08f0891db8449"
     end
     on_intel do
-      url "https://github.com/teramoby/speedle-plus/releases/download/v1.9.0/spctl_linux_amd64"
-      sha256 "23377d10b03c7bfef095631487e95f9c43ad66d7b24f9e2eeb372e0549cb1305"
+      url "https://github.com/teramoby/speedle-plus/releases/download/v1.10.1/spctl_linux_amd64"
+      sha256 "6115deb4b3ed5edeea93a98c10343c17e1f3154eb583548dd77650f269534e7c"
     end
   end
 

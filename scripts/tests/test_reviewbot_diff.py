@@ -79,8 +79,8 @@ class ReviewBotDiffTests(unittest.TestCase):
         return self.git("rev-parse", "HEAD")
 
     def construct_prompt(self, workflow, step, filename, base, head, mode="review", check=True):
-        # Mirror automatic head checkout and command trusted-workflow checkout.
-        self.git("checkout", "-q", "--detach", head if workflow == "reviewbot.yml" else base)
+        # Both workflows keep the trusted checkout while diffing the PR objects.
+        self.git("checkout", "-q", "--detach", base)
         output = self.root / f"{workflow}-{mode}"
         output.mkdir(exist_ok=True)
         encode = lambda value: base64.b64encode(value.encode()).decode()

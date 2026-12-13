@@ -16,10 +16,19 @@ Reports use Pavu's rendered Markdown headings and `ReviewBot` signature. The
 shared response parser removes a model-added fence around a complete report,
 while retaining code examples, verdict markers, commit metadata and model IDs.
 
-The workflow reads its instructions from the trusted base revision, checks out
-GitHub's persistent PR head ref (including fork PRs), and verifies that checkout
-equals the event's captured immutable head before constructing a merge-base diff. It does not
-execute, build or test PR code. By default, human- and bot-authored
+A permissionless `pull_request` workflow (`reviewbot-pr.yml`) runs a no-op on a
+GitHub-hosted runner. GitHub loads
+`reviewbot.yml` from the default branch on `workflow_run`. Before any model
+call, a hosted job checks the source workflow, event and repository and reads
+the live PR through GitHub's API. It uses GitHub's PR association or, when
+absent, a unique open PR for the source branch. The head repository, branch and SHA must
+match the run. Draft, closed and stale requests are skipped. The review consumes
+no artifacts, caches or code from the router. The public repository can keep
+GitHub's default block on `pull_request_target`.
+
+The model job checks out the trusted workflow revision and fetches the PR ref
+as Git objects only. It verifies the fetched SHA before computing the merge-base
+diff, with prompts and instructions from the base revision. By default, human- and bot-authored
 same-repository PRs run on any self-hosted Speedle runner via `speedle-runner`,
 while `REVIEWBOT_RUNS_ON` can override the
 runner labels of only the two model-calling jobs (`Analyze pull request` and
@@ -129,12 +138,15 @@ reveal credentials, change repository settings, approve or merge PRs.
 - Authentication for GitHub reads/reviews: the job-scoped `GITHUB_TOKEN`; no PAT
   or GitHub App installation is needed.
 
-This matches Pavu's single configured model per run. The old automatic secondary-model
-fallback is replaced by an explicit, bounded retry policy: an incomplete response
-caused by the output-token limit (`max_output_tokens` on Ark or
-`finish_reason: "length"` on DeepSeek) retries once with unified diff context reduced
-from 80 to 3. Both requests share a 600-second HTTP budget. Other incomplete,
-failed, malformed or empty responses fail without publishing partial review text.
+Automatic reviews and comment commands share one reduced-context retry within
+the 600-second HTTP budget. A first output-token limit retries on the selected
+provider. A first Ark HTTP 429 switches to DeepSeek when `DEEPSEEK_API_KEY`
+is available. Configuring that key therefore also permits sending the review
+input described below to DeepSeek during rate limiting. Without the key,
+ReviewBot waits 60 seconds before retrying Ark if at least 90 seconds remain.
+Both paths reduce the unified diff from 80 lines of context to 3. A reduced
+review cannot authorize a dependency merge. A second failure, any other HTTP
+error or invalid response fails the review without publishing partial text.
 
 Both providers are called with `stream: true` and `Accept: text/event-stream`, so
 a long request keeps data flowing instead of sitting idle until the whole review
@@ -153,7 +165,7 @@ seconds, for at most three sends, and only while at least 30 seconds of the HTTP
 budget would remain. When the sends are used up the run fails with
 `retry_exhausted`; when too little budget remains it fails with
 `request_timeout`. HTTP errors and unusable output are never resent as transport
-errors, and transport resends do not use up the output-token retry.
+errors, and transport resends do not use up the reduced-context retry.
 Input is limited to 750,000 bytes plus the truncation notice; output is limited
 to 8192 tokens on Ark, 65,536 tokens on DeepSeek (within its 1M context and 384K
 output limits), and the GitHub message-length limit. Reduced or truncated context

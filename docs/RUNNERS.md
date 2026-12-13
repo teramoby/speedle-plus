@@ -7,11 +7,9 @@ public repository. It does not reuse or change `pavulabs` registrations or
 the `teramoby` default group's access policy.
 
 Every Speedle runner carries `speedle-runner`; the Linux runners also carry
-`speedle-linux`. The macOS runner carries a dedicated scheduling label that the
-weekly workflow pins; the exact label strings appear in the workflow `runs-on`
-values and in `.github/actionlint.yaml`.
-
-Weekly runs stay on the macOS runner through its dedicated scheduling label.
+`speedle-linux`. Weekly runs pin `[self-hosted, charming-speedle-2]`. The macOS
+trials use the dedicated `fiona-speedle` label. The workflow `runs-on` values
+and `.github/actionlint.yaml` list the scheduling labels.
 
 ReviewBot selects `[self-hosted, speedle-runner]`, which all three runners
 carry, and its regression fixture job accepts all three. Its two model-calling
@@ -25,14 +23,13 @@ Go lint and test use the same label, and the Go CI worker accepts both Linux
 runners and the macOS runner for those tasks. Go build, post-merge regression
 and the nightly select `[self-hosted, Linux, X64, speedle-linux]`; their identity
 check also requires Linux x64. Nightly needs Docker for MySQL and the storage
-guides; build needs the Linux Hugo release and `sha256sum`. The weekly selects the macOS
-runner's dedicated scheduling label to reduce timing noise in its benchmark
-check, and its identity step fails any run on an OS or architecture other than
-macOS ARM64, so a host that later carries that label elsewhere cannot silently
-take the run.
-The benchmarks (`scripts/ci/benchmark.py`) measure master as of May 2026 and
-the current code alternately in the same run; each report names the runner that
-measured it.
+guides. Build needs the Linux Hugo release and `sha256sum`. Scheduled and
+manually dispatched `weekly.yml` runs require `charming-speedle-2/Linux/X64`.
+The worker verifies the full identity before checkout, even if another runner
+acquires the same label. Keep this label exclusive to that registration.
+The benchmarks (`scripts/ci/benchmark.py`) alternate between master as of May
+2026 and the current code for five rounds each in the same run. Each report
+names the runner. A slowdown above 20% in median ns/op fails the check.
 A runner administrator must keep `speedle-runner` and `speedle-linux` exclusive
 to the registered instances; adding another host would also admit it to
 credential-bearing jobs. A runner name alone is not a scheduling label.
@@ -77,7 +74,7 @@ directly select this runner or change the trusted worker's routing policy.
 | Nightly four-store regression and Docker storage guides (`nightly.yml`) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
 | Go CI fork PRs, unknown actors or other events | GitHub-hosted |
 | Post-merge file-store regression (`post-merge.yml`, every push to master) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
-| Weekly tests and benchmark comparison (`weekly.yml`) | The macOS runner via its dedicated scheduling label, serialized by the host test lock; its report job is GitHub-hosted |
+| Weekly tests and benchmark comparison (`weekly.yml`) | `charming-speedle-2` (Linux x64) under the host test lock. Its report job runs on GitHub-hosted Ubuntu. |
 | ReviewBot human/bot same-repository PR analysis/publication | Any runner via `speedle-runner` |
 | ReviewBot fork PRs or unknown authors | GitHub-hosted |
 | Dependency auto-merge waiter | GitHub-hosted Ubuntu |
@@ -154,8 +151,8 @@ gh workflow run ci.yml --ref master
 
 Inspect each run's jobs and confirm `runner_name` is one of the registered
 Speedle runners for `speedle-runner` jobs: either Linux runner or the macOS runner.
-The weekly runs on the macOS runner; build, nightly and post-merge regression
-run on a Linux runner.
+Verify weekly runs on `charming-speedle-2` and uploads `weekly-results`.
+Build, nightly and post-merge regression run on a Linux runner.
 The regression job prints its workspace and temp paths; verify every
 registration has a distinct path. An online/idle runner listing alone does not prove checkout,
 tool setup, tests or model connectivity work. The dedicated routing regression
@@ -274,7 +271,6 @@ post-merge regression), `weekly` (`run-go-tests.sh weekly`) or `reviewbot`
 (ReviewBot's tool and Ark reachability checks and its fixture suites, with no
 credentials). `test`, `regression` and `weekly` hold the host test lock. Lint,
 test and reviewbot run on any Speedle runner; normal post-merge regression runs
-on Linux. Weekly trials and the
-scheduled weekly both stay on the macOS runner for lower-noise benchmark
-comparisons.
+on Linux. Use `ci_trial=weekly` for a separate comparison on Fiona when
+available. This trial leaves the regular weekly run pinned to `charming-speedle-2`.
 `build` stays on Linux because it needs the Linux Hugo release and `sha256sum`.

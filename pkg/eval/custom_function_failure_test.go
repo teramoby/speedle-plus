@@ -2,6 +2,7 @@
 package eval
 
 import (
+	stderrors "errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -12,6 +13,31 @@ import (
 	adsapi "github.com/teramoby/speedle-plus/api/ads"
 	"github.com/teramoby/speedle-plus/pkg/errors"
 )
+
+func TestIsCustomFunctionError(t *testing.T) {
+	cause := stderrors.New("function unavailable")
+	failure := newCustomFunctionError("lookup", cause)
+	for _, tc := range []struct {
+		err  error
+		want bool
+	}{
+		{nil, false},
+		{cause, false},
+		{failure, true},
+		{fmt.Errorf("condition: %w", failure), true},
+	} {
+		if got := IsCustomFunctionError(tc.err); got != tc.want {
+			t.Errorf("IsCustomFunctionError(%v) = %v, want %v", tc.err, got, tc.want)
+		}
+	}
+}
+
+func TestIsCustomFunctionErrorNilAllocations(t *testing.T) {
+	allocs := testing.AllocsPerRun(100, func() { IsCustomFunctionError(nil) })
+	if allocs != 0 {
+		t.Fatalf("allocations per IsCustomFunctionError(nil) call = %v, want 0", allocs)
+	}
+}
 
 // failingFunctionServer returns an error response for every call and counts
 // the calls it receives.

@@ -223,10 +223,10 @@ var separatorSymbols = map[string]OperatorSymbol{
 Returns true if this operator is contained by the given array of candidate symbols.
 False otherwise.
 */
-func (this OperatorSymbol) IsModifierType(candidate []OperatorSymbol) bool {
+func (op OperatorSymbol) IsModifierType(candidate []OperatorSymbol) bool {
 
 	for _, symbolType := range candidate {
-		if this == symbolType {
+		if op == symbolType {
 			return true
 		}
 	}
@@ -240,9 +240,9 @@ We could store the stringified symbol somewhere else and not require a duplicate
 OperatorSymbol to string, but that would require more memory, and another field somewhere.
 Adding operators is rare enough that we just stringify it here instead.
 */
-func (this OperatorSymbol) String() string {
+func (op OperatorSymbol) String() string {
 
-	switch this {
+	switch op {
 	case NOOP:
 		return "NOOP"
 	case VALUE:

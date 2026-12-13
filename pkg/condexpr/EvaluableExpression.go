@@ -187,13 +187,13 @@ func newEvaluableExpressionWithFunctionsAndOptions(expression string, functions 
 /*
 Same as `Eval`, but automatically wraps a map of parameters into a `govalute.Parameters` structure.
 */
-func (this EvaluableExpression) Evaluate(parameters map[string]interface{}) (interface{}, error) {
+func (expr EvaluableExpression) Evaluate(parameters map[string]interface{}) (interface{}, error) {
 
 	if parameters == nil {
-		return this.Eval(nil)
+		return expr.Eval(nil)
 	}
 
-	return this.Eval(MapParameters(parameters))
+	return expr.Eval(MapParameters(parameters))
 }
 
 /*
@@ -207,9 +207,9 @@ In all non-error circumstances, this returns the single value result of the expr
 e.g., if the expression is "1 + 1", this will return 2.0.
 e.g., if the expression is "foo + 1" and parameters contains "foo" = 2, this will return 3.0
 */
-func (this EvaluableExpression) Eval(parameters Parameters) (interface{}, error) {
+func (expr EvaluableExpression) Eval(parameters Parameters) (interface{}, error) {
 
-	if this.evaluationStages == nil {
+	if expr.evaluationStages == nil {
 		return nil, nil
 	}
 
@@ -219,16 +219,16 @@ func (this EvaluableExpression) Eval(parameters Parameters) (interface{}, error)
 		parameters = DUMMY_PARAMETERS
 	}
 
-	return this.evaluateStage(this.evaluationStages, parameters)
+	return expr.evaluateStage(expr.evaluationStages, parameters)
 }
 
-func (this EvaluableExpression) evaluateStage(stage *evaluationStage, parameters Parameters) (interface{}, error) {
+func (expr EvaluableExpression) evaluateStage(stage *evaluationStage, parameters Parameters) (interface{}, error) {
 
 	var left, right interface{}
 	var err error
 
 	if stage.leftStage != nil {
-		left, err = this.evaluateStage(stage.leftStage, parameters)
+		left, err = expr.evaluateStage(stage.leftStage, parameters)
 		if err != nil {
 			return nil, err
 		}
@@ -261,13 +261,13 @@ func (this EvaluableExpression) evaluateStage(stage *evaluationStage, parameters
 	}
 
 	if right != shortCircuitHolder && stage.rightStage != nil {
-		right, err = this.evaluateStage(stage.rightStage, parameters)
+		right, err = expr.evaluateStage(stage.rightStage, parameters)
 		if err != nil {
 			return nil, err
 		}
 	}
 
-	if this.ChecksTypes {
+	if expr.ChecksTypes {
 		if stage.typeCheck == nil {
 
 			err = typeCheck(stage.leftTypeCheck, left, stage.symbol, stage.typeErrorFormat)
@@ -309,17 +309,17 @@ func typeCheck(check stageTypeCheck, value interface{}, symbol OperatorSymbol, f
 Returns an array representing the ExpressionTokens that make up this expression.
 It returns nil when the expression was compiled with DropTokensAfterPlan.
 */
-func (this EvaluableExpression) Tokens() []ExpressionToken {
+func (expr EvaluableExpression) Tokens() []ExpressionToken {
 
-	return this.tokens
+	return expr.tokens
 }
 
 /*
 Returns the original expression used to create this EvaluableExpression.
 */
-func (this EvaluableExpression) String() string {
+func (expr EvaluableExpression) String() string {
 
-	return this.inputExpression
+	return expr.inputExpression
 }
 
 /*
@@ -327,9 +327,9 @@ Returns an array representing the variables contained in this EvaluableExpressio
 It returns nil when the expression was compiled with DropTokensAfterPlan,
 since the variables are derived from the released tokens.
 */
-func (this EvaluableExpression) Vars() []string {
+func (expr EvaluableExpression) Vars() []string {
 	var varlist []string
-	for _, val := range this.Tokens() {
+	for _, val := range expr.Tokens() {
 		if val.Kind == VARIABLE {
 			varlist = append(varlist, val.Value.(string))
 		}

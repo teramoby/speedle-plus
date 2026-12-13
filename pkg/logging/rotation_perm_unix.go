@@ -598,14 +598,13 @@ func (w *rotationWriter) writePlatform(p []byte) (int, error) {
 				w.perm = info.Mode().Perm()
 			}
 		} else {
-			updatedStat, updatedInfo, chownErr := applyDescriptorOwner(f, w.filename, w.uid, w.gid, stat, w.chown)
+			_, updatedInfo, chownErr := applyDescriptorOwner(f, w.filename, w.uid, w.gid, stat, w.chown)
 			if chownErr != nil {
 				_ = f.Close()
 				return 0, chownErr
 			}
 			if updatedInfo != nil {
 				info = updatedInfo
-				stat = updatedStat
 			}
 			if w.preservePerm && info.Mode().Perm() != w.perm {
 				updated, chmodErr := applyDescriptorPerm(f, w.filename, w.perm, w.chmod)

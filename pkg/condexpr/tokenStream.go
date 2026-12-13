@@ -8,29 +8,25 @@ type tokenStream struct {
 
 func newTokenStream(tokens []ExpressionToken) *tokenStream {
 
-	var ret *tokenStream
-
-	ret = new(tokenStream)
+	ret := new(tokenStream)
 	ret.tokens = tokens
 	ret.tokenLength = len(tokens)
 	return ret
 }
 
-func (this *tokenStream) rewind() {
-	this.index -= 1
+func (stream *tokenStream) rewind() {
+	stream.index -= 1
 }
 
-func (this *tokenStream) next() ExpressionToken {
+func (stream *tokenStream) next() ExpressionToken {
 
-	var token ExpressionToken
+	token := stream.tokens[stream.index]
 
-	token = this.tokens[this.index]
-
-	this.index += 1
+	stream.index += 1
 	return token
 }
 
-func (this tokenStream) hasNext() bool {
+func (stream tokenStream) hasNext() bool {
 
-	return this.index < this.tokenLength
+	return stream.index < stream.tokenLength
 }
