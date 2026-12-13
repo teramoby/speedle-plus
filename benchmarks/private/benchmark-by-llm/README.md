@@ -24,6 +24,8 @@
 
 源码、策略和脚本保持原独立 Go 模块布局。这个嵌套模块使用固定的外部 Speedle+ 基线，不改变仓库主模块或生产引擎；主模块的 `go list ./...` 不自动包含嵌套模块。
 
+**依赖维护说明**　当前目录的 `go.mod` 和 `go.sum` 包含测试结束后的依赖更新。`MANIFEST.json` 校验当前文件。要复核 2026-10-29 的构建，请使用 [执行时的源码快照](provenance/executed-source.tar.gz) 中的原始模块文件。校验脚本会按 [归档成员哈希](provenance/archive-entry-hashes.json) 核对这两个文件。报告中的测量结果和二进制哈希仍对应原始构建。
+
 ```bash
 cd benchmarks/private/benchmark-by-llm
 python3 verify_archive.py                 # 校验归档与测量矩阵，不启动服务
