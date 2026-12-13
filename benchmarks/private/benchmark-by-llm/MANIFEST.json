@@ -190,13 +190,13 @@
     },
     {
       "path": "go.mod",
-      "bytes": 7825,
-      "sha256": "a745bb541ea0cdecef6e81af55515d065cd98b0688049e7b073a3e8ee250f8f0"
+      "bytes": 7932,
+      "sha256": "75248b36c9432a54f99302ec9a9e89cf6151ac033bb689729e51ed042f09d12e"
     },
     {
       "path": "go.sum",
-      "bytes": 37375,
-      "sha256": "aa97bbf77cd5446f8ee62729c7c5d8178f795502e90a5083c43a54f5b3c7cd69"
+      "bytes": 38427,
+      "sha256": "7383515d051764590a7a83d87d32625120232410b081876f9c7821f83085ff9a"
     },
     {
       "path": "plot-requirements.txt",
