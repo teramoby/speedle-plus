@@ -1,0 +1,46 @@
+name: Nightly scheduler
+
+on:
+  schedule:
+    # GitHub can deliver cron events many hours late. Check the actual clock
+    # every two hours, including 20:17 and 22:17 Beijing time when on time.
+    - cron: '17 */2 * * *'
+
+permissions: {}
+
+concurrency:
+  group: nightly-scheduler
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: github.repository == 'teramoby/speedle-plus' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      # No checkout or external actions in the job with dispatch permission.
+      - name: Dispatch once per Beijing evening
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          now=$(TZ=Asia/Shanghai date '+%F %H%M')
+          clock=${now#* }
+          if [[ "$clock" < 2000 || "$clock" > 2329 ]]; then
+            echo "Outside the evening window ($now Beijing)."
+            exit 0
+          fi
+
+          # 20:00 Beijing is 12:00 UTC on the same date. Count all outcomes,
+          # including queued and failed runs, but exclude human trial runs.
+          workflow="repos/teramoby/speedle-plus/actions/workflows/nightly.yml"
+          count=$(gh api -X GET "$workflow/runs" -f branch=master -f event=workflow_dispatch \
+            -f 'actor=github-actions[bot]' -f "created=>=${now% *}T12:00:00Z" --jq '.total_count')
+          [[ "$count" =~ ^[0-9]+$ ]]
+          if [[ "$count" == 0 ]]; then
+            gh api -X POST "$workflow/dispatches" -f ref=master
+          else
+            echo "Nightly already dispatched this evening."
+          fi

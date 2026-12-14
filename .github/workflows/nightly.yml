@@ -1,9 +1,7 @@
 name: Nightly tests
 
 on:
-  schedule:
-    # 01:00 GMT+8 every day.
-    - cron: '0 17 * * *'
+  # nightly-schedule.yml dispatches the full suite on master in the Beijing evening.
   workflow_dispatch:
     inputs:
       mysql_only:

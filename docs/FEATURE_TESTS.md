@@ -22,8 +22,9 @@ only its own disposable database. Failures are retained across every stage.
   MongoDB document has a separate size limit, so this is not a claim about
   100,000 policies within a single MongoDB service document.
 
-Normal nightly runs at 01:00 Asia/Shanghai. To validate a review branch on the
-self-hosted Linux runners without sending the scheduled report:
+The [nightly scheduler](MYSQL_TESTS.md#nightly-and-manual-runs) targets
+20:17 Asia/Shanghai. To validate a review branch on the self-hosted Linux
+runners without sending the scheduled report:
 
 ```sh
 gh workflow run nightly.yml --repo teramoby/speedle-plus \

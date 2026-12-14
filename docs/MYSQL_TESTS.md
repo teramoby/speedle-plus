@@ -6,9 +6,15 @@ unsupported response; the supported backends retain their Discover tests.
 
 ## Nightly and manual runs
 
-`.github/workflows/nightly.yml` schedules the full nightly suite at 17:00 UTC
-(01:00 Asia/Shanghai). GitHub schedules execute the workflow on the default
-branch, so a workflow change in an unmerged PR does not activate the schedule.
+`.github/workflows/nightly-schedule.yml` checks the actual Beijing time on a
+GitHub-hosted runner every two hours. The first check between 20:00 and 23:30
+(Asia/Shanghai, end exclusive) dispatches the full `nightly.yml` suite on
+`master`. The expected checks are 20:17 and 22:17. GitHub can delay cron
+events by hours, so a daytime check never starts tests or sends a report.
+A queued, failed or successful bot dispatch counts for that evening. Manual
+trials remain available at any time and do not count toward the schedule.
+If GitHub delivers no check in the window, use the manual workflow on
+`master` with both trial options off to run the full suite.
 
 Trusted nightly jobs use `[self-hosted, Linux, X64, speedle-linux]`, the Linux
 pool with Docker. The worker holds a host-wide `flock`
