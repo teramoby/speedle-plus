@@ -269,12 +269,56 @@ test('every Go task uses the protected worker; only classification and reporting
   assert.equal(route(job.mongodb.mongodb, none), 'speedle-linux');
   assert.match(sources.mongodb, /options: \[speedle-runner, speedle-macos, speedle-linux, charming-ci-1, charming-speedle-2, charming-ci-3\]/);
 });
+test('only the hosted scheduler dispatches the nightly suite automatically, once per Beijing evening', () => {
+  const scheduler = read('nightly-schedule.yml');
+  const dispatch = jobs(scheduler).dispatch;
+  assert.match(scheduler, /^on:\n  schedule:/m);
+  assert.match(scheduler, /^    - cron: '17 \*\/2 \* \* \*'$/m);
+  assert.match(scheduler, /group: nightly-scheduler\n  cancel-in-progress: false/);
+  assert.equal(route(dispatch), 'ubuntu-latest');
+  assert.equal(value(dispatch, 'if'), "github.repository == 'teramoby/speedle-plus' && github.ref == 'refs/heads/master'");
+  assert.doesNotMatch(scheduler, /uses:|secrets\./);
+  assert.doesNotMatch(sources.nightly, /^  schedule:/m);
+
+  // Run the real decision script with a fixed clock and no network access.
+  const check = script(dispatch, 'Dispatch once per Beijing evening');
+  function tick(time, count = '0') {
+    const result = spawnSync('bash', ['-c', `
+      date() {
+        [[ "$TZ" == Asia/Shanghai && "$1" == '+%F %H%M' ]] || return 1
+        echo "2026-12-14 $CLOCK"
+      }
+      gh() {
+        echo "$*" >&2
+        if [[ "$3" == GET ]]; then
+          [[ "$COUNT" != error ]] || return 1
+          echo "$COUNT"
+        fi
+      }
+      ${check}
+    `], {encoding: 'utf8', env: {CLOCK: time, COUNT: count}});
+    return {status: result.status, calls: result.stderr.trim()};
+  }
+  const target = 'repos/teramoby/speedle-plus/actions/workflows/nightly.yml';
+  const lookup = `api -X GET ${target}/runs -f branch=master -f event=workflow_dispatch`
+    + ' -f actor=github-actions[bot] -f created=>=2026-12-14T12:00:00Z --jq .total_count';
+  const send = `api -X POST ${target}/dispatches -f ref=master`;
+  for (const time of ['0000', '1452', '1959', '2330', '2359']) {
+    assert.deepEqual(tick(time), {status: 0, calls: ''}, time);
+  }
+  for (const time of ['2000', '2017', '2217', '2329']) {
+    assert.deepEqual(tick(time), {status: 0, calls: lookup + '\n' + send}, time);
+  }
+  assert.deepEqual(tick('2217', '1'), {status: 0, calls: lookup});
+  for (const count of ['error', '', 'null']) {
+    assert.deepEqual(tick('2217', count), {status: 1, calls: lookup});
+  }
+});
 test('scheduled suites run through the worker and report from a hosted job', () => {
-  const cron = {nightly: "'0 17 * * *'", weekly: "'0 11 * * 0'"};  // 01:00 and Sunday 19:00 GMT+8
+  assert.match(sources.weekly, /^    - cron: '0 11 \* \* 0'$/m);  // Sunday 19:00 GMT+8
   for (const kind of ['nightly', 'weekly']) {
     const source = sources[kind];
     assert.match(source, /^permissions:\n  contents: read$/m);
-    assert.match(source, new RegExp(`^    - cron: ${cron[kind].replace(/[*]/g, '\\*')}$`, 'm'));
     assert.match(source, /^  workflow_dispatch:$/m);
     assert.deepEqual(workerInputs(job[kind].run, `${kind}.run`), {mode: kind});
     const report = job[kind].report;
