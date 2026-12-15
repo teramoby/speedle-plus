@@ -21,9 +21,9 @@ count toward the schedule. A daytime check never starts tests or sends a report.
 After a missed window, check for pending runs before starting `nightly.yml`
 manually on `master` with both trial options off.
 
-The protected worker queues on `[self-hosted, Linux, X64, speedle-linux]`.
-The official Nightly script requires `charming-speedle-2` and Docker. If
-another machine accepts the job, the script fails before starting tests.
+The Nightly job calls the protected `mongodb-nightly-validation.yml@master`
+worker and queues on `[self-hosted, Linux, X64, charming-speedle-2]`.
+The worker checks the machine identity before checkout and needs Docker.
 There is no hosted test fallback. The worker holds a host-wide `flock`
 before checking legacy fixed test ports and running tests, to serialize their
 use across the runner processes. It refuses occupied ports without stopping

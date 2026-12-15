@@ -202,7 +202,7 @@ test('the explicit workflow and CI-script inline-Python inventory is isolated an
   const files = sources();
   assert.ok(files.length > 0, 'no sources discovered');
   const invocations = files.flatMap(([file, absolute]) => inspectSource(file, fs.readFileSync(absolute, 'utf8')));
-  assert.equal(invocations.length, 59, `discovered invocation count ${invocations.length} must match the reviewed inventory`);
+  assert.equal(invocations.length, 61, `discovered invocation count ${invocations.length} must match the reviewed inventory`);
   assert.deepEqual(invocations.filter(invocation => invocation.kind !== 'probe' && !invocation.isolated), []);
   assert.deepEqual(invocations.filter(invocation => !invocation.guarded), []);
 
@@ -222,6 +222,7 @@ test('the explicit workflow and CI-script inline-Python inventory is isolated an
     ['.github/workflows/mongodb-nightly-validation.yml', 'probe'],
     ['.github/workflows/mongodb-nightly-validation.yml', 'probe'],
     ['.github/workflows/mongodb-nightly-validation.yml', 'stdin'],
+    ['.github/workflows/mongodb-nightly-validation.yml', 'stdin'],
     ['scripts/ci/condition-conformance.sh', 'module'],
     ['scripts/ci/run-go-tests.sh', 'command'],
     ['scripts/ci/run-go-tests.sh', 'command'],
@@ -234,6 +235,7 @@ test('the explicit workflow and CI-script inline-Python inventory is isolated an
     ['.github/workflows/go-ci-worker.yml', 'script'],
     ['.github/workflows/go-ci-worker.yml', 'script'],
     ['.github/workflows/go-ci-worker.yml', 'script'],
+    ['.github/workflows/mongodb-nightly-validation.yml', 'script'],
     ['.github/workflows/mongodb-nightly-validation.yml', 'script'],
     ['.github/workflows/mongodb-nightly-validation.yml', 'script'],
     ['.github/workflows/mongodb-nightly-validation.yml', 'script'],

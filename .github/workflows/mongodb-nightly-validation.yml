@@ -3,6 +3,7 @@ name: MongoDB nightly validation
 # The scheduled nightly runs this regression with every backend; this
 # workflow runs it on demand, on any speedle-runner including macOS.
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       nightly_trial:
@@ -35,14 +36,106 @@ permissions:
 # the Go tests need, and any speedle-runner may run either. An inventory-only
 # run uses no test ports, so it never waits behind a nightly.
 concurrency:
-  group: ${{ github.event.inputs.inventory_only == 'true' && format('runner-inventory-{0}', github.run_id) || 'nightly-tests' }}
+  # Reusing the caller's group here would deadlock the two workflows.
+  group: ${{ startsWith(github.workflow_ref, 'teramoby/speedle-plus/.github/workflows/nightly.yml@') && format('nightly-worker-{0}', github.run_id) || github.event.inputs.inventory_only == 'true' && format('runner-inventory-{0}', github.run_id) || 'nightly-tests' }}
   cancel-in-progress: false
 
 jobs:
+  # The nightly caller owns the nightly-tests group and the report secrets.
+  # Keep the worker on this allowlisted workflow at master with no inputs.
+  nightly:
+    name: execute
+    if: >-
+      github.repository == 'teramoby/speedle-plus' && github.event_name == 'workflow_dispatch' &&
+      startsWith(github.workflow_ref, 'teramoby/speedle-plus/.github/workflows/nightly.yml@')
+    runs-on: ["self-hosted", "Linux", "X64", "charming-speedle-2"]
+    timeout-minutes: 150
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - name: Verify nightly runner
+        run: |
+          set -euo pipefail
+          test "${RUNNER_ENVIRONMENT}/${RUNNER_NAME}/${RUNNER_OS}/${RUNNER_ARCH}" = self-hosted/charming-speedle-2/Linux/X64
+          command -v flock
+          command -v python3
+
+      - name: Checkout code
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Setup Node for scheduled checks
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Run Go tests
+        id: tests
+        env:
+          CI_TASK: nightly
+          RESULTS_DIR: test-results
+          SP_APP_NAME: ''
+          PMS_ADMIN_TOKEN: ''
+          ADS_ADMIN_TOKEN: ''
+          CA_LOCATION: ''
+          CERT_LOCATION: ''
+          KEY_LOCATION: ''
+          PMS_ENDPOINT: http://127.0.0.1:6733
+          ADS_ENDPOINT: http://127.0.0.1:6734
+        run: |
+          set -euo pipefail
+          GOPATH="$(go env GOPATH)"
+          export GOPATH
+          # Serialize port checks and service lifetimes with other jobs on the host.
+          exec 9>/tmp/speedle-plus-test-services.lock
+          flock -w 7200 9
+          python3 -I - <<'PYTHON'
+          import sys; sys.flags.isolated or sys.exit("run with python3 -I"); sys.flags.optimize == 0 or sys.exit("python3 inline checks require optimization to be disabled")
+          import os; unsafe = any(p in sys.path for p in ("", ".", os.getcwd(), os.environ.get("GITHUB_WORKSPACE")) if p is not None); unsafe and sys.exit("python3 -I must exclude the checkout and working directory from sys.path")
+          import errno
+          import socket
+          for port in (2379, 2380, 27017, 6733, 6734):
+              for family, address in ((socket.AF_INET, '0.0.0.0'), (socket.AF_INET, '127.0.0.1'), (socket.AF_INET6, '::'), (socket.AF_INET6, '::1')):
+                  try:
+                      with socket.socket(family, socket.SOCK_STREAM) as probe:
+                          probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                          if family == socket.AF_INET6:
+                              probe.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+                          probe.bind((address, port))
+                  except OSError as error:
+                      if family == socket.AF_INET6 and error.errno in (errno.EAFNOSUPPORT, errno.EADDRNOTAVAIL):
+                          continue
+                      raise SystemExit(f'Test service port {port} is in use; refusing to touch an existing service.') from error
+          print('Local etcd, MongoDB, PMS and ADS test ports are unused.')
+          PYTHON
+          scripts/ci/run-go-tests.sh nightly
+
+      - name: Clean owned MySQL containers
+        if: always() && steps.tests.outcome != 'skipped' && steps.checkout.outcome == 'success'
+        run: python3 -I scripts/ci/run-mysql-tests.py --cleanup
+
+      - name: Upload scheduled test results
+        if: always() && steps.tests.outcome != 'skipped' && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: nightly-results
+          path: test-results/
+          if-no-files-found: warn
+
   mongodb:
     name: MongoDB
     # Shared CI registrations are inventory-only and never enter this job.
-    if: ${{ !contains(fromJSON('["charming-ci-1","charming-speedle-2","charming-ci-3"]'), github.event.inputs.runner) }}
+    if: ${{ github.repository == 'teramoby/speedle-plus' && github.event_name == 'workflow_dispatch' && startsWith(github.workflow_ref, 'teramoby/speedle-plus/.github/workflows/mongodb-nightly-validation.yml@') && !contains(fromJSON('["charming-ci-1","charming-speedle-2","charming-ci-3"]'), github.event.inputs.runner) }}
     runs-on: ${{ (github.event.inputs.nightly_trial == 'true' || (github.event.inputs.ci_trial != '' && github.event.inputs.ci_trial != 'none')) && 'fiona-speedle' || github.event.inputs.runner || 'speedle-runner' }}
     timeout-minutes: ${{ (github.event.inputs.nightly_trial == 'true' || github.event.inputs.ci_trial == 'weekly') && 150 || 60 }}
     steps:
@@ -235,7 +328,7 @@ jobs:
   shared-inventory:
     name: Shared runner inventory
     if: >-
-      ${{ github.repository == 'teramoby/speedle-plus' && github.event_name == 'workflow_dispatch' &&
+      ${{ github.repository == 'teramoby/speedle-plus' && github.event_name == 'workflow_dispatch' && startsWith(github.workflow_ref, 'teramoby/speedle-plus/.github/workflows/mongodb-nightly-validation.yml@') &&
           contains(fromJSON('["charming-ci-1","charming-speedle-2","charming-ci-3"]'), github.event.inputs.runner) }}
     permissions: {}
     runs-on: >-
