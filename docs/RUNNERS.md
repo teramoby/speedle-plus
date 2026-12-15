@@ -7,7 +7,7 @@ public repository. It does not reuse or change `pavulabs` registrations or
 the `teramoby` default group's access policy.
 
 Every Speedle runner carries `speedle-runner`; the Linux runners also carry
-`speedle-linux`. Weekly runs pin `[self-hosted, charming-speedle-2]`. The macOS
+`speedle-linux`. Nightly and weekly runs pin `[self-hosted, charming-speedle-2]`. The macOS
 trials use the dedicated `fiona-speedle` label. The workflow `runs-on` values
 and `.github/actionlint.yaml` list the scheduling labels.
 
@@ -20,11 +20,11 @@ override fails the run before a provider key reaches a runner. The allowlist
 comparison is case-sensitive: a value that differs in case from an approved
 set is rejected.
 Go lint and test use the same label, and the Go CI worker accepts both Linux
-runners and the macOS runner for those tasks. Go build, post-merge regression
-and the nightly select `[self-hosted, Linux, X64, speedle-linux]`; their identity
+runners and the macOS runner for those tasks. Go build and post-merge regression
+select `[self-hosted, Linux, X64, speedle-linux]`; their identity
 check also requires Linux x64. Nightly needs Docker for MySQL and the storage
 guides. Build needs the Linux Hugo release and `sha256sum`. Scheduled and
-manually dispatched `weekly.yml` runs require `charming-speedle-2/Linux/X64`.
+manual nightly and weekly tests require `charming-speedle-2/Linux/X64`.
 The worker verifies the full identity before checkout, even if another runner
 acquires the same label. Keep this label exclusive to that registration.
 The benchmarks (`scripts/ci/benchmark.py`) alternate between master as of May
@@ -71,7 +71,7 @@ directly select this runner or change the trusted worker's routing policy.
 | Go lint for repository human/bot pushes, manual dispatch and human/bot same-repository PRs | Any runner via `speedle-runner` |
 | Go build (including the site checks in `verify.sh`) for those trusted events | Either Linux runner via `speedle-linux` |
 | Go tests for those trusted events, both file/etcd modes | Any runner via `speedle-runner`, serialized by the host test lock |
-| Nightly four-store regression and Docker storage guides (`nightly.yml`) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
+| Nightly four-store regression and Docker storage guides (`nightly.yml`) | `charming-speedle-2` under the host test lock. Only the separate report job is GitHub-hosted. |
 | Go CI fork PRs, unknown actors or other events | GitHub-hosted |
 | Post-merge file-store regression (`post-merge.yml`, every push to master) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
 | Weekly tests and benchmark comparison (`weekly.yml`) | `charming-speedle-2` (Linux x64) under the host test lock. Its report job runs on GitHub-hosted Ubuntu. |
@@ -152,7 +152,7 @@ gh workflow run ci.yml --ref master
 Inspect each run's jobs and confirm `runner_name` is one of the registered
 Speedle runners for `speedle-runner` jobs: either Linux runner or the macOS runner.
 Verify weekly runs on `charming-speedle-2` and uploads `weekly-results`.
-Build, nightly and post-merge regression run on a Linux runner.
+Nightly queues on `charming-speedle-2`. Build and post-merge regression use the Linux pool.
 The regression job prints its workspace and temp paths; verify every
 registration has a distinct path. An online/idle runner listing alone does not prove checkout,
 tool setup, tests or model connectivity work. The dedicated routing regression
@@ -257,7 +257,7 @@ script checks. It uses the nightly host lock, port preflight and sanitized test
 environment; results are uploaded as a trial-results artifact. Its concurrency
 group remains `nightly-tests`. Use `install_flock: true` if the existing macOS
 host lacks `flock`. This explicit trial requires Docker Desktop running;
-the normal nightly uses the Linux pool with Docker. On macOS,
+the normal nightly uses `charming-speedle-2` with Docker. On macOS,
 `run-go-tests.sh` gives Docker a copy of the user's config without its keychain
 credential store, which a runner service cannot open; the test images are
 public.

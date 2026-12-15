@@ -2,11 +2,8 @@ name: Nightly scheduler
 
 on:
   schedule:
-    # GitHub can deliver cron events many hours late. Check the actual clock
-    # every two hours, including 20:17 and 22:17 Beijing time when on time.
-    - cron: '17 */2 * * *'
-    # Extra checks at 20:47, 21:47 and 22:47 Beijing time.
-    - cron: '47 12-14 * * *'
+    # 20:17 and 22:17 Beijing. Reject delayed daytime deliveries below.
+    - cron: '17 12,14 * * *'
   # An independent timer can wake this same gated, serialized job.
   workflow_dispatch:
 

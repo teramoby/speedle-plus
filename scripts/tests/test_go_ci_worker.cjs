@@ -11,11 +11,12 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../.github/workflows/go-ci-worker.yml'), 'utf8');
 const pool = ['self-hosted', 'Linux', 'X64', 'speedle-linux'];
 const anyRunner = ['self-hosted', 'speedle-runner'];
-const weeklyRunner = ['self-hosted', 'charming-speedle-2'];
+const pinnedModes = ['nightly', 'weekly'];
+const pinnedRunner = ['self-hosted', 'charming-speedle-2'];
 // Nightly needs Docker; build and post-merge regression also use Linux.
-// Weekly pins a single runner and verifies its full identity at runtime.
-const linuxModes = ['build', 'nightly', 'regression'];
-const routeFor = mode => mode === 'quick' ? 'ubuntu-latest' : linuxModes.includes(mode) ? pool : mode === 'weekly' ? weeklyRunner : anyRunner;
+// Nightly and weekly pin a single runner and verify its full identity at runtime.
+const linuxModes = ['build', 'regression'];
+const routeFor = mode => mode === 'quick' ? 'ubuntu-latest' : linuxModes.includes(mode) ? pool : pinnedModes.includes(mode) ? pinnedRunner : anyRunner;
 const repository = 'teramoby/speedle-plus';
 function step(name) {
   const parts = source.split(`      - name: ${name}\n`);
@@ -442,7 +443,7 @@ test('workflow steps keep their keys and block scalars inside the sequence entry
     }
   }
 });
-test('trusted events pin weekly to charming-speedle-2, build/nightly/regression to Linux and lint/test to any Speedle runner', () => {
+test('trusted events pin nightly and weekly to charming-speedle-2, build/regression to Linux and lint/test to any Speedle runner', () => {
   const push = context('push'), dispatch = context('workflow_dispatch');
   push.event = {sender: {type: 'User'}}; dispatch.event = {sender: {type: 'User'}};
   const merged = context('push'); merged.ref = 'refs/heads/master'; merged.event = {sender: {type: 'Bot'}};
@@ -485,7 +486,7 @@ test('identity check accepts the Speedle runners for the tasks each may run', ()
         encoding: 'utf8', env: {...process.env, RUNNER_NAME, RUNNER_OS, RUNNER_ARCH, CI_TASK},
       });
       const host = `${RUNNER_NAME}/${RUNNER_OS}/${RUNNER_ARCH}`;
-      const allowed = CI_TASK === 'weekly' ? host === 'charming-speedle-2/Linux/X64' :
+      const allowed = pinnedModes.includes(CI_TASK) ? host === 'charming-speedle-2/Linux/X64' :
         ['charming-speedle-2/Linux/X64', 'donkey-speedle/Linux/X64'].includes(host) ||
         (host === 'fiona/macOS/ARM64' && !linuxModes.includes(CI_TASK));
       assert.equal(result.status === 0, allowed, `${host}/${CI_TASK}: ${result.stderr}`);
@@ -493,8 +494,8 @@ test('identity check accepts the Speedle runners for the tasks each may run', ()
         assert.equal(result.status, 1, `${host}/${CI_TASK}`);
         assert.match(result.stderr, new RegExp(`Task ${CI_TASK} needs a Linux runner\\.`));
       }
-      // Even an approved runner with the same platform must fail the weekly guard.
-      if (CI_TASK === 'weekly' && ['donkey-speedle/Linux/X64', 'fiona/macOS/ARM64'].includes(host)) {
+      // Even an approved runner with the same platform must fail the pinned runner guard.
+      if (pinnedModes.includes(CI_TASK) && ['donkey-speedle/Linux/X64', 'fiona/macOS/ARM64'].includes(host)) {
         assert.equal(result.status, 1, host);
         assert.match(result.stderr, /requires charming-speedle-2 on Linux X64/, host);
       }
@@ -933,7 +934,7 @@ test('queue runner overrides retain trusted eligibility and replace task default
           c.event.pull_request.labels = label ? [{name: label}] : [];
           const vars = {HEAD_RUNS_ON: configured, QUICK_RUNS_ON: '["self-hosted","fiona-speedle"]'};
           const expected = mode === 'quick' ? ['self-hosted', 'fiona-speedle'] :
-            mode === 'weekly' ? weeklyRunner :
+            pinnedModes.includes(mode) ? pinnedRunner :
             event === 'pull_request' && label === 'merge-head' && configured ? JSON.parse(configured) : routeFor(mode);
           assert.deepEqual(route(c, {mode}, vars), expected);
           c.event.pull_request.head.repo.full_name = 'outsider/fork';

@@ -7,9 +7,9 @@ unsupported response; the supported backends retain their Discover tests.
 ## Nightly and manual runs
 
 `.github/workflows/nightly-schedule.yml` checks the Beijing clock on
-GitHub-hosted Ubuntu every two hours, with extra checks at 20:47, 21:47
-and 22:47. An independent timer can dispatch the same scheduler at 21:17
-even if GitHub delays all scheduled events. To wake it manually, run
+GitHub-hosted Ubuntu at 20:17 and 22:17. An independent timer can dispatch
+the same scheduler at 21:17 even if GitHub delays all scheduled events.
+To wake it manually, run
 `gh workflow run nightly-schedule.yml --repo teramoby/speedle-plus --ref master`.
 
 All checks share one concurrency group. The first check from 20:00 through
@@ -21,8 +21,8 @@ count toward the schedule. A daytime check never starts tests or sends a report.
 After a missed window, check for pending runs before starting `nightly.yml`
 manually on `master` with both trial options off.
 
-Trusted nightly jobs use `[self-hosted, Linux, X64, speedle-linux]`, the Linux
-pool with Docker. The worker holds a host-wide `flock`
+Nightly tests wait for `[self-hosted, charming-speedle-2]` with Docker.
+There is no hosted test fallback. The worker holds a host-wide `flock`
 before checking legacy fixed test ports and running tests, to serialize their
 use across the runner processes. It refuses occupied ports without stopping
 host services.
