@@ -5,6 +5,10 @@ on:
     # GitHub can deliver cron events many hours late. Check the actual clock
     # every two hours, including 20:17 and 22:17 Beijing time when on time.
     - cron: '17 */2 * * *'
+    # Extra checks at 20:47, 21:47 and 22:47 Beijing time.
+    - cron: '47 12-14 * * *'
+  # An independent timer can wake this same gated, serialized job.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -36,11 +40,27 @@ jobs:
           # 20:00 Beijing is 12:00 UTC on the same date. Count all outcomes,
           # including queued and failed runs, but exclude human trial runs.
           workflow="repos/teramoby/speedle-plus/actions/workflows/nightly.yml"
-          count=$(gh api -X GET "$workflow/runs" -f branch=master -f event=workflow_dispatch \
-            -f 'actor=github-actions[bot]' -f "created=>=${now% *}T12:00:00Z" --jq '.total_count')
-          [[ "$count" =~ ^[0-9]+$ ]]
-          if [[ "$count" == 0 ]]; then
-            gh api -X POST "$workflow/dispatches" -f ref=master
-          else
+          check_runs() {
+            count=$(gh api -X GET "$workflow/runs" -f branch=master -f event=workflow_dispatch \
+              -f 'actor=github-actions[bot]' -f "created=>=${now% *}T12:00:00Z" --jq '.total_count')
+            [[ "$count" =~ ^[0-9]+$ ]]
+          }
+          check_runs
+          if [[ "$count" != 0 ]]; then
             echo "Nightly already dispatched this evening."
+            exit 0
           fi
+
+          gh api -X POST "$workflow/dispatches" -f ref=master
+          # Keep the concurrency lock until the next check can see this run.
+          # Never repeat the POST on an ambiguous response.
+          for delay in 2 4 8 16 30; do
+            sleep "$delay"
+            check_runs
+            if [[ "$count" != 0 ]]; then
+              echo "Nightly dispatch confirmed for ${now% *} Beijing."
+              exit 0
+            fi
+          done
+          echo "::error::No bot nightly visible after dispatch. Check Actions before retrying."
+          exit 1

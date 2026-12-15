@@ -274,6 +274,8 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
   const dispatch = jobs(scheduler).dispatch;
   assert.match(scheduler, /^on:\n  schedule:/m);
   assert.match(scheduler, /^    - cron: '17 \*\/2 \* \* \*'$/m);
+  assert.match(scheduler, /^    - cron: '47 12-14 \* \* \*'$/m);
+  assert.match(scheduler, /^  workflow_dispatch:\n\npermissions: \{\}/m);
   assert.match(scheduler, /group: nightly-scheduler\n  cancel-in-progress: false/);
   assert.equal(route(dispatch), 'ubuntu-latest');
   assert.equal(value(dispatch, 'if'), "github.repository == 'teramoby/speedle-plus' && github.ref == 'refs/heads/master'");
@@ -282,8 +284,9 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
 
   // Run the real decision script with a fixed clock and no network access.
   const check = script(dispatch, 'Dispatch once per Beijing evening');
-  function tick(time, count = '0') {
+  function tick(time, count = '0', after = '1') {
     const result = spawnSync('bash', ['-c', `
+      sleep() { :; }
       date() {
         [[ "$TZ" == Asia/Shanghai && "$1" == '+%F %H%M' ]] || return 1
         echo "2026-12-14 $CLOCK"
@@ -293,10 +296,15 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
         if [[ "$3" == GET ]]; then
           [[ "$COUNT" != error ]] || return 1
           echo "$COUNT"
+        elif [[ "$3" == POST ]]; then
+          [[ "$AFTER" != rejected ]] || return 1
+          COUNT="$AFTER"
+        else
+          return 1
         fi
       }
       ${check}
-    `], {encoding: 'utf8', env: {CLOCK: time, COUNT: count}});
+    `], {encoding: 'utf8', env: {CLOCK: time, COUNT: count, AFTER: after}});
     return {status: result.status, calls: result.stderr.trim()};
   }
   const target = 'repos/teramoby/speedle-plus/actions/workflows/nightly.yml';
@@ -306,12 +314,16 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
   for (const time of ['0000', '1452', '1959', '2330', '2359']) {
     assert.deepEqual(tick(time), {status: 0, calls: ''}, time);
   }
-  for (const time of ['2000', '2017', '2217', '2329']) {
-    assert.deepEqual(tick(time), {status: 0, calls: lookup + '\n' + send}, time);
+  for (const time of ['2000', '2017', '2047', '2117', '2147', '2217', '2247', '2329']) {
+    assert.deepEqual(tick(time), {status: 0, calls: [lookup, send, lookup].join('\n')}, time);
   }
+  assert.deepEqual(tick('2117', '1'), {status: 0, calls: lookup});
   assert.deepEqual(tick('2217', '1'), {status: 0, calls: lookup});
+  assert.deepEqual(tick('2117', '0', 'rejected'), {status: 1, calls: [lookup, send].join('\n')});
+  assert.deepEqual(tick('2117', '0', '0'), {status: 1, calls: [lookup, send, ...Array(5).fill(lookup)].join('\n')});
   for (const count of ['error', '', 'null']) {
     assert.deepEqual(tick('2217', count), {status: 1, calls: lookup});
+    assert.deepEqual(tick('2117', '0', count), {status: 1, calls: [lookup, send, lookup].join('\n')});
   }
 });
 test('scheduled suites run through the worker and report from a hosted job', () => {
