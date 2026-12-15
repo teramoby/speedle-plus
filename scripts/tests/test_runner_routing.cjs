@@ -424,6 +424,16 @@ function assertRoutedToAcceptedRunners(mode, event, routed) {
   }
   return candidates;
 }
+test('official nightly invokes the self-hosted worker only in the canonical dispatch context', () => {
+  const gate = value(job.nightly.run, 'if');
+  const dispatch = github('workflow_dispatch');
+  assert.equal(evaluate(gate, dispatch), true);
+  assert.equal(evaluate(gate, {...dispatch, repository: 'other/speedle-plus'}), false);
+  for (const event of ['pull_request', 'schedule', 'push']) assert.equal(evaluate(gate, github(event)), false);
+  const overrides = {QUICK_RUNS_ON: '"ubuntu-latest"', HEAD_RUNS_ON: '"ubuntu-latest"'};
+  assert.deepEqual(route(job.worker.execute, dispatch, overrides, {mode: 'nightly'}),
+    ['self-hosted', 'Linux', 'X64', 'speedle-linux']);
+});
 test('every self-hosted Go task can only land on runners the identity guard accepts', () => {
   const trusted = [
     ['workflow_dispatch', github('workflow_dispatch')],
@@ -440,11 +450,11 @@ test('every self-hosted Go task can only land on runners the identity guard acce
         continue;
       }
       const candidates = assertRoutedToAcceptedRunners(mode, event, routed);
-      if (mode === 'weekly' || mode === 'nightly') {
+      if (mode === 'weekly') {
         assert.deepEqual(candidates.map(runner => runner.name), ['charming-speedle-2'],
-          'nightly and weekly must queue on charming');
+          'weekly must schedule only on the pinned benchmark runner');
       }
-      if (['build', 'regression'].includes(mode)) {
+      if (['build', 'nightly', 'regression'].includes(mode)) {
         assert.deepEqual(routed, ['self-hosted', 'Linux', 'X64', 'speedle-linux'], mode);
         assert.deepEqual(candidates.map(runner => runner.name), ['charming-speedle-2', 'donkey-speedle'],
           `${mode} must schedule only on the Linux pool`);
@@ -452,20 +462,6 @@ test('every self-hosted Go task can only land on runners the identity guard acce
       if (['lint', 'test'].includes(mode)) assert.deepEqual(routed, labels, mode);
     }
   }
-});
-test('nightly tests queue on charming and skip calls that could fall back to hosted compute', () => {
-  const gate = value(job.worker.execute, 'if');
-  const dispatch = github('workflow_dispatch');
-  const fork = {...dispatch, repository: 'other/speedle-plus'};
-  for (const context of [dispatch, fork, github('pull_request'), github('schedule'), github('push')]) {
-    assert.equal(evaluate(gate, context, {}, {mode: 'nightly'}), context === dispatch);
-    for (const mode of ['test', 'build', 'weekly', 'quick', 'lint', 'regression']) {
-      assert.equal(evaluate(gate, context, {}, {mode}), true, mode);
-    }
-  }
-  const hosted = {QUICK_RUNS_ON: '"ubuntu-latest"', HEAD_RUNS_ON: '"ubuntu-latest"'};
-  assert.deepEqual(route(job.worker.execute, dispatch, hosted, {mode: 'nightly'}),
-    ['self-hosted', 'charming-speedle-2']);
 });
 test('configured runner overrides can only land on runners the identity guard accepts', () => {
   const pool = '["self-hosted","Linux","X64","speedle-linux"]';
@@ -487,8 +483,7 @@ test('configured runner overrides can only land on runners the identity guard ac
   const scheduled = {...github('schedule'), ref: 'refs/heads/master'};
   assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'weekly'}),
     ['self-hosted', 'charming-speedle-2']);
-  assert.deepEqual(route(job.worker.execute, github('workflow_dispatch'), overrides, {mode: 'nightly'}),
-    ['self-hosted', 'charming-speedle-2']);
+  assert.deepEqual(route(job.worker.execute, scheduled, overrides, {mode: 'nightly'}), JSON.parse(pool));
   assert.deepEqual(route(job.worker.execute, {...github('push'), ref: 'refs/heads/master'}, overrides,
     {mode: 'regression'}), JSON.parse(pool));
 });

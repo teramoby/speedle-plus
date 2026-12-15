@@ -11,12 +11,11 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.resolve(__dirname, '../../.github/workflows/go-ci-worker.yml'), 'utf8');
 const pool = ['self-hosted', 'Linux', 'X64', 'speedle-linux'];
 const anyRunner = ['self-hosted', 'speedle-runner'];
-const pinnedModes = ['nightly', 'weekly'];
-const pinnedRunner = ['self-hosted', 'charming-speedle-2'];
+const weeklyRunner = ['self-hosted', 'charming-speedle-2'];
 // Nightly needs Docker; build and post-merge regression also use Linux.
-// Nightly and weekly pin a single runner and verify its full identity at runtime.
-const linuxModes = ['build', 'regression'];
-const routeFor = mode => mode === 'quick' ? 'ubuntu-latest' : linuxModes.includes(mode) ? pool : pinnedModes.includes(mode) ? pinnedRunner : anyRunner;
+// Weekly pins a single runner and verifies its full identity at runtime.
+const linuxModes = ['build', 'nightly', 'regression'];
+const routeFor = mode => mode === 'quick' ? 'ubuntu-latest' : linuxModes.includes(mode) ? pool : mode === 'weekly' ? weeklyRunner : anyRunner;
 const repository = 'teramoby/speedle-plus';
 function step(name) {
   const parts = source.split(`      - name: ${name}\n`);
@@ -443,7 +442,7 @@ test('workflow steps keep their keys and block scalars inside the sequence entry
     }
   }
 });
-test('trusted events pin nightly and weekly to charming-speedle-2, build/regression to Linux and lint/test to any Speedle runner', () => {
+test('trusted events pin weekly to charming-speedle-2, build/nightly/regression to Linux and lint/test to any Speedle runner', () => {
   const push = context('push'), dispatch = context('workflow_dispatch');
   push.event = {sender: {type: 'User'}}; dispatch.event = {sender: {type: 'User'}};
   const merged = context('push'); merged.ref = 'refs/heads/master'; merged.event = {sender: {type: 'Bot'}};
@@ -486,7 +485,7 @@ test('identity check accepts the Speedle runners for the tasks each may run', ()
         encoding: 'utf8', env: {...process.env, RUNNER_NAME, RUNNER_OS, RUNNER_ARCH, CI_TASK},
       });
       const host = `${RUNNER_NAME}/${RUNNER_OS}/${RUNNER_ARCH}`;
-      const allowed = pinnedModes.includes(CI_TASK) ? host === 'charming-speedle-2/Linux/X64' :
+      const allowed = CI_TASK === 'weekly' ? host === 'charming-speedle-2/Linux/X64' :
         ['charming-speedle-2/Linux/X64', 'donkey-speedle/Linux/X64'].includes(host) ||
         (host === 'fiona/macOS/ARM64' && !linuxModes.includes(CI_TASK));
       assert.equal(result.status === 0, allowed, `${host}/${CI_TASK}: ${result.stderr}`);
@@ -494,8 +493,8 @@ test('identity check accepts the Speedle runners for the tasks each may run', ()
         assert.equal(result.status, 1, `${host}/${CI_TASK}`);
         assert.match(result.stderr, new RegExp(`Task ${CI_TASK} needs a Linux runner\\.`));
       }
-      // Even an approved runner with the same platform must fail the pinned runner guard.
-      if (pinnedModes.includes(CI_TASK) && ['donkey-speedle/Linux/X64', 'fiona/macOS/ARM64'].includes(host)) {
+      // Even an approved runner with the same platform must fail the weekly guard.
+      if (CI_TASK === 'weekly' && ['donkey-speedle/Linux/X64', 'fiona/macOS/ARM64'].includes(host)) {
         assert.equal(result.status, 1, host);
         assert.match(result.stderr, /requires charming-speedle-2 on Linux X64/, host);
       }
@@ -615,7 +614,7 @@ test('merge gate runs real wasm regressions and rejects HTTP/TLS dependencies', 
 const repoRoot = path.resolve(__dirname, '../..');
 const latestToolchain = 'go1.27.5';
 const recorded = ['STORE_TYPE', 'SPEEDLE_CLI_COVERPROFILE', 'GOTOOLCHAIN', 'RESULTS_DIR', ...cleanKeys, 'PMS_ENDPOINT', 'ADS_ENDPOINT', 'GOPATH'];
-function runSuite(mode, {listExit = 0, failMatching = '', mysqlOnly = false, docker = 'reachable'} = {}) {
+function runSuite(mode, {listExit = 0, failMatching = '', mysqlOnly = false, docker = 'reachable', runner = {}} = {}) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'speedle-worker-go-'));
   try {
     const calls = path.join(directory, 'calls.jsonl');
@@ -640,7 +639,7 @@ const fail=process.env.FIXTURE_FAIL;process.exit(fail&&a.join(' ').includes(fail
       ...process.env, ...inherited, GOPATH: '/fixture-inherited-gopath',
       PMS_ENDPOINT: 'https://fixture.invalid/pms', ADS_ENDPOINT: 'https://fixture.invalid/ads', ...testEnvironment(mode),
       RESULTS_DIR: path.join(work, 'results'), DOCKER_CONFIG: path.join(directory, 'docker-config'),
-      GITHUB_EVENT_NAME: mysqlOnly ? 'workflow_dispatch' : 'push', GITHUB_EVENT_PATH: event,
+      ...runner, GITHUB_EVENT_NAME: mysqlOnly ? 'workflow_dispatch' : 'push', GITHUB_EVENT_PATH: event,
       PATH: `${directory}${path.delimiter}${process.env.PATH}`, FIXTURE_CALLS: calls,
       FIXTURE_TRIAL_INPUTS: JSON.stringify({mysql_only: mysqlOnly}),
       FIXTURE_GOPATH: directory, FIXTURE_LIST_EXIT: String(listExit), FIXTURE_FAIL: failMatching, FIXTURE_DOCKER: docker, FIXTURE_REAL_BASH: realBash,
@@ -779,6 +778,22 @@ test('nightly refuses a dispatch whose event payload is missing', () => {
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stderr, /the workflow_dispatch event payload could not be read/);
   } finally {fs.rmSync(directory, {recursive: true, force: true});}
+});
+test('official nightly refuses hosted and non-charming machines before running the suite', () => {
+  const charming = {
+    GITHUB_WORKFLOW_REF: 'teramoby/speedle-plus/.github/workflows/nightly.yml@refs/heads/master',
+    RUNNER_ENVIRONMENT: 'self-hosted', RUNNER_NAME: 'charming-speedle-2', RUNNER_OS: 'Linux', RUNNER_ARCH: 'X64',
+  };
+  for (const mismatch of [{RUNNER_ENVIRONMENT: 'github-hosted'}, {RUNNER_NAME: 'donkey-speedle'},
+    {RUNNER_NAME: ''}, {RUNNER_OS: 'macOS'}, {RUNNER_ARCH: 'ARM64'}]) {
+    const {result, checks} = runSuite('nightly', {runner: {...charming, ...mismatch}});
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Nightly requires self-hosted charming-speedle-2/);
+    assert.equal(checks, '');
+  }
+  const allowed = runSuite('nightly', {runner: charming});
+  assert.equal(allowed.result.status, 0, allowed.result.stderr);
+  assert.match(allowed.checks, /^file-full=0:/m);
 });
 test('nightly runs every suite even after a failure, records checks and fails at the end', () => {
   const {result, records, checks} = runSuite('nightly', {failMatching: latestToolchain});
@@ -934,7 +949,7 @@ test('queue runner overrides retain trusted eligibility and replace task default
           c.event.pull_request.labels = label ? [{name: label}] : [];
           const vars = {HEAD_RUNS_ON: configured, QUICK_RUNS_ON: '["self-hosted","fiona-speedle"]'};
           const expected = mode === 'quick' ? ['self-hosted', 'fiona-speedle'] :
-            pinnedModes.includes(mode) ? pinnedRunner :
+            mode === 'weekly' ? weeklyRunner :
             event === 'pull_request' && label === 'merge-head' && configured ? JSON.parse(configured) : routeFor(mode);
           assert.deepEqual(route(c, {mode}, vars), expected);
           c.event.pull_request.head.repo.full_name = 'outsider/fork';

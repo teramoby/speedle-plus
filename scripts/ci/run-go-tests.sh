@@ -26,6 +26,16 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 mode=${1:?usage: run-go-tests.sh gate|nightly|weekly|regression}
+# The protected worker allocates from the Linux pool. Only charming may
+# execute the official Nightly suite, even if a second pool member returns.
+# Keep local development and the separate manual macOS trial independent.
+if [[ "$mode" == nightly && "${GITHUB_WORKFLOW_REF:-}" == */.github/workflows/nightly.yml@* ]]; then
+  if [[ "${RUNNER_ENVIRONMENT:-}/${RUNNER_NAME:-}/${RUNNER_OS:-}/${RUNNER_ARCH:-}" != self-hosted/charming-speedle-2/Linux/X64 ]]; then
+    echo 'Nightly requires self-hosted charming-speedle-2 on Linux X64.' >&2
+    exit 1
+  fi
+fi
+
 # Docker Desktop on macOS stores registry credentials in the login keychain,
 # which a runner service cannot open, so every image pull fails. The tests
 # pull only public images: give Docker a copy of the user's config without
