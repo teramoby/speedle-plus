@@ -3,3 +3,4 @@ theme: jekyll-theme-cayman
 # pages sit next to it. Do not publish the sources.
 exclude:
   - hugo
+  - cowork-model.md

@@ -39,11 +39,19 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      - name: Prepare artifact directory
+        run: mkdir -p _site
+
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./docs
           destination: ./_site
+
+      - name: Publish raw skill
+        run: |
+          cp docs/cowork-model.md _site/cowork-model.md
+          cmp docs/cowork-model.md _site/cowork-model.md
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
