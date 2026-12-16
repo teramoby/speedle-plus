@@ -68,7 +68,7 @@ function evaluate(expression, context, vars = {}, inputs = null, needs = {}) {
       : parts[0] === 'needs' ? needs : context;
     return walk(root, parts.slice(1));
   };
-  const tokens = /\s+|'(?:[^']|'')*'|(?:github|vars|inputs|needs)(?:\.(?:[A-Za-z_][\w-]*|\*))+|fromJSON|contains|true|false|null|==|!=|&&|\|\||[(),!]/gy;
+  const tokens = /\s+|'(?:[^']|'')*'|(?:github|vars|inputs|needs)(?:\.(?:[A-Za-z_][\w-]*|\*))+|fromJSON|contains|startsWith|true|false|null|==|!=|&&|\|\||[(),!]/gy;
   let translated = '', position = 0;
   while (position < expression.length) {
     tokens.lastIndex = position;
@@ -81,7 +81,7 @@ function evaluate(expression, context, vars = {}, inputs = null, needs = {}) {
     else translated += token;
   }
   const output = vm.runInNewContext(translated,
-    {lookup, fromJSON: JSON.parse, contains: (values, value) => values.includes(value)}, {timeout: 100});
+    {lookup, fromJSON: JSON.parse, startsWith: (s, prefix) => s.startsWith(prefix), contains: (values, value) => values.includes(value)}, {timeout: 100});
   return JSON.parse(JSON.stringify(output));
 }
 function route(block, context = github('workflow_dispatch'), vars = {}, inputs = null, needs = {}) {
@@ -225,6 +225,7 @@ test('inline pointer stays hosted and secret-bearing command receiver keeps defa
   assert.match(job.commands.analyze, /needs\.prepare\.outputs\.should_run == 'true'/);
   assert.match(job.commands.publish, /needs\.prepare\.outputs\.should_run == 'true'/);
 });
+const nightlyWorker = 'teramoby/speedle-plus/.github/workflows/mongodb-nightly-validation.yml@master';
 const worker = 'teramoby/speedle-plus/.github/workflows/go-ci-worker.yml@master';
 function workerInputs(block, id) {
   assert.equal(value(block, 'uses'), worker, id);
@@ -251,10 +252,10 @@ test('every Go task uses the protected worker; only classification and reporting
         assert.equal(route(block), 'ubuntu-latest', `${kind}.${id}`);
         continue;
       }
-      assert.equal(value(block, 'uses'), worker, `${kind}.${id} must run through the protected worker`);
+      assert.equal(value(block, 'uses'), kind === 'nightly' ? nightlyWorker : worker, `${kind}.${id} must run through the protected worker`);
     }
   }
-  assert.deepEqual(Object.keys(job.mongodb), ['mongodb', 'shared-inventory']);
+  assert.deepEqual(Object.keys(job.mongodb), ['nightly', 'mongodb', 'shared-inventory']);
   assert.equal(route(job.mongodb.mongodb), 'speedle-runner');
   // A manual run may pin one Speedle runner by its label, such as speedle-macos.
   const pinned = github('workflow_dispatch', canonical, {event: {inputs: {runner: 'speedle-macos'}}});
@@ -273,7 +274,8 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
   const scheduler = read('nightly-schedule.yml');
   const dispatch = jobs(scheduler).dispatch;
   assert.match(scheduler, /^on:\n  schedule:/m);
-  assert.match(scheduler, /^    - cron: '17 \*\/2 \* \* \*'$/m);
+  assert.deepEqual(scheduler.match(/- cron: .*/g), ["- cron: '17 12,14 * * *'"]);
+  assert.match(scheduler, /^  workflow_dispatch:\n\npermissions: \{\}/m);
   assert.match(scheduler, /group: nightly-scheduler\n  cancel-in-progress: false/);
   assert.equal(route(dispatch), 'ubuntu-latest');
   assert.equal(value(dispatch, 'if'), "github.repository == 'teramoby/speedle-plus' && github.ref == 'refs/heads/master'");
@@ -282,8 +284,11 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
 
   // Run the real decision script with a fixed clock and no network access.
   const check = script(dispatch, 'Dispatch once per Beijing evening');
-  function tick(time, count = '0') {
+  function tick(time, count = '0', after = '1') {
     const result = spawnSync('bash', ['-c', `
+      sleep() {
+        if [[ "$AFTER" == delayed && "$1" == 4 ]]; then COUNT=1; fi
+      }
       date() {
         [[ "$TZ" == Asia/Shanghai && "$1" == '+%F %H%M' ]] || return 1
         echo "2026-12-14 $CLOCK"
@@ -293,10 +298,15 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
         if [[ "$3" == GET ]]; then
           [[ "$COUNT" != error ]] || return 1
           echo "$COUNT"
+        elif [[ "$3" == POST ]]; then
+          [[ "$AFTER" != rejected ]] || return 1
+          if [[ "$AFTER" == delayed ]]; then COUNT=0; else COUNT="$AFTER"; fi
+        else
+          return 1
         fi
       }
       ${check}
-    `], {encoding: 'utf8', env: {CLOCK: time, COUNT: count}});
+    `], {encoding: 'utf8', env: {CLOCK: time, COUNT: count, AFTER: after}});
     return {status: result.status, calls: result.stderr.trim()};
   }
   const target = 'repos/teramoby/speedle-plus/actions/workflows/nightly.yml';
@@ -306,12 +316,17 @@ test('only the hosted scheduler dispatches the nightly suite automatically, once
   for (const time of ['0000', '1452', '1959', '2330', '2359']) {
     assert.deepEqual(tick(time), {status: 0, calls: ''}, time);
   }
-  for (const time of ['2000', '2017', '2217', '2329']) {
-    assert.deepEqual(tick(time), {status: 0, calls: lookup + '\n' + send}, time);
+  for (const time of ['2000', '2017', '2117', '2217', '2329']) {
+    assert.deepEqual(tick(time), {status: 0, calls: [lookup, send, lookup].join('\n')}, time);
   }
+  assert.deepEqual(tick('2117', '1'), {status: 0, calls: lookup});
   assert.deepEqual(tick('2217', '1'), {status: 0, calls: lookup});
+  assert.deepEqual(tick('2117', '0', 'delayed'), {status: 0, calls: [lookup, send, lookup, lookup].join('\n')});
+  assert.deepEqual(tick('2117', '0', 'rejected'), {status: 1, calls: [lookup, send].join('\n')});
+  assert.deepEqual(tick('2117', '0', '0'), {status: 1, calls: [lookup, send, ...Array(5).fill(lookup)].join('\n')});
   for (const count of ['error', '', 'null']) {
     assert.deepEqual(tick('2217', count), {status: 1, calls: lookup});
+    assert.deepEqual(tick('2117', '0', count), {status: 1, calls: [lookup, send, lookup].join('\n')});
   }
 });
 test('scheduled suites run through the worker and report from a hosted job', () => {
@@ -320,7 +335,12 @@ test('scheduled suites run through the worker and report from a hosted job', () 
     const source = sources[kind];
     assert.match(source, /^permissions:\n  contents: read$/m);
     assert.match(source, /^  workflow_dispatch:$/m);
-    assert.deepEqual(workerInputs(job[kind].run, `${kind}.run`), {mode: kind});
+    if (kind === 'nightly') {
+      assert.equal(value(job.nightly.run, 'uses'), nightlyWorker);
+      assert.doesNotMatch(job.nightly.run, /^    (with|secrets|steps|runs-on):/m);
+    } else {
+      assert.deepEqual(workerInputs(job[kind].run, `${kind}.run`), {mode: kind});
+    }
     const report = job[kind].report;
     assert.equal(route(report), 'ubuntu-latest');
     assert.match(report, /needs: run$/m);
@@ -354,7 +374,7 @@ test('scheduled suites run through the worker and report from a hosted job', () 
   }
   assert.deepEqual(Object.keys(job.nightly), ['run', 'report']);
   assert.deepEqual(Object.keys(job.weekly), ['run', 'report']);
-  // The nightly runs MongoDB with the other backends; this workflow is manual.
+  assert.match(sources.mongodb, /^  workflow_call:$/m);
   assert.doesNotMatch(sources.mongodb, /^  schedule:/m);
   assert.match(sources.mongodb, /^  workflow_dispatch:$/m);
 });
@@ -410,6 +430,32 @@ function assertRoutedToAcceptedRunners(mode, event, routed) {
   }
   return candidates;
 }
+test('official nightly invokes the self-hosted worker only in the canonical dispatch context', () => {
+  const gate = value(job.nightly.run, 'if');
+  const dispatch = github('workflow_dispatch');
+  assert.equal(evaluate(gate, dispatch), true);
+  assert.equal(evaluate(gate, {...dispatch, repository: 'other/speedle-plus'}), false);
+  for (const event of ['pull_request', 'schedule', 'push']) assert.equal(evaluate(gate, github(event)), false);
+  const pinned = job.mongodb.nightly;
+  const allowed = value(pinned, 'if');
+  const official = {...dispatch, workflow_ref: canonical + '/.github/workflows/nightly.yml@refs/heads/master'};
+  assert.equal(evaluate(allowed, official), true);
+  assert.equal(evaluate(allowed, {...official, event_name: 'pull_request'}), false);
+  assert.equal(evaluate(allowed, {...official, repository: 'other/speedle-plus'}), false);
+  assert.equal(evaluate(allowed, {...official, workflow_ref: 'another.yml'}), false);
+  for (const manual of [job.mongodb.mongodb, job.mongodb['shared-inventory']]) {
+    assert.equal(evaluate(value(manual, 'if').slice(3, -2), official), false);
+  }
+  assert.deepEqual(runnersFor(route(pinned)).map(r => r.name), ['charming-speedle-2']);
+  assert.match(pinned, /self-hosted\/charming-speedle-2\/Linux\/X64/);
+  assert.doesNotMatch(pinned, /secrets\.|ubuntu-latest|inputs\./);
+  assert.ok(pinned.indexOf('Verify nightly runner') < pinned.indexOf('actions/checkout'));
+  assert.match(pinned, /persist-credentials: false/);
+  assert.match(pinned, /flock -w 7200 9/);
+  assert.match(pinned, /scripts\/ci\/run-go-tests\.sh nightly/);
+  assert.match(pinned, /name: nightly-results/);
+  assert.match(sources.mongodb, /nightly-worker-\{0\}/);
+});
 test('every self-hosted Go task can only land on runners the identity guard accepts', () => {
   const trusted = [
     ['workflow_dispatch', github('workflow_dispatch')],
@@ -919,7 +965,7 @@ test('named shared runners are inventory-only, have no token permissions and nev
     ['Verify shared inventory request and runner', 'Report shared runner tools']);
   const guard = script(inventory, 'Verify shared inventory request and runner');
   const normalGuard = script(job.worker.execute, 'Verify self-hosted runner identity');
-  const dispatch = inputs => github('workflow_dispatch', canonical, {event: {inputs}});
+  const dispatch = inputs => github('workflow_dispatch', canonical, {workflow_ref: nightlyWorker, event: {inputs}});
   const enabled = (block, context) => {
     const raw = value(block, 'if');
     assert.ok(raw.startsWith('${{') && raw.endsWith('}}'));

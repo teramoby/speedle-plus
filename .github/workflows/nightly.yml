@@ -30,9 +30,9 @@ jobs:
   # on the self-hosted test runner (see scripts/ci/run-go-tests.sh).
   run:
     name: run
-    uses: teramoby/speedle-plus/.github/workflows/go-ci-worker.yml@master
-    with:
-      mode: nightly
+    # Only this dispatch context routes to the protected self-hosted pool.
+    if: github.repository == 'teramoby/speedle-plus' && github.event_name == 'workflow_dispatch'
+    uses: teramoby/speedle-plus/.github/workflows/mongodb-nightly-validation.yml@master
 
   # Ark analysis, an email to the operators, and one tracking issue per failing
   # test. Hosted, so the test runner never holds the Ark, email or issue tokens.

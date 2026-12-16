@@ -20,11 +20,11 @@ override fails the run before a provider key reaches a runner. The allowlist
 comparison is case-sensitive: a value that differs in case from an approved
 set is rejected.
 Go lint and test use the same label, and the Go CI worker accepts both Linux
-runners and the macOS runner for those tasks. Go build, post-merge regression
-and the nightly select `[self-hosted, Linux, X64, speedle-linux]`; their identity
+runners and the macOS runner for those tasks. Go build and post-merge regression
+select `[self-hosted, Linux, X64, speedle-linux]`; their identity
 check also requires Linux x64. Nightly needs Docker for MySQL and the storage
 guides. Build needs the Linux Hugo release and `sha256sum`. Scheduled and
-manually dispatched `weekly.yml` runs require `charming-speedle-2/Linux/X64`.
+manual Nightly and weekly runs require `charming-speedle-2/Linux/X64`.
 The worker verifies the full identity before checkout, even if another runner
 acquires the same label. Keep this label exclusive to that registration.
 The benchmarks (`scripts/ci/benchmark.py`) alternate between master as of May
@@ -71,7 +71,7 @@ directly select this runner or change the trusted worker's routing policy.
 | Go lint for repository human/bot pushes, manual dispatch and human/bot same-repository PRs | Any runner via `speedle-runner` |
 | Go build (including the site checks in `verify.sh`) for those trusted events | Either Linux runner via `speedle-linux` |
 | Go tests for those trusted events, both file/etcd modes | Any runner via `speedle-runner`, serialized by the host test lock |
-| Nightly four-store regression and Docker storage guides (`nightly.yml`) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
+| Nightly four-store regression and Docker storage guides (`nightly.yml`) | The dedicated Nightly job queues only on `charming-speedle-2`. The separate report is GitHub-hosted. |
 | Go CI fork PRs, unknown actors or other events | GitHub-hosted |
 | Post-merge file-store regression (`post-merge.yml`, every push to master) | Either Linux runner via `speedle-linux`, serialized by the host test lock; its report job is GitHub-hosted |
 | Weekly tests and benchmark comparison (`weekly.yml`) | `charming-speedle-2` (Linux x64) under the host test lock. Its report job runs on GitHub-hosted Ubuntu. |
@@ -175,10 +175,15 @@ scheduling labels for workflow validation.
 Every test runs on these runners; only the `changes` file classification and
 the token-holding `report` jobs are GitHub-hosted. The nightly worker runs the
 same full regression, `scripts/ci/store_regression.py` (full Go and native
-PMS/ADS runtime stages), once per backend on the Linux pool with Docker: file directly,
+PMS/ADS runtime stages), once per backend on `charming-speedle-2` with Docker: file directly,
 etcd on a temporary etcd from `validate-etcd.sh`, MySQL on an owned Docker
 container from `run-mysql-tests.py`, and MongoDB on a temporary native replica
 set from `validate-mongodb.sh`. Its results reach the nightly report.
+
+The official Nightly calls the `nightly` job in the allowlisted
+`mongodb-nightly-validation.yml@master` workflow without inputs or secrets.
+The parent owns the shared concurrency group and the hosted report. Only the
+dedicated job uses the pinned runner. The manual validation jobs stay separate.
 
 `mongodb-nightly-validation.yml` runs the MongoDB regression on demand through
 `workflow_dispatch`. It selects the `speedle-runner` label, which all three
@@ -257,7 +262,7 @@ script checks. It uses the nightly host lock, port preflight and sanitized test
 environment; results are uploaded as a trial-results artifact. Its concurrency
 group remains `nightly-tests`. Use `install_flock: true` if the existing macOS
 host lacks `flock`. This explicit trial requires Docker Desktop running;
-the normal nightly uses the Linux pool with Docker. On macOS,
+the normal nightly uses `charming-speedle-2` with Docker. On macOS,
 `run-go-tests.sh` gives Docker a copy of the user's config without its keychain
 credential store, which a runner service cannot open; the test images are
 public.

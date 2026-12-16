@@ -6,18 +6,25 @@ unsupported response; the supported backends retain their Discover tests.
 
 ## Nightly and manual runs
 
-`.github/workflows/nightly-schedule.yml` checks the actual Beijing time on a
-GitHub-hosted runner every two hours. The first check between 20:00 and 23:30
-(Asia/Shanghai, end exclusive) dispatches the full `nightly.yml` suite on
-`master`. The expected checks are 20:17 and 22:17. GitHub can delay cron
-events by hours, so a daytime check never starts tests or sends a report.
-A queued, failed or successful bot dispatch counts for that evening. Manual
-trials remain available at any time and do not count toward the schedule.
-If GitHub delivers no check in the window, use the manual workflow on
-`master` with both trial options off to run the full suite.
+`.github/workflows/nightly-schedule.yml` checks the Beijing clock on
+GitHub-hosted Ubuntu at 20:17 and 22:17. An independent timer can dispatch
+the same scheduler at 21:17 even if GitHub delays all scheduled events.
+To wake it manually, run
+`gh workflow run nightly-schedule.yml --repo teramoby/speedle-plus --ref master`.
 
-Trusted nightly jobs use `[self-hosted, Linux, X64, speedle-linux]`, the Linux
-pool with Docker. The worker holds a host-wide `flock`
+All checks share one concurrency group. The first check from 20:00 through
+23:29 (Asia/Shanghai) dispatches the full `nightly.yml` suite on `master`.
+The scheduler waits up to one minute for the bot run to appear. If confirmation
+fails, inspect Actions before retrying. A queued, failed or successful bot run
+counts for the evening. Manual trials remain available at any time and do not
+count toward the schedule. A daytime check never starts tests or sends a report.
+After a missed window, check for pending runs before starting `nightly.yml`
+manually on `master` with both trial options off.
+
+The Nightly job calls the protected `mongodb-nightly-validation.yml@master`
+worker and queues on `[self-hosted, Linux, X64, charming-speedle-2]`.
+The worker checks the machine identity before checkout and needs Docker.
+There is no hosted test fallback. The worker holds a host-wide `flock`
 before checking legacy fixed test ports and running tests, to serialize their
 use across the runner processes. It refuses occupied ports without stopping
 host services.
